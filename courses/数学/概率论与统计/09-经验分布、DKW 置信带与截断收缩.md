@@ -1,19 +1,19 @@
 ---
-title: 概率论与统计 04｜经验分布与集中不等式
-published: 2026-11-30
-description: 用具体手算例子讲透经验分布函数、DKW 不等式构造全局一致置信带、联合界，以及凸区间截断投影的误差收缩直觉。
-image: ""
-tags:
-  - 数学
-  - 概率论
-  - 统计学
-category: 数学
-draft: false
-slug: 数学/概率论与统计/04-经验分布与集中不等式
-lang: zh_CN
+title: "概率论与统计 09｜经验分布、DKW 置信带与截断收缩"
+note-id: "8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0019"
+created: "2026-11-30"
+blog-date: "2026-11-30"
+type: "课程笔记"
+status: "已整理"
+publish: true
+slug: "数学/概率论与统计/09-经验分布、DKW-置信带与截断收缩"
+description: "用具体手算例子讲透经验分布函数、DKW 不等式构造全局一致置信带、联合界，以及凸区间截断投影的误差收缩直觉。"
+category: "数学"
+tags: ["数学", "概率论", "统计学"]
+lang: "zh_CN"
 ---
 
-[数学总导航](/posts/%E6%95%B0%E5%AD%A6/%E5%AD%A6%E4%B9%A0%E5%AF%BC%E8%88%AA/) · [本课程目录](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/00-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%9B%B4%E8%A7%89%E5%9C%B0%E5%9B%BE/) · [← 上一章](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/03-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E4%BB%A3%E4%BB%B7%E4%B8%8E%E4%BF%A1%E6%81%AF%E4%BB%B7%E5%80%BC/) · [下一章 →](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/05-%E5%85%B1%E5%BD%A2%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%9C%89%E9%99%90%E6%A0%B7%E6%9C%AC%E8%AE%A4%E8%AF%81/)
+[数学总导航](../00-%E6%95%B0%E5%AD%A6%E5%AD%A6%E4%B9%A0%E5%AF%BC%E8%88%AA.md) · [本课程目录](00-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%9B%B4%E8%A7%89%E5%9C%B0%E5%9B%BE.md) · [← 上一章](08-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E4%BB%A3%E4%BB%B7%E3%80%81%E4%BF%A1%E6%81%AF%E4%BB%B7%E5%80%BC%E4%B8%8E%E9%A2%84%E7%AE%97%E6%8E%92%E5%BA%8F.md) · [下一章 →](10-%E5%85%B1%E5%BD%A2%E9%A2%84%E6%B5%8B%E3%80%81%E9%80%89%E6%8B%A9%E6%80%A7%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%9C%89%E9%99%90%E6%A0%B7%E6%9C%AC%E8%AE%A4%E8%AF%81.md)
 
 真实世界里，上帝从来不把概率分布的公式直接塞到你手里。你看不到真正的累积分布函数（CDF）$F(x)=\mathbb P(X\le x)$，手上只有有限的 $n$ 个独立同分布样本 $X_1,X_2,\ldots,X_n$。
 
@@ -169,4 +169,4 @@ $$
 
 ---
 
-[数学总导航](/posts/%E6%95%B0%E5%AD%A6/%E5%AD%A6%E4%B9%A0%E5%AF%BC%E8%88%AA/) · [本课程目录](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/00-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%9B%B4%E8%A7%89%E5%9C%B0%E5%9B%BE/) · [← 上一章](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/03-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E4%BB%A3%E4%BB%B7%E4%B8%8E%E4%BF%A1%E6%81%AF%E4%BB%B7%E5%80%BC/) · [下一章 →](/posts/%E6%95%B0%E5%AD%A6/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E7%BB%9F%E8%AE%A1/05-%E5%85%B1%E5%BD%A2%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%9C%89%E9%99%90%E6%A0%B7%E6%9C%AC%E8%AE%A4%E8%AF%81/)
+[数学总导航](../00-%E6%95%B0%E5%AD%A6%E5%AD%A6%E4%B9%A0%E5%AF%BC%E8%88%AA.md) · [本课程目录](00-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%9B%B4%E8%A7%89%E5%9C%B0%E5%9B%BE.md) · [← 上一章](08-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E4%BB%A3%E4%BB%B7%E3%80%81%E4%BF%A1%E6%81%AF%E4%BB%B7%E5%80%BC%E4%B8%8E%E9%A2%84%E7%AE%97%E6%8E%92%E5%BA%8F.md) · [下一章 →](10-%E5%85%B1%E5%BD%A2%E9%A2%84%E6%B5%8B%E3%80%81%E9%80%89%E6%8B%A9%E6%80%A7%E9%A2%84%E6%B5%8B%E4%B8%8E%E6%9C%89%E9%99%90%E6%A0%B7%E6%9C%AC%E8%AE%A4%E8%AF%81.md)
