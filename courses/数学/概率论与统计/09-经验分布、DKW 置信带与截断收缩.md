@@ -26,10 +26,42 @@ lang: "zh_CN"
 写成公式，就是**经验分布函数**（Empirical CDF）：
 
 $$
-\widehat{F}_n(x)=\frac1n\sum_{i=1}^n \mathbf{1}(X_i\le x).
+\widehat{F}_n(x)=\frac1n\sum_{i=1}^n \mathbf{1}_{\{X_i\le x\}}.
 $$
 
-这里的指示函数 $\mathbf{1}(X_i\le x)$ 很简单：满足 $X_i\le x$ 就记 1，否则记 0。把 $x$ 从左往右滑过去，每跨过一个样本点，$\widehat{F}_n(x)$ 就往上跳一级，台阶高度是 $1/n$（如果有 $k$ 个样本恰好叠在同一处，就一口气跳 $k/n$），最后爬到 1 为止。
+这里的指示函数 $\mathbf{1}_{\{X_i\le x\}}$ 很简单：满足 $X_i\le x$ 就记 1，否则记 0。把 $x$ 从左往右滑过去，每跨过一个样本点，$\widehat{F}_n(x)$ 就往上跳一级，台阶高度是 $1/n$（如果有 $k$ 个样本恰好叠在同一处，就一口气跳 $k/n$），最后爬到 1 为止。
+
+### 为什么它既无偏、方差又按 $1/n$ 缩小？
+
+固定任意一个门槛 $x$，令 $Z_i=\mathbf{1}_{\{X_i\le x\}}$。因为 $X_1,\dots,X_n$ 独立同分布，所以 $Z_1,\dots,Z_n$ 是独立同分布的伯努利随机变量：取 $1$ 的概率是 $\mathbb P(X_i\le x)=F(x)$，取 $0$ 的概率是 $1-F(x)$。
+
+由第 2、3 章学过的伯努利分布均值与方差，有 $\mathbb E[Z_i]=F(x)$、$\mathrm{Var}(Z_i)=F(x)\big(1-F(x)\big)$。接下来两步就能把 $\widehat{F}_n(x)$ 的无偏性和方差算得明明白白：
+
+1. **无偏性**（利用期望的线性性）：
+
+$$
+\mathbb E\big[\widehat{F}_n(x)\big]
+=\mathbb E\!\left[\frac1n\sum_{i=1}^n Z_i\right]
+=\frac1n\sum_{i=1}^n \mathbb E[Z_i]
+=\frac1n\cdot n F(x)
+=F(x).
+$$
+
+2. **方差与通用上界**（利用独立随机变量之和的方差等于方差之和，常数提出来要平方）：
+
+$$
+\mathrm{Var}\big(\widehat{F}_n(x)\big)
+=\mathrm{Var}\!\left(\frac1n\sum_{i=1}^n Z_i\right)
+=\frac{1}{n^2}\sum_{i=1}^n \mathrm{Var}(Z_i)
+=\frac{1}{n^2}\cdot n F(x)\big(1-F(x)\big)
+=\frac{F(x)\big(1-F(x)\big)}{n}.
+$$
+
+更棒的是，对任意 $p\in[0,1]$，配方立得 $p(1-p)=\frac14-\left(p-\frac12\right)^2\le \frac14$（在 $p=1/2$ 处取到最大值）。所以无论真实分布 $F(x)$ 长什么样，方差永远被同一个与分布无关的上限压住：
+
+$$
+\mathrm{Var}\big(\widehat{F}_n(x)\big)=\frac{F(x)\big(1-F(x)\big)}{n}\le \frac{1}{4n}.
+$$
 
 拿一组具体数字手算一遍。假设测了 5 次接口响应延迟（单位：毫秒）：$12,18,25,25,40$（$n=5$）。
 - 问 $x=15$：只有 $12\le 15$，共 1 个，所以 $\widehat{F}_5(15)=1/5=0.2$；
@@ -40,7 +72,7 @@ $$
 
 ## 2．DKW 不等式：一根丝带，同时兜住整条曲线
 
-如果你只盯着**某一个固定门槛** $x_0$（比如延迟 25 毫秒），$\widehat{F}_n(x_0)$ 就是 $n$ 次抛硬币正面朝上的比例，用经典的 Hoeffding 不等式或正态近似就能给 $F(x_0)$ 画一个单点 95% 置信区间。
+如果你只盯着**某一个固定门槛** $x_0$（比如延迟 25 毫秒），$\widehat{F}_n(x_0)$ 就是 $n$ 次伯努利试验的样本均值，用第 4 章的 Hoeffding 不等式就能给 $F(x_0)$ 画一个单点 95% 置信区间。
 
 但实际看监控时，你绝不会只查一个门槛——你会同时扫一眼 P50、P90、P95、P99，甚至把整条曲线从头看到尾。**单点 95% 置信区间只保证“某一个指定点不翻车”**；一旦你在曲线上同时挑 20 个点来回看，至少有一个点超出区间的风险会立刻蹿上去。
 
@@ -52,13 +84,32 @@ $$
 \mathbb P\!\left(\sup_{x\in\mathbb R}\lvert \widehat{F}_n(x)-F(x)\rvert>\varepsilon\right)\le 2e^{-2n\varepsilon^2}.
 $$
 
-左边括号里写的是“整条曲线上**最坏那一处**的竖直偏差超过 $\varepsilon$”，右边却以指数速度 $e^{-2n\varepsilon^2}$ 飞快衰减。把右边设成允许的失败概率 $\rho$（比如 $\rho=0.05$），反解出带宽半径 $\varepsilon$：
+左边括号里写的是“整条曲线上**最坏那一处**的竖直偏差超过 $\varepsilon$”，右边却以指数速度 $e^{-2n\varepsilon^2}$ 飞快衰减。
+
+### 一步步反解全局置信带宽度 $\varepsilon$
+
+设我们允许整条置信带失手的总概率不超过 $\rho$（比如 $\rho=0.05$）。把不等式右端设为 $\rho$，一步步取对数把 $\varepsilon$ 解出来：
 
 $$
-\varepsilon=\sqrt{\frac{\log(2/\rho)}{2n}}.
+\begin{aligned}
+2e^{-2n\varepsilon^2} &= \rho \\
+e^{-2n\varepsilon^2} &= \frac{\rho}{2} \\
+e^{2n\varepsilon^2} &= \frac{2}{\rho} \qquad\text{（两边取倒数，把负号消掉）} \\
+2n\varepsilon^2 &= \log\!\left(\frac{2}{\rho}\right) \qquad\text{（两边取自然对数 }\ln\text{）} \\
+\varepsilon^2 &= \frac{\log(2/\rho)}{2n} \\
+\varepsilon &= \sqrt{\frac{\log(2/\rho)}{2n}}.
+\end{aligned}
 $$
 
 于是只要画出上下边界 $L_n(x)=\max\!\big(0,\widehat{F}_n(x)-\varepsilon\big)$ 和 $U_n(x)=\min\!\big(1,\widehat{F}_n(x)+\varepsilon\big)$，我们就有至少 $1-\rho$ 的把握，整条真实 CDF $F(x)$ **处处**落在 $[L_n(x),U_n(x)]$ 之间。
+
+这里有一个特别值得回味的对比：回头翻第 4 章的**单点**双侧 Hoeffding 不等式，对单个固定点 $x_0$，因为 $Z_i\in[0,1]$，它给出的上界恰好也是
+
+$$
+\mathbb P\!\left(\lvert \widehat{F}_n(x_0)-F(x_0)\rvert>\varepsilon\right)\le 2e^{-2n\varepsilon^2}.
+$$
+
+也就是说，从“只管住一个固定点 $x_0$”升级到“同时管住实数轴上无穷多个点 $\sup_x$”，Massart 证明的 DKW 最优常数竟然还是 $2$，**丝毫没有比单点 Hoeffding 多花任何常数代价！** 这正是为什么在需要同时估计多个分位点时，DKW 远比“到处贴单点区间”既强又省事。
 
 带数字算一遍就有感觉了。设样本量 $n=500$，要求 95% 全局置信度（$\rho=0.05$）：
 - 先算分子：$\log(2/0.05)=\ln 40\approx 3.6889$（注意这里的 $\log$ 是自然对数 $\ln$）；
@@ -75,7 +126,37 @@ $$
 \mathbb P\!\left(\bigcup_{j=1}^m E_j\right)\le\sum_{j=1}^m\mathbb P(E_j).
 $$
 
-直觉就像在纸上画 $m$ 个圆片：不管这些圆片有没有重叠、怎么重叠，它们合起来占的总面积，绝不可能超过“把每个圆片的面积挨个加起来”——重叠的部分只会被多算，绝不会被少算。它最宝贵的优点是**完全不挑相关性**：不管这 $m$ 件事是独立、正相关还是负相关，不等式永远成立。
+### 一步步推导：从两个事件归纳到 $m$ 个事件
+
+直觉就像在纸上画 $m$ 个圆片：重叠的部分只会被多算，绝不会被少算。严格推导用数学归纳法两步就够了：
+
+1. **先看 $m=2$**：把 $E_1\cup E_2$ 拆成两个**互不相交**的部分：$E_1$ 与“只在 $E_2$ 里不在 $E_1$ 里”的 $E_2\setminus E_1$。由概率的有限可加性，再注意到 $E_2\setminus E_1\subseteq E_2$（由概率单调性得 $\mathbb P(E_2\setminus E_1)\le \mathbb P(E_2)$）：
+
+$$
+\mathbb P(E_1\cup E_2)
+=\mathbb P(E_1)+\mathbb P(E_2\setminus E_1)
+\le \mathbb P(E_1)+\mathbb P(E_2).
+$$
+
+（从容斥公式 $\mathbb P(E_1\cup E_2)=\mathbb P(E_1)+\mathbb P(E_2)-\mathbb P(E_1\cap E_2)$ 也能一眼看出：减掉一个非负数 $\mathbb P(E_1\cap E_2)$，结果自然不超过前两项之和。）
+
+2. **归纳到任意 $m$**：假设结论对 $m-1$ 个事件成立。把前 $m-1$ 个事件打包记成 $B=\bigcup_{j=1}^{m-1}E_j$，先套一次 $m=2$ 的不等式，再套用归纳假设：
+
+$$
+\mathbb P\!\left(\bigcup_{j=1}^m E_j\right)
+=\mathbb P(B\cup E_m)
+\le \mathbb P(B)+\mathbb P(E_m)
+\le \sum_{j=1}^{m-1}\mathbb P(E_j)+\mathbb P(E_m)
+=\sum_{j=1}^m\mathbb P(E_j).
+$$
+
+全过程完全没用到任何“独立性”假设——不管这 $m$ 件事是独立、正相关还是负相关，不等式永远硬邦邦地成立。
+
+如果要把总失败概率压在 $\rho$ 以内，最常用的做法就是**等分失败预算**：把每项的失手概率控制在 $\mathbb P(E_j)\le \rho_j=\rho/m$，代入联合界立刻得到
+
+$$
+\mathbb P\!\left(\bigcup_{j=1}^m E_j\right)\le\sum_{j=1}^m\frac{\rho}{m}=m\cdot\frac{\rho}{m}=\rho.
+$$
 
 手算一个小例子。假设要同时检查 $m=10$ 项指标，每项指标各自的失手概率都被控制在 $\mathbb P(E_j)\le 0.01$：
 - 套用联合界，至少有一项失手的概率至多是 $10\times 0.01=0.10$，也就是说你有至少 90% 的把握 10 项同时过关；
@@ -95,17 +176,66 @@ $$
 \tilde\theta=\operatorname{clip}(\hat\theta,L,U)=\min\!\big(U,\max(L,\hat\theta)\big).
 $$
 
-这步看似粗暴的操作，背后藏着一条几何铁律：**只要真值确实在区间里（$\theta^*\in[L,U]$），截断后的误差绝不会变大，只会变小或不变**：
+这步看似粗暴的操作，背后藏着一条几何铁律：**只要真值确实在区间里（$\theta^*\in[L,U]$），截断后的误差绝不会变大，越界时还会严格变小**：
 
 $$
-\lvert\operatorname{clip}(\hat\theta,L,U)-\theta^*\rvert\le\lvert\hat\theta-\theta^*\rvert\qquad(\theta^*\in[L,U]).
+\lvert\tilde\theta-\theta^*\rvert\le\lvert\hat\theta-\theta^*\rvert\qquad(\theta^*\in[L,U]).
 $$
 
-在数轴上扫一眼就彻底明白了：
-- $\hat\theta$ 本来就在 $[L,U]$ 里：截断没动它，误差不变；
-- $\hat\theta$ 冲到了 $U$ 右边（即 $\theta^*\le U<\hat\theta$）：从 $\hat\theta$ 走到 $\theta^*$ 必须先经过 $U$，所以把 $\hat\theta$ 拉回 $U$，刚好砍掉了从 $U$ 到 $\hat\theta$ 这段纯属多余的偏差！冲到 $L$ 左边同理。
+### 分三种情况一步步严格证明
 
-（在更高维空间里，只要把闭区间换成任意闭凸集，往凸集上做最近点投影同样满足这条“非扩张”性质，所以叫**凸区间截断投影**。）
+已知 $L\le\theta^*\le U$，把原始估计 $\hat\theta$ 在数轴上的位置分成三种情况逐一核对：
+
+1. **情况一：$\hat\theta<L$（往左越界）**。截断把 $\hat\theta$ 拉回左端点 $\tilde\theta=L$。此时数轴上从左到右严格排着 $\hat\theta<L\le\theta^*$，所以 $\theta^*-L\ge 0$ 且 $L-\hat\theta>0$，于是
+
+$$
+\lvert\tilde\theta-\theta^*\rvert
+=\theta^*-L
+<(\theta^*-L)+(L-\hat\theta)
+=\theta^*-\hat\theta
+=\lvert\hat\theta-\theta^*\rvert.
+$$
+
+误差**严格变小**，刚好砍掉了 $L-\hat\theta$ 这段纯属多余的偏差。
+
+2. **情况二：$L\le\hat\theta\le U$（本来就在区间内）**。截断没动它，$\tilde\theta=\hat\theta$，因此
+
+$$
+\lvert\tilde\theta-\theta^*\rvert=\lvert\hat\theta-\theta^*\rvert.
+$$
+
+误差保持不变。
+
+3. **情况三：$\hat\theta>U$（往右越界）**。截断把 $\hat\theta$ 按回右端点 $\tilde\theta=U$。此时数轴上顺序是 $\theta^*\le U<\hat\theta$，所以 $U-\theta^*\ge 0$ 且 $\hat\theta-U>0$，于是
+
+$$
+\lvert\tilde\theta-\theta^*\rvert
+=U-\theta^*
+<(U-\theta^*)+(\hat\theta-U)
+=\hat\theta-\theta^*
+=\lvert\hat\theta-\theta^*\rvert.
+$$
+
+误差同样**严格变小**，砍掉了 $\hat\theta-U$ 这段多余偏差。
+
+### 为什么均方误差（MSE）必然跟着下降？
+
+三种情况合起来，对**每一次**随机抽样实现都逐点成立 $\lvert\tilde\theta-\theta^*\rvert\le\lvert\hat\theta-\theta^*\rvert$。因为两边都非负，同时平方后依然逐点成立
+
+$$
+(\tilde\theta-\theta^*)^2\le(\hat\theta-\theta^*)^2.
+$$
+
+两边同时取期望，由期望的单调性立刻推出
+
+$$
+\mathrm{MSE}(\tilde\theta)
+=\mathbb E\big[(\tilde\theta-\theta^*)^2\big]
+\le\mathbb E\big[(\hat\theta-\theta^*)^2\big]
+=\mathrm{MSE}(\hat\theta).
+$$
+
+而且只要原始估计 $\hat\theta$ 有正概率飞出 $[L,U]$，上面的不等号就是**严格小于**！在更高维空间里，只要把闭区间换成任意闭凸集，往凸集上做最近点投影同样满足这条“非扩张”性质，所以它叫**凸区间截断投影**。
 
 算一个具体数字感受威力。设真实参数 $\theta^*=0.60$，可信区间是 $[L,U]=[0.50,0.70]$：
 - 小样本波动让原始估计飘到了 $\hat\theta=0.85$，此时绝对误差是 $\lvert 0.85-0.60\rvert=0.25$，平方误差是 $0.0625$；

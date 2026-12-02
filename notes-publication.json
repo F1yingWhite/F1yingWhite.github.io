@@ -846,7 +846,7 @@
       "file": "数学/概率论与统计/01-样本空间、条件概率与贝叶斯更新.md",
       "source": "数学/概率论与统计/01-样本空间、条件概率与贝叶斯更新.md",
       "published": "2026-11-30",
-      "sha256": "5c46b26c4e1743c2a0f0013b3b1a5909feb5eb053376939482f0b6047eb8d51c",
+      "sha256": "cc0f1ebe631d60ffec193bfa44dded6f800ca6a8425f33ae4b329aade8eddec0",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0012": {
@@ -854,7 +854,7 @@
       "file": "数学/概率论与统计/02-随机变量、常见分布与直觉画像.md",
       "source": "数学/概率论与统计/02-随机变量、常见分布与直觉画像.md",
       "published": "2026-11-30",
-      "sha256": "40a25573997f09893f9f16f4602da790a7841c4c3db79f83fdf6d5cfbfda26a0",
+      "sha256": "03b32267ea96a2f067190d99a156c19b1107b8adad890185cb5f8d1a547acaa0",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0013": {
@@ -862,7 +862,7 @@
       "file": "数学/概率论与统计/03-期望、方差、联合分布与条件期望.md",
       "source": "数学/概率论与统计/03-期望、方差、联合分布与条件期望.md",
       "published": "2026-11-30",
-      "sha256": "21a5abc936e316dc695469ea9d59a374cd4f2b6883aaf27353da491afd1a529a",
+      "sha256": "3b66e6e7b37481c889342ca5548b3acff826cc203c51a9c6b59a5d626098369d",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0014": {
@@ -870,7 +870,7 @@
       "file": "数学/概率论与统计/04-大数定律、中心极限定理与尾巴界.md",
       "source": "数学/概率论与统计/04-大数定律、中心极限定理与尾巴界.md",
       "published": "2026-11-30",
-      "sha256": "d81e1a8c4435d96bd6216b85199b4afcbd24d4d423d487c9ea13b8360604d38e",
+      "sha256": "f73891029d74dd1bb27ddf1b78b81728b28f80e8b33dd212dcdde3b2574b9e0d",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0015": {
@@ -878,7 +878,7 @@
       "file": "数学/概率论与统计/05-参数估计、极大似然与假设检验.md",
       "source": "数学/概率论与统计/05-参数估计、极大似然与假设检验.md",
       "published": "2026-11-30",
-      "sha256": "d7ec10e93d5c4b37904805b67989c9058d0982b70306aca2c5d18f4ed542a828",
+      "sha256": "8166726e6f0732b99702c33aeca9334a56f80702b60bfc9c3b9920030e4b5c30",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0016": {
@@ -886,7 +886,7 @@
       "file": "数学/概率论与统计/06-对数几率、恰当评分规则与概率校准.md",
       "source": "数学/概率论与统计/06-对数几率、恰当评分规则与概率校准.md",
       "published": "2026-11-30",
-      "sha256": "5df7b45ec1e46c36cb778432f643a56240cd79ffb62d999c31eea3cc0ce53129",
+      "sha256": "7295df0187f81717c9427d93ceaa892c2281d88547fae801fc557ad031cef2c2",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0017": {
@@ -894,7 +894,7 @@
       "file": "数学/概率论与统计/07-缺失数据、分布偏移与偏移去混杂.md",
       "source": "数学/概率论与统计/07-缺失数据、分布偏移与偏移去混杂.md",
       "published": "2026-11-30",
-      "sha256": "8359b2724630850e108833682564573c88b8e08cb74364012e8b9a8c8f0f9851",
+      "sha256": "39278860654d81b44e3b26fd64dae0f5b099a339f79d1174e841f6fdfa55a9d9",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0018": {
@@ -902,7 +902,7 @@
       "file": "数学/概率论与统计/08-非对称代价、信息价值与预算排序.md",
       "source": "数学/概率论与统计/08-非对称代价、信息价值与预算排序.md",
       "published": "2026-11-30",
-      "sha256": "2d9c1c6bed2fd6e1f3208f20bc325bbc17c9f1b8df8898f9a1d4ae0cf8d875db",
+      "sha256": "25b5d6836a8807a35f5b154e2c0a786600e33fd39f2190c8408a6975d9a6c3d3",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0019": {
@@ -910,7 +910,7 @@
       "file": "数学/概率论与统计/09-经验分布、DKW-置信带与截断收缩.md",
       "source": "数学/概率论与统计/09-经验分布、DKW 置信带与截断收缩.md",
       "published": "2026-11-30",
-      "sha256": "20846464988c638c7a34e4cac34c5213809a96cbf1b48bec92f9ce25774e446e",
+      "sha256": "2ea1c8ac7b68f40a70bd3dc7bc0a86ce02b07421187d31112931bfac5d44ced1",
       "legacy": false
     },
     "note:8f4c1a10-2e6b-5c4d-9a01-7b3e5f1a0020": {
@@ -918,7 +918,7 @@
       "file": "数学/概率论与统计/10-共形预测、选择性预测与有限样本认证.md",
       "source": "数学/概率论与统计/10-共形预测、选择性预测与有限样本认证.md",
       "published": "2026-11-30",
-      "sha256": "259ea2b9ce12aa72a99db3ef772bf34beb5b81e1e460f4c702e68f9c827e833f",
+      "sha256": "83f3d22e6669d5ea3dab0b1840369e41683c2722102929de3fce14e176d77b8c",
       "legacy": false
     }
   }

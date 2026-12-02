@@ -6,9 +6,10 @@ import { url } from "../../utils/url-utils";
 interface Props {
 	class?: string;
 	headings: MarkdownHeading[];
+	tocHeadingsHtml?: string[];
 }
 
-let { headings = [] } = Astro.props;
+let { headings = [], tocHeadingsHtml } = Astro.props;
 
 let minDepth = 10;
 for (const heading of headings) {
@@ -27,13 +28,21 @@ const removeTailingHash = (text: string) => {
 	return text.substring(0, lastIndexOfHash);
 };
 
-let heading1Count = 1;
+const hasHeadingHtml =
+	Array.isArray(tocHeadingsHtml) && tocHeadingsHtml.length === headings.length;
 
-const maxLevel = siteConfig.toc.depth;
+const visibleHeadings = headings
+	.map((heading, idx) => ({
+		...heading,
+		html: hasHeadingHtml ? tocHeadingsHtml[idx] : undefined,
+	}))
+	.filter((heading) => heading.depth < minDepth + siteConfig.toc.depth);
+
+let heading1Count = 1;
 ---
 {isPostsRoute &&
 <table-of-contents class:list={[className, "group"]}>
-    {headings.filter((heading) => heading.depth < minDepth + maxLevel).map((heading) =>
+    {visibleHeadings.map((heading) =>
             <a href={`#${heading.slug}`} class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl
         hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2
     ">
@@ -49,15 +58,28 @@ const maxLevel = siteConfig.toc.depth;
                     {heading.depth == minDepth + 1 && <div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div>}
                     {heading.depth == minDepth + 2 && <div class="transition w-1.5 h-1.5 rounded-sm bg-black/5 dark:bg-white/10"></div>}
                 </div>
-                <div class:list={["transition text-sm", {
-                    "text-50": heading.depth == minDepth || heading.depth == minDepth + 1,
-                    "text-30": heading.depth == minDepth + 2,
-                }]}>{removeTailingHash(heading.text)}</div>
+                {heading.html !== undefined ? (
+                    <div class:list={["transition text-sm toc-heading-text", {
+                        "text-50": heading.depth == minDepth || heading.depth == minDepth + 1,
+                        "text-30": heading.depth == minDepth + 2,
+                    }]} set:html={heading.html}></div>
+                ) : (
+                    <div class:list={["transition text-sm toc-heading-text", {
+                        "text-50": heading.depth == minDepth || heading.depth == minDepth + 1,
+                        "text-30": heading.depth == minDepth + 2,
+                    }]}>{removeTailingHash(heading.text)}</div>
+                )}
             </a>
     )}
     <div id="active-indicator" style="opacity: 0" class:list={[{'hidden': headings.length == 0}, "-z-10 absolute bg-[var(--toc-btn-hover)] left-0 right-0 rounded-xl transition-all " +
         "group-hover:bg-transparent border-2 border-[var(--toc-btn-hover)] group-hover:border-[var(--toc-btn-active)] border-dashed"]}></div>
 </table-of-contents>}
+
+<style is:global>
+    #toc .toc-heading-text .katex {
+        font-size: 1.05em;
+    }
+</style>
 
 <script>
 class TableOfContents extends HTMLElement {
