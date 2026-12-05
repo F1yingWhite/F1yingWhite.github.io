@@ -422,7 +422,7 @@
       "file": "数学/学习导航.md",
       "source": "数学/00-数学学习导航.md",
       "published": "2026-11-03",
-      "sha256": "8234dc2fc719d608947895b455019e669c5bba4f703198cf7a43f8d371ce963e",
+      "sha256": "b365cbd8c8c5783444d6b088bca9d03b21e69c427ccdc8477228210de5174723",
       "legacy": false
     },
     "note:876462f9-53c4-5c25-8ebe-e19c8751bb56": {
@@ -919,6 +919,22 @@
       "source": "数学/概率论与统计/10-共形预测、选择性预测与有限样本认证.md",
       "published": "2026-11-30",
       "sha256": "83f3d22e6669d5ea3dab0b1840369e41683c2722102929de3fce14e176d77b8c",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0000": {
+      "slug": "数学/优化与强化学习/00-学习路线与直觉地图",
+      "file": "数学/优化与强化学习/00-学习路线与直觉地图.md",
+      "source": "数学/优化与强化学习/00-学习路线与直觉地图.md",
+      "published": "2026-12-05",
+      "sha256": "57d5b91b5a0fe9141689686f708c0c6e84f7514e1e62f1ef037c3b667f56def7",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0001": {
+      "slug": "数学/优化与强化学习/01-Bregman-散度、镜像下降与-KL-正则策略优化",
+      "file": "数学/优化与强化学习/01-Bregman-散度、镜像下降与-KL-正则策略优化.md",
+      "source": "数学/优化与强化学习/01-Bregman 散度、镜像下降与 KL 正则策略优化.md",
+      "published": "2026-12-05",
+      "sha256": "9234233581c08d589d4016e1cbbb1a99a226b4ad0de18a90dab173f1447f3b21",
       "legacy": false
     }
   }
