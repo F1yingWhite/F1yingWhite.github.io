@@ -4,7 +4,7 @@
     .card-base {
         @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] transition;
     }
-    h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, blockquote, code, pre, table, th, td, strong {
+    h1, h2, h3, h4, h5, h6, p, a, li, ul, ol, blockquote, code, pre, table, th, td, strong {
         @apply transition;
     }
     .card-shadow {
@@ -149,4 +149,107 @@
         color: var(--codeblock-bg);
     }
   }
+}
+
+@media (max-width: 1535px) {
+    #toc-wrapper {
+        position: fixed;
+        top: 5.25rem;
+        right: 1rem;
+        width: min(20rem, calc(100vw - 2rem));
+        max-height: calc(100vh - 7rem);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        background: var(--float-panel-bg);
+        border-radius: var(--radius-large);
+        border: 1px solid var(--line-divider);
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.22);
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(0.75rem);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    :root.toc-drawer-open #toc-wrapper {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+    }
+
+    #toc-inner-wrapper {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 7rem);
+        padding: 0.5rem 0.75rem;
+        overflow-y: auto;
+        overflow-x: hidden;
+        mask-image: linear-gradient(to bottom, transparent 0%, black 1rem, black calc(100% - 1rem), transparent 100%);
+    }
+
+    #toc-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    :root.toc-drawer-open #toc-drawer-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #toc-drawer-toggle:not(.hidden) {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        z-index: 50;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        border-radius: var(--radius-large);
+        background: var(--card-bg);
+        color: var(--primary);
+        border: 1px solid var(--line-divider);
+        box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.14);
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #toc-drawer-toggle:hover {
+        background: var(--btn-card-bg-hover);
+    }
+
+    #toc-drawer-toggle:active {
+        background: var(--btn-card-bg-active);
+        transform: scale(0.95);
+    }
+
+    #toc-drawer-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+
+@media (min-width: 1536px) {
+    #toc-wrapper {
+        max-height: calc(100vh - 10rem);
+    }
+
+    #toc-inner-wrapper {
+        height: auto;
+        max-height: calc(100vh - 10rem);
+    }
+
+    #toc-drawer-backdrop,
+    #toc-drawer-toggle {
+        display: none;
+    }
 }

@@ -20,17 +20,18 @@
     }
 
     a:not(.no-styling) {
-        @apply relative bg-none link font-medium text-[var(--primary)]
-        underline decoration-[var(--link-underline)] decoration-1 decoration-dashed underline-offset-4;
+        @apply relative bg-none font-medium text-[var(--primary)] rounded px-0.5 transition-colors;
+        display: inline;
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
-        display: inline-block;
-    
+        overflow-wrap: anywhere;
+        text-decoration: underline dashed 1px var(--link-underline);
+        text-underline-offset: 0.2em;
+
         &:hover, &:active {
-            @apply decoration-transparent;
             background: var(--btn-plain-bg-hover);
-            border-bottom: 1px dashed var(--link-hover);
-            text-decoration: none;
+            text-decoration: underline dashed 1px var(--primary);
+            text-underline-offset: 0.2em;
         }
     }
 
@@ -44,27 +45,21 @@
         &:after {
             content:none;
         }
-
-        counter-reset: line;
-        span.line {
-            &:before {
-                @apply text-white/25 mr-4 w-4 inline-block;
-                content: counter(line);
-                counter-increment: line;
-                direction: rtl;
-            }
-            &:last-child:empty, &:last-child:has(> span:empty:only-child) {
-                display: none;
-            }
-        }
     }
 
     .copy-btn {
         all: initial;
         @apply btn-regular-dark opacity-0 shadow-lg shadow-black/50 absolute active:scale-90 h-8 w-8 top-3 right-3 text-sm rounded-lg transition-all ease-in-out z-20 cursor-pointer;
     }
-    .frame:hover .copy-btn {
+    .frame:hover .copy-btn,
+    .frame:focus-within .copy-btn,
+    .copy-btn:focus-visible,
+    .copy-btn.success {
         opacity: 1;
+    }
+    .copy-btn:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
     }
 
     .copy-btn-icon {
@@ -112,10 +107,116 @@
 
     }
 
+    .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        padding: 0.5rem 0.25rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .katex-display > .katex {
+        max-width: none;
+    }
+
     .katex-display-container {
         max-width: 100%;
         overflow-x: auto;
+        overflow-y: hidden;
         margin: 1em 0;
+        -webkit-overflow-scrolling: touch;
     }
-    
+
+    .md-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.5rem 0;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line-divider);
+    }
+
+    .md-table-wrapper > table {
+        margin: 0;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.925rem;
+        line-height: 1.6;
+        margin: 1.5rem 0;
+
+        thead {
+            background: var(--btn-regular-bg);
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        th {
+            padding: 0.65rem 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            color: var(--tw-prose-headings);
+            vertical-align: middle;
+        }
+
+        td {
+            padding: 0.6rem 0.9rem;
+            border-bottom: 1px solid var(--line-divider);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(0, 0, 0, 0.018);
+        }
+
+        tbody tr:hover {
+            background: var(--btn-plain-bg-hover);
+        }
+
+        td .katex,
+        th .katex {
+            white-space: nowrap;
+        }
+    }
+}
+
+:root.dark .custom-md table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+:root.dark .custom-md img[src^="/notes-assets/"][src$=".svg"] {
+    filter: invert(0.88) hue-rotate(180deg);
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (hover: none) {
+    .custom-md .copy-btn {
+        opacity: 0.85;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-md table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line-divider);
+    }
+
+    .custom-md .md-table-wrapper > table {
+        display: table;
+        overflow-x: visible;
+        border: none;
+        border-radius: 0;
+    }
 }

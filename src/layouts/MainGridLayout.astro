@@ -13,6 +13,7 @@ import {
 	BANNER_HEIGHT_EXTEND,
 	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
 } from "../constants/constants";
+import { url } from "../utils/url-utils";
 import Layout from "./Layout.astro";
 
 interface Props {
@@ -37,6 +38,10 @@ const {
 const hasBannerCredit =
 	siteConfig.banner.enable && siteConfig.banner.credit.enable;
 const hasBannerLink = !!siteConfig.banner.credit.url;
+const hasTocHeadings =
+	siteConfig.toc.enable &&
+	Astro.url.pathname.startsWith(url("/posts/")) &&
+	headings.length > 0;
 
 const mainPanelTop = siteConfig.banner.enable
 	? `calc(${BANNER_HEIGHT}vh - ${MAIN_PANEL_OVERLAPS_BANNER_HEIGHT}rem)`
@@ -69,7 +74,7 @@ const mainPanelTop = siteConfig.banner.enable
     mx-auto gap-4 px-0 md:px-4"
         >
             <!-- Banner image credit -->
-            {hasBannerCredit && <a href={siteConfig.banner.credit.url} id="banner-credit" target="_blank" rel="noopener" aria-label="Visit image source"
+            {hasBannerCredit && <a href={siteConfig.banner.credit.url} id="banner-credit" target="_blank" rel="noopener noreferrer" aria-label="Visit image source"
                                    class:list={["group onload-animation transition-all absolute flex justify-center items-center rounded-full " +
                                    "px-3 right-4 -top-[3.25rem] bg-black/60 hover:bg-black/70 h-9", {"hover:pr-9 active:bg-black/80": hasBannerLink}]}
             >
@@ -104,18 +109,16 @@ const mainPanelTop = siteConfig.banner.enable
     </div>
 </div>
 
-<!-- The things that should be under the banner, only the TOC for now -->
-<div class="absolute w-full z-0 hidden 2xl:block">
+<!-- Responsive TOC: persistent right rail on >=2xl, slide-over drawer on <2xl -->
+<div class="absolute w-full top-0 pointer-events-none">
     <div class="relative max-w-[var(--page-width)] mx-auto">
         <!-- TOC component -->
-        {siteConfig.toc.enable && <div id="toc-wrapper" class:list={["hidden lg:block transition absolute top-0 -right-[var(--toc-width)] w-[var(--toc-width)] items-center",
-            {"toc-hide": siteConfig.banner.enable}]}
-        >
-            <div id="toc-inner-wrapper" class="fixed top-14 w-[var(--toc-width)] h-[calc(100vh_-_20rem)] overflow-y-scroll overflow-x-hidden hide-scrollbar">
-                <div id="toc" class="w-full h-full transition-swup-fade ">
-                    <div class="h-8 w-full"></div>
+        {siteConfig.toc.enable && <div id="toc-wrapper" class="transition 2xl:block 2xl:absolute 2xl:top-0 2xl:-right-[var(--toc-width)] 2xl:w-[var(--toc-width)] 2xl:pointer-events-auto">
+            <div id="toc-inner-wrapper" class="w-full 2xl:fixed 2xl:top-14 2xl:w-[var(--toc-width)] 2xl:max-h-[calc(100vh-10rem)] overflow-y-auto overflow-x-hidden hide-scrollbar">
+                <div id="toc" class="w-full transition-swup-fade">
+                    <div class="h-4 2xl:h-8 w-full"></div>
                     <TOC headings={headings} tocHeadingsHtml={tocHeadingsHtml}></TOC>
-                    <div class="h-8 w-full"></div>
+                    <div class="h-4 2xl:h-8 w-full"></div>
                 </div>
             </div>
         </div>}
@@ -124,4 +127,96 @@ const mainPanelTop = siteConfig.banner.enable
         {!siteConfig.toc.enable && <div id="toc"></div>}
     </div>
 </div>
+
+{siteConfig.toc.enable && (
+    <>
+        <div id="toc-drawer-backdrop" aria-hidden="true" class="2xl:hidden"></div>
+        <button
+            id="toc-drawer-toggle"
+            type="button"
+            aria-label="目录"
+            aria-controls="toc-wrapper"
+            aria-expanded="false"
+            class:list={[
+                "2xl:hidden fixed right-4 bottom-20 lg:right-6 lg:bottom-[5.75rem] z-50 w-11 h-11 min-w-[44px] min-h-[44px]",
+                { hidden: !hasTocHeadings },
+            ]}
+        >
+            <Icon name="material-symbols:toc-rounded" class="text-[1.5rem]"></Icon>
+        </button>
+    </>
+)}
+
+<script>
+const TOC_DRAWER_CLASS = "toc-drawer-open";
+
+function setTocDrawerOpen(open: boolean) {
+	document.documentElement.classList.toggle(TOC_DRAWER_CLASS, open);
+	const toggleBtn = document.getElementById("toc-drawer-toggle");
+	if (toggleBtn) {
+		toggleBtn.setAttribute("aria-expanded", String(open));
+	}
+}
+
+function syncTocDrawerToggle() {
+	const toggleBtn = document.getElementById("toc-drawer-toggle");
+	if (!toggleBtn) return;
+	const hasHeadings = !!document.querySelector('#toc a[href^="#"]');
+	toggleBtn.classList.toggle("hidden", !hasHeadings);
+	if (!hasHeadings) {
+		setTocDrawerOpen(false);
+	}
+}
+
+function setupTocDrawer() {
+	const win = window as Window & { __tocDrawerBound?: boolean };
+	if (win.__tocDrawerBound) return;
+	win.__tocDrawerBound = true;
+
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+
+		if (target.closest("#toc-drawer-toggle")) {
+			const isOpen = document.documentElement.classList.contains(TOC_DRAWER_CLASS);
+			setTocDrawerOpen(!isOpen);
+			return;
+		}
+
+		if (target.closest("#toc-drawer-backdrop")) {
+			setTocDrawerOpen(false);
+			return;
+		}
+
+		if (target.closest('#toc a[href^="#"]')) {
+			setTocDrawerOpen(false);
+		}
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && document.documentElement.classList.contains(TOC_DRAWER_CLASS)) {
+			setTocDrawerOpen(false);
+			document.getElementById("toc-drawer-toggle")?.focus();
+		}
+	});
+
+	const bindSwup = () => {
+		window.swup?.hooks?.on("visit:start", () => {
+			setTocDrawerOpen(false);
+		});
+		window.swup?.hooks?.on("content:replace", () => {
+			syncTocDrawerToggle();
+		});
+	};
+
+	if (window.swup?.hooks) {
+		bindSwup();
+	} else {
+		document.addEventListener("swup:enable", bindSwup, { once: true });
+	}
+}
+
+setupTocDrawer();
+syncTocDrawerToggle();
+</script>
 </Layout>

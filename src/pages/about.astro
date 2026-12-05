@@ -1,10 +1,17 @@
 ---
-
 import { getEntry, render } from "astro:content";
 import Markdown from "@components/misc/Markdown.astro";
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "../config";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+import {
+	getCategoryList,
+	getSortedPosts,
+	getTagList,
+} from "../utils/content-utils";
+import { url } from "../utils/url-utils";
 
 const aboutPost = await getEntry("spec", "about");
 
@@ -13,13 +20,115 @@ if (!aboutPost) {
 }
 
 const { Content } = await render(aboutPost);
+
+const [posts, categories, tags] = await Promise.all([
+	getSortedPosts(),
+	getCategoryList(),
+	getTagList(),
+]);
+
+const totalPosts = posts.length;
+const totalCategories = categories.length;
+const totalTags = tags.length;
+const topCategory = categories[0];
+const isZh = siteConfig.lang.toLowerCase().startsWith("zh");
 ---
 <MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
+    <div class="flex flex-col gap-4 w-full">
+        <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+            <div class="card-base z-10 px-5 md:px-9 py-6 relative w-full">
+                <Markdown class="mt-2">
+                    <Content />
+                </Markdown>
+            </div>
         </div>
+
+        <section
+            aria-label={isZh ? "博客统计概览" : "Blog Stats Overview"}
+            class="card-base z-10 px-5 md:px-9 py-6 relative w-full"
+        >
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <h2 class="font-bold text-lg text-90 relative pl-3.5
+                    before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)]
+                    before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2">
+                    {isZh ? "博客概览" : "Blog Stats Overview"}
+                </h2>
+                <a
+                    href={url("/archive/")}
+                    class="text-sm font-medium text-[var(--primary)] hover:underline inline-flex items-center gap-0.5"
+                >
+                    <span>{i18n(I18nKey.archive)}</span>
+                    <Icon name="material-symbols:chevron-right-rounded" class="text-base" />
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <a
+                    href={url("/archive/")}
+                    class="group rounded-xl p-4 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] hover:border-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition flex flex-col gap-1.5"
+                >
+                    <div class="flex items-center justify-between text-black/60 dark:text-white/60 text-xs sm:text-sm font-medium">
+                        <span>{isZh ? "已发布文章" : "Posts"}</span>
+                        <Icon name="material-symbols:article-outline-rounded" class="text-lg text-[var(--primary)] shrink-0" />
+                    </div>
+                    <div class="text-2xl font-bold text-90 tabular-nums leading-tight">
+                        {totalPosts}
+                    </div>
+                    <div class="text-xs text-black/60 dark:text-white/60">
+                        {isZh ? "持续更新笔记" : "Published entries"}
+                    </div>
+                </a>
+
+                <a
+                    href={url("/archive/")}
+                    class="group rounded-xl p-4 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] hover:border-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition flex flex-col gap-1.5"
+                >
+                    <div class="flex items-center justify-between text-black/60 dark:text-white/60 text-xs sm:text-sm font-medium">
+                        <span>{i18n(I18nKey.categories)}</span>
+                        <Icon name="material-symbols:book-2-outline-rounded" class="text-lg text-[var(--primary)] shrink-0" />
+                    </div>
+                    <div class="text-2xl font-bold text-90 tabular-nums leading-tight">
+                        {totalCategories}
+                    </div>
+                    <div class="text-xs text-black/60 dark:text-white/60">
+                        {isZh ? "知识主题分区" : "Topic areas"}
+                    </div>
+                </a>
+
+                <a
+                    href={url("/archive/")}
+                    class="group rounded-xl p-4 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] hover:border-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition flex flex-col gap-1.5"
+                >
+                    <div class="flex items-center justify-between text-black/60 dark:text-white/60 text-xs sm:text-sm font-medium">
+                        <span>{i18n(I18nKey.tags)}</span>
+                        <Icon name="material-symbols:tag-rounded" class="text-lg text-[var(--primary)] shrink-0" />
+                    </div>
+                    <div class="text-2xl font-bold text-90 tabular-nums leading-tight">
+                        {totalTags}
+                    </div>
+                    <div class="text-xs text-black/60 dark:text-white/60">
+                        {isZh ? "细分内容标签" : "Content tags"}
+                    </div>
+                </a>
+
+                {topCategory && (
+                    <a
+                        href={topCategory.url}
+                        class="group rounded-xl p-4 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] hover:border-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition flex flex-col gap-1.5"
+                    >
+                        <div class="flex items-center justify-between text-black/60 dark:text-white/60 text-xs sm:text-sm font-medium">
+                            <span>{isZh ? "最多分类" : "Top Category"}</span>
+                            <Icon name="material-symbols:star-outline-rounded" class="text-lg text-[var(--primary)] shrink-0" />
+                        </div>
+                        <div class="text-xl sm:text-2xl font-bold text-90 truncate leading-tight" title={topCategory.name}>
+                            {topCategory.name}
+                        </div>
+                        <div class="text-xs text-black/60 dark:text-white/60 tabular-nums">
+                            {topCategory.count} {i18n(topCategory.count === 1 ? I18nKey.postCount : I18nKey.postsCount)}
+                        </div>
+                    </a>
+                )}
+            </div>
+        </section>
     </div>
 </MainGridLayout>

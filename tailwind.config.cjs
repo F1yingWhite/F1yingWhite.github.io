@@ -6,7 +6,14 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Roboto", "sans-serif", ...defaultTheme.fontFamily.sans],
+        sans: [
+          "Roboto",
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans SC",
+          "Microsoft YaHei",
+          ...defaultTheme.fontFamily.sans,
+        ],
       },
     },
   },
