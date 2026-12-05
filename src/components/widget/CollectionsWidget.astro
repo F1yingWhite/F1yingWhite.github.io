@@ -1,0 +1,43 @@
+---
+import { getResolvedCollections } from "@utils/collections";
+import { url } from "@utils/url-utils";
+import ButtonLink from "../control/ButtonLink.astro";
+import WidgetLayout from "./WidgetLayout.astro";
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+
+const className = Astro.props.class;
+const style = Astro.props.style;
+
+const collections = await getResolvedCollections();
+const topCollections = [...collections]
+	.sort((a, b) => {
+		const diff = b.latestDate.getTime() - a.latestDate.getTime();
+		if (diff !== 0) return diff;
+		return b.count - a.count;
+	})
+	.slice(0, 6);
+---
+
+<WidgetLayout name="合集专栏" id="collections-widget" class={className} style={style}>
+	{topCollections.map((col) => (
+		<ButtonLink
+			url={col.url}
+			badge={String(col.count)}
+			label={`浏览合集 ${col.title}`}
+		>
+			{col.shortTitle || col.title}
+		</ButtonLink>
+	))}
+	<div class="pt-2 mt-1 border-t border-black/[0.06] dark:border-white/[0.08]">
+		<a
+			href={url("/collections/")}
+			class="flex items-center justify-center w-full h-9 rounded-lg text-sm font-medium text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition"
+		>
+			查看全部 {collections.length} 个合集 →
+		</a>
+	</div>
+</WidgetLayout>

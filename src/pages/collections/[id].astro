@@ -1,0 +1,156 @@
+---
+import { COLLECTION_SHELVES } from "@/data/collections";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getResolvedCollections, type ResolvedCollection } from "@utils/collections";
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
+import { getPostUrlBySlug, url } from "@utils/url-utils";
+import type { GetStaticPaths } from "astro";
+import { Icon } from "astro-icon/components";
+
+export const getStaticPaths = (async () => {
+	const collections = await getResolvedCollections();
+	return collections.map((collection) => ({
+		params: { id: collection.id },
+		props: { collection },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	collection: ResolvedCollection;
+}
+
+const { collection } = Astro.props;
+const shelfInfo = COLLECTION_SHELVES[collection.shelf];
+
+const renderedItems = await Promise.all(
+	collection.posts.map(async (entry, idx) => {
+		const { remarkPluginFrontmatter } = await entry.render();
+		return {
+			entry,
+			index: idx + 1,
+			words: Number(remarkPluginFrontmatter.words ?? 0),
+			minutes: Number(remarkPluginFrontmatter.minutes ?? 0),
+			excerpt: String(remarkPluginFrontmatter.excerpt ?? ""),
+		};
+	}),
+);
+
+const totalWords = renderedItems.reduce((sum, item) => sum + item.words, 0);
+const totalMinutes = renderedItems.reduce((sum, item) => sum + item.minutes, 0);
+const startPost = collection.firstPost;
+---
+
+<MainGridLayout title={collection.title} description={collection.description}>
+	<!-- Hero Card -->
+	<div class="card-base px-6 md:px-9 py-6 md:py-7 mb-4 onload-animation">
+		<div class="flex flex-wrap items-center gap-2 text-xs font-medium text-black/60 dark:text-white/60 mb-3">
+			<a href={url("/collections/")} class="hover:text-[var(--primary)] transition">
+				合集专栏
+			</a>
+			<span>/</span>
+			<span>{shelfInfo.title}</span>
+		</div>
+
+		<div class="flex items-start gap-3.5 mb-3">
+			<div class="h-11 w-11 rounded-xl bg-[var(--btn-regular-bg)] text-[var(--primary)] flex items-center justify-center shrink-0 mt-0.5">
+				<Icon name={collection.icon} class="text-2xl" />
+			</div>
+			<div class="min-w-0">
+				<h1 class="text-2xl md:text-3xl font-bold text-90 leading-snug mb-1.5">
+					{collection.title}
+				</h1>
+				<p class="text-sm md:text-base text-75 leading-relaxed">
+					{collection.description}
+				</p>
+			</div>
+		</div>
+
+		<!-- Stats Pills -->
+		<div class="flex flex-wrap items-center gap-2.5 text-xs md:text-sm text-black/65 dark:text-white/65 mb-5">
+			<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] tabular-nums">
+				<Icon name="material-symbols:collections-bookmark-rounded" class="text-base text-[var(--primary)]" />
+				<span>{collection.count} 篇文章</span>
+			</span>
+			{totalWords > 0 && (
+				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] tabular-nums">
+					<Icon name="material-symbols:notes-rounded" class="text-base text-[var(--primary)]" />
+					<span>约 {totalWords.toLocaleString("en-US")} 字</span>
+				</span>
+			)}
+			{totalMinutes > 0 && (
+				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] tabular-nums">
+					<Icon name="material-symbols:schedule-outline-rounded" class="text-base text-[var(--primary)]" />
+					<span>约 {totalMinutes} 分钟</span>
+				</span>
+			)}
+			<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] tabular-nums">
+				<Icon name="material-symbols:calendar-today-outline-rounded" class="text-base text-[var(--primary)]" />
+				<span>最近更新 {formatDateToYYYYMMDD(collection.latestDate)}</span>
+			</span>
+		</div>
+
+		<!-- Actions -->
+		<div class="flex flex-wrap items-center gap-3">
+			<a
+				href={getPostUrlBySlug(startPost.slug)}
+				class="btn-regular rounded-xl px-4 h-10 text-sm font-semibold gap-1.5"
+			>
+				<span>{collection.sort === "chapter-asc" ? "从第 1 篇开始阅读" : "阅读最新一篇"}</span>
+				<Icon name="material-symbols:arrow-forward-rounded" class="text-lg" />
+			</a>
+			<a
+				href={url("/collections/")}
+				class="btn-plain rounded-xl px-4 h-10 text-sm font-medium border border-black/10 dark:border-white/10 gap-1.5"
+			>
+				<Icon name="material-symbols:chevron-left-rounded" class="text-lg" />
+				<span>全部合集</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- Ordered Post List -->
+	<div class="card-base px-4 md:px-7 py-5 mb-4 onload-animation">
+		<div class="flex items-center justify-between px-2 mb-3">
+			<h2 class="text-base md:text-lg font-bold text-90">
+				目录列表（{collection.sort === "chapter-asc" ? "按章节顺序" : "按发布时间"}）
+			</h2>
+			<span class="text-xs text-black/60 dark:text-white/60 tabular-nums">
+				共 {collection.count} 篇
+			</span>
+		</div>
+
+		<div class="flex flex-col divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+			{renderedItems.map(({ entry, index, words, minutes, excerpt }) => (
+				<a
+					href={getPostUrlBySlug(entry.slug)}
+					class="group flex items-start justify-between gap-3 md:gap-4 px-2.5 md:px-3 py-3.5 rounded-xl hover:bg-[var(--btn-plain-bg-hover)] transition"
+				>
+					<div class="flex items-start gap-3 min-w-0">
+						<span class="mt-0.5 h-7 min-w-[2rem] px-1.5 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] text-xs font-bold flex items-center justify-center tabular-nums shrink-0">
+							{String(index).padStart(2, "0")}
+						</span>
+						<div class="min-w-0">
+							<div class="font-semibold text-base md:text-[1.05rem] text-90 group-hover:text-[var(--primary)] transition leading-snug break-words">
+								{entry.data.title}
+							</div>
+							{(entry.data.description || excerpt) && (
+								<p class="text-xs md:text-sm text-black/60 dark:text-white/60 mt-1 line-clamp-2 leading-relaxed">
+									{entry.data.description || excerpt}
+								</p>
+							)}
+							<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-black/55 dark:text-white/55 mt-1.5 tabular-nums">
+								<span>{formatDateToYYYYMMDD(entry.data.published)}</span>
+								{words > 0 && <span>{words} 字</span>}
+								{minutes > 0 && <span>{minutes} 分钟</span>}
+							</div>
+						</div>
+					</div>
+					<Icon
+						name="material-symbols:chevron-right-rounded"
+						class="text-2xl text-black/35 dark:text-white/35 group-hover:text-[var(--primary)] group-hover:translate-x-0.5 transition shrink-0 mt-1"
+					/>
+				</a>
+			))}
+		</div>
+	</div>
+</MainGridLayout>

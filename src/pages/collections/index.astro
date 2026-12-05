@@ -1,0 +1,100 @@
+---
+import CollectionCard from "@components/CollectionCard.astro";
+import { COLLECTION_SHELVES, type CollectionShelf } from "@/data/collections";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getHomeFeedStats, getResolvedCollections } from "@utils/collections";
+import { getPostUrlBySlug, url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+
+const collections = await getResolvedCollections();
+const stats = await getHomeFeedStats();
+
+const shelfOrder: CollectionShelf[] = ["math", "ai-eng"];
+const groupedShelves = shelfOrder
+	.map((shelfKey) => ({
+		key: shelfKey,
+		meta: COLLECTION_SHELVES[shelfKey],
+		items: collections.filter((c) => c.shelf === shelfKey),
+	}))
+	.filter((s) => s.items.length > 0);
+---
+
+<MainGridLayout
+	title="合集专栏"
+	description="按数学课程体系与 AI 论文工程专题整理的博客合集"
+>
+	<!-- Hub Header -->
+	<div class="card-base px-6 md:px-9 py-6 mb-4 onload-animation">
+		<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+			<div>
+				<div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)] bg-[var(--btn-regular-bg)] px-2.5 py-1 rounded-lg mb-2">
+					<Icon name="material-symbols:collections-bookmark-rounded" class="text-[0.95rem]" />
+					<span>合集导航</span>
+				</div>
+				<h1 class="text-2xl md:text-3xl font-bold text-90 mb-1.5">专栏与课程合集</h1>
+				<p class="text-sm md:text-base text-black/65 dark:text-white/65">
+					共整理 {stats.collectionCount} 个专题合集（涵盖 {stats.foldedPostCount} 篇系列文章，全站共 {stats.totalPosts} 篇公开笔记），按章节或主题有序阅读。
+				</p>
+			</div>
+			<div class="flex flex-wrap items-center gap-2">
+				<a
+					href={getPostUrlBySlug("数学/学习导航")}
+					class="btn-regular rounded-xl px-3.5 h-10 text-sm font-medium gap-1.5"
+				>
+					<Icon name="material-symbols:menu-book-rounded" class="text-lg text-[var(--primary)]" />
+					<span>数学总导航</span>
+				</a>
+				<a
+					href={url("/archive/")}
+					class="btn-plain rounded-xl px-3.5 h-10 text-sm font-medium border border-black/10 dark:border-white/10 gap-1"
+				>
+					<span>时间线归档</span>
+					<Icon name="material-symbols:chevron-right-rounded" class="text-lg" />
+				</a>
+			</div>
+		</div>
+
+		<!-- Shelf jump pills -->
+		<div class="flex flex-wrap gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+			{groupedShelves.map((shelf) => (
+				<a
+					href={`#shelf-${shelf.key}`}
+					class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium bg-black/[0.04] dark:bg-white/[0.06] text-75 hover:text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition"
+				>
+					<Icon name={shelf.meta.icon} class="text-base text-[var(--primary)]" />
+					<span>{shelf.meta.title}</span>
+					<span class="text-xs text-black/50 dark:text-white/50 tabular-nums">({shelf.items.length})</span>
+				</a>
+			))}
+		</div>
+	</div>
+
+	<!-- Shelves -->
+	{groupedShelves.map((shelf) => (
+		<section id={`shelf-${shelf.key}`} class="mb-6 scroll-mt-20">
+			<div class="flex flex-wrap items-baseline justify-between gap-2 px-2 mb-3">
+				<div class="flex items-center gap-2">
+					<Icon name={shelf.meta.icon} class="text-xl text-[var(--primary)]" />
+					<h2 class="text-lg md:text-xl font-bold text-90">{shelf.meta.title}</h2>
+					<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--primary)] tabular-nums">
+						{shelf.items.length} 个合集
+					</span>
+				</div>
+				<p class="text-xs md:text-sm text-black/60 dark:text-white/60">
+					{shelf.meta.subtitle}
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+				{shelf.items.map((col, idx) => (
+					<CollectionCard
+						collection={col}
+						compact={true}
+						class="onload-animation"
+						style={`animation-delay: calc(var(--content-delay) + ${idx * 45}ms);`}
+					/>
+				))}
+			</div>
+		</section>
+	))}
+</MainGridLayout>

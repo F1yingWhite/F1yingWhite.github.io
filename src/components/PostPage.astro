@@ -1,28 +1,41 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { HomeFeedItem } from "@utils/collections";
 import { getPostUrlBySlug } from "@utils/url-utils";
+import CollectionCard from "./CollectionCard.astro";
 import PostCard from "./PostCard.astro";
 
-const { page } = Astro.props;
+interface Props {
+	items: HomeFeedItem[];
+}
+
+const { items } = Astro.props;
 
 let delay = 0;
 const interval = 50;
 ---
 <div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
-    {page.data.map((entry: CollectionEntry<"posts">) => (
-        <PostCard
-                entry={entry}
-                title={entry.data.title}
-                tags={entry.data.tags}
-                category={entry.data.category}
-                published={entry.data.published}
-                updated={entry.data.updated}
-                url={getPostUrlBySlug(entry.slug)}
-                image={entry.data.image}
-                description={entry.data.description}
-                draft={entry.data.draft}
-                class:list="onload-animation"
+    {items.map((item) => (
+        item.kind === "collection" ? (
+            <CollectionCard
+                collection={item.collection}
+                class="onload-animation"
                 style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
-        ></PostCard>
+            />
+        ) : (
+            <PostCard
+                entry={item.entry}
+                title={item.entry.data.title}
+                tags={item.entry.data.tags}
+                category={item.entry.data.category}
+                published={item.entry.data.published}
+                updated={item.entry.data.updated}
+                url={getPostUrlBySlug(item.entry.slug)}
+                image={item.entry.data.image}
+                description={item.entry.data.description}
+                draft={item.entry.data.draft}
+                class="onload-animation"
+                style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+            />
+        )
     ))}
 </div>

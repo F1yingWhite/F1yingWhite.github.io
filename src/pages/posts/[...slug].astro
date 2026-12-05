@@ -5,6 +5,7 @@ import Markdown from "@components/misc/Markdown.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getCollectionContextForSlug } from "@utils/collections";
 import { getSortedPosts } from "@utils/content-utils";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
@@ -24,10 +25,28 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const colCtx = await getCollectionContextForSlug(entry.slug);
 
 const isZh = siteConfig.lang.toLowerCase().startsWith("zh");
-const prevPostLabel = isZh ? "上一篇" : "Previous";
-const nextPostLabel = isZh ? "下一篇" : "Next";
+const prevPostLabel = colCtx
+	? isZh
+		? "合集上一篇"
+		: "Prev in collection"
+	: isZh
+		? "上一篇"
+		: "Previous";
+const nextPostLabel = colCtx
+	? isZh
+		? "合集下一篇"
+		: "Next in collection"
+	: isZh
+		? "下一篇"
+		: "Next";
+
+const prevNavSlug = colCtx ? colCtx.prev?.slug : entry.data.nextSlug;
+const prevNavTitle = colCtx ? colCtx.prev?.data.title : entry.data.nextTitle;
+const nextNavSlug = colCtx ? colCtx.next?.slug : entry.data.prevSlug;
+const nextNavTitle = colCtx ? colCtx.next?.data.title : entry.data.prevTitle;
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -71,6 +90,20 @@ const jsonLd = {
                 </div>
             </div>
 
+            {colCtx && (
+                <div class="mb-3 onload-animation">
+                    <a
+                        href={colCtx.collection.url}
+                        class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-lg text-xs md:text-sm font-medium bg-[var(--btn-regular-bg)] text-[var(--primary)] hover:bg-[var(--btn-regular-bg-hover)] transition"
+                    >
+                        <Icon name={colCtx.collection.icon} class="text-base shrink-0" />
+                        <span>所属合集：{colCtx.collection.title}</span>
+                        <span class="opacity-70 tabular-nums">· 第 {colCtx.index + 1} / {colCtx.collection.count} 篇</span>
+                        <Icon name="material-symbols:chevron-right-rounded" class="text-base shrink-0" />
+                    </a>
+                </div>
+            )}
+
             <!-- title -->
             <div class="relative onload-animation">
                 <h1
@@ -108,21 +141,53 @@ const jsonLd = {
                 <Content />
             </Markdown>
 
+            {colCtx && colCtx.collection.count > 1 && (
+                <details class="group mb-6 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.02] dark:bg-white/[0.03] px-4 py-3 onload-animation">
+                    <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none font-semibold text-sm md:text-base text-90">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <Icon name="material-symbols:collections-bookmark-rounded" class="text-lg text-[var(--primary)] shrink-0" />
+                            <span class="truncate">本合集目录：{colCtx.collection.title}（共 {colCtx.collection.count} 篇）</span>
+                        </span>
+                        <Icon name="material-symbols:expand-more-rounded" class="text-xl text-black/60 dark:text-white/60 transition-transform group-open:rotate-180 shrink-0" />
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col gap-1 max-h-80 overflow-y-auto">
+                        {colCtx.collection.posts.map((p, i) => {
+                            const isCurrent = p.slug === entry.slug;
+                            return (
+                                <a
+                                    href={getPostUrlBySlug(p.slug)}
+                                    aria-current={isCurrent ? "page" : undefined}
+                                    class:list={[
+                                        "flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-sm transition",
+                                        isCurrent
+                                            ? "bg-[var(--btn-regular-bg)] text-[var(--primary)] font-semibold"
+                                            : "text-75 hover:bg-[var(--btn-plain-bg-hover)] hover:text-[var(--primary)]",
+                                    ]}
+                                >
+                                    <span class="text-xs tabular-nums opacity-70 w-5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                                    <span class="truncate">{p.data.title}</span>
+                                </a>
+                            );
+                        })}
+                    </div>
+                </details>
+            )}
+
             {licenseConfig.enable && <License title={entry.data.title} slug={entry.slug} pubDate={entry.data.published} class="mb-6 rounded-xl license-container onload-animation"></License>}
 
         </div>
     </div>
 
     <nav aria-label={isZh ? "文章导航" : "Post navigation"} class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        {entry.data.nextSlug ? (
-            <a href={getPostUrlBySlug(entry.data.nextSlug)}
+        {prevNavSlug ? (
+            <a href={getPostUrlBySlug(prevNavSlug)}
                class="w-full font-bold overflow-hidden active:scale-95">
                 <div class="btn-card rounded-2xl w-full min-h-[4.25rem] max-w-full px-4 py-2.5 flex items-center !justify-start gap-3">
                     <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)] shrink-0" />
                     <div class="flex flex-col items-start overflow-hidden min-w-0">
                         <span class="text-xs font-medium text-black/60 dark:text-white/60 leading-tight mb-0.5">{prevPostLabel}</span>
                         <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-full text-black/80 dark:text-white/80">
-                            {entry.data.nextTitle}
+                            {prevNavTitle}
                         </div>
                     </div>
                 </div>
@@ -131,14 +196,14 @@ const jsonLd = {
             <div class="hidden md:block w-full" aria-hidden="true"></div>
         )}
 
-        {entry.data.prevSlug ? (
-            <a href={getPostUrlBySlug(entry.data.prevSlug)}
+        {nextNavSlug ? (
+            <a href={getPostUrlBySlug(nextNavSlug)}
                class="w-full font-bold overflow-hidden active:scale-95">
                 <div class="btn-card rounded-2xl w-full min-h-[4.25rem] max-w-full px-4 py-2.5 flex items-center !justify-end gap-3">
                     <div class="flex flex-col items-end overflow-hidden min-w-0">
                         <span class="text-xs font-medium text-black/60 dark:text-white/60 leading-tight mb-0.5">{nextPostLabel}</span>
                         <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-full text-black/80 dark:text-white/80">
-                            {entry.data.prevTitle}
+                            {nextNavTitle}
                         </div>
                     </div>
                     <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)] shrink-0" />

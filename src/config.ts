@@ -41,6 +41,10 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
   links: [
     LinkPreset.Home,
+    {
+      name: '合集',
+      url: '/collections/',
+    },
     LinkPreset.Archive,
     LinkPreset.About,
     {

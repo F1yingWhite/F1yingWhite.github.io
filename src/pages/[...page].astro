@@ -1,23 +1,52 @@
 ---
+import { getHomeFeedItems, getHomeFeedStats } from "@utils/collections";
+import { url } from "@utils/url-utils";
 import type { GetStaticPaths } from "astro";
+import { Icon } from "astro-icon/components";
 import Pagination from "../components/control/Pagination.astro";
 import PostPage from "../components/PostPage.astro";
 import { PAGE_SIZE } from "../constants/constants";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
-import { getSortedPosts } from "../utils/content-utils";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const allBlogPosts = await getSortedPosts();
-	return paginate(allBlogPosts, { pageSize: PAGE_SIZE });
+	const feedItems = await getHomeFeedItems();
+	return paginate(feedItems, { pageSize: PAGE_SIZE });
 }) satisfies GetStaticPaths;
 // https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
 
 const { page } = Astro.props;
-
+const stats = page.currentPage === 1 ? await getHomeFeedStats() : null;
 const len = page.data.length;
 ---
 
 <MainGridLayout>
-    <PostPage page={page}></PostPage>
+    {stats && (
+        <div class="card-base px-5 md:px-7 py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 onload-animation">
+            <div class="flex items-center gap-2.5 min-w-0 text-sm text-75">
+                <span class="h-7 w-7 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] flex items-center justify-center shrink-0">
+                    <Icon name="material-symbols:collections-bookmark-rounded" class="text-[1.1rem]" />
+                </span>
+                <span class="min-w-0">
+                    已将 <strong class="text-90 font-semibold">{stats.foldedPostCount}</strong> 篇系列文章收纳进 <strong class="text-90 font-semibold">{stats.collectionCount}</strong> 个合集，主页更清爽
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                    href={url("/collections/")}
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--btn-regular-bg)] text-[var(--primary)] hover:bg-[var(--btn-regular-bg-hover)] transition"
+                >
+                    <span>浏览全部合集</span>
+                    <Icon name="material-symbols:chevron-right-rounded" class="text-base" />
+                </a>
+                <a
+                    href={url("/archive/")}
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-black/[0.04] dark:bg-white/[0.06] text-black/70 dark:text-white/75 hover:text-[var(--primary)] transition"
+                >
+                    <span>全部 {stats.totalPosts} 篇归档</span>
+                </a>
+            </div>
+        </div>
+    )}
+    <PostPage items={page.data}></PostPage>
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
 </MainGridLayout>
