@@ -158,7 +158,7 @@
       "file": "MachineLearning/RL/PPO.md",
       "source": "机器学习/强化学习/PPO.md",
       "published": "2025-07-23",
-      "sha256": "d72a3194a0edf772e57b8f674f6947bc634a89af9a45c726afe0443f54cd18b9",
+      "sha256": "c2a683d295833a2ed25409019ff5ed9bd0da7aceeb6b359ea352243c42eb7f25",
       "legacy": true
     },
     "note:4de5e437-9048-4835-80fe-0d5e0be96b51": {
@@ -206,7 +206,7 @@
       "file": "数学/fisher信息矩阵.md",
       "source": "数学/Fisher 信息矩阵.md",
       "published": "2025-08-18",
-      "sha256": "04f5959cd8450f7da6b784a10cf83aaf0f1688f7e56ab5ad93ed187ba7e100df",
+      "sha256": "210816c3428c416f25761dacb187d2f56463316f834cd9db2f2fd76b55b452b1",
       "legacy": true
     },
     "note:b39ba1d0-0aea-479f-8340-d7079580b8df": {
@@ -214,7 +214,7 @@
       "file": "数学/信息论/KL散度.md",
       "source": "数学/信息论/KL散度.md",
       "published": "2024-10-08",
-      "sha256": "f58efd8f3e04889f82fc59941dd3d3cd0e116d9c293ef62821a174c7e88cd8db",
+      "sha256": "cf9c6ece602051c92d4bd4d224924840238295bcef28d606cc26144bea0d961d",
       "legacy": true
     },
     "note:996bd4a9-f2f2-44c6-9e77-682b5c5a2a9b": {
@@ -222,7 +222,7 @@
       "file": "数学/信息论/互信息.md",
       "source": "数学/信息论/互信息.md",
       "published": "2024-10-11",
-      "sha256": "a1ca967c9ba1c0613fe96d3edeb9a5524262cf5391f10e89a2db5ac2b8dad15b",
+      "sha256": "ac3fcfdf7fa60b4411edaf1e5cca86f7c76416614ee3a99639b923d8f8e8e1f0",
       "legacy": true
     },
     "note:bb047ca7-c484-48ae-af6f-f49733b724a6": {
@@ -230,7 +230,7 @@
       "file": "数学/信息论/交叉熵.md",
       "source": "数学/信息论/交叉熵.md",
       "published": "2024-10-08",
-      "sha256": "5e669fd2fcaabc954b4991e9fde89de5c1ce472bdae33efd71248bfd9b1a85b0",
+      "sha256": "a128b331bcb9eea942c4acb8aef0622e77333b9a61b70f5512782148e30c1756",
       "legacy": true
     },
     "note:69323a6d-52e5-46f3-91e0-439a0929e5aa": {
@@ -238,7 +238,7 @@
       "file": "数学/信息论/信息量.md",
       "source": "数学/信息论/信息量与熵.md",
       "published": "2024-10-08",
-      "sha256": "7228c48e52c616fbd508b3867272db586fc66b5a5774bd1e5b0b385d40699248",
+      "sha256": "af7e49900fe709604bb054254857eece45c8263ddb8b9f6f7d0699cae5652e51",
       "legacy": true
     },
     "note:09df54ab-d2bc-4c76-95f9-7f8510d0ed87": {
@@ -254,7 +254,7 @@
       "file": "数学/拉普拉斯近似.md",
       "source": "数学/拉普拉斯近似.md",
       "published": "2025-08-18",
-      "sha256": "9cd53ab4865b96ac2f39643dd7a73c46b594a98a5932c6e2022212e70e7d4d79",
+      "sha256": "7afc9e07fa1146bfa690b464b2ee67ca000f04ee5e5e6148727f4a376d992d08",
       "legacy": true
     },
     "note:acb3c7a8-1c07-4368-b6f1-56c91093fe98": {
@@ -270,7 +270,7 @@
       "file": "数学/重参数化技巧.md",
       "source": "数学/重参数化技巧.md",
       "published": "2024-10-11",
-      "sha256": "b82f5d4879f9f45213c5cee5e2d47b783810b926aeb48ead12de352907e8133a",
+      "sha256": "54f7bdbd4dc5a01992bf4ff9974eaa5db2a610c0c21a28390b50696f849fec7c",
       "legacy": true
     },
     "note:dfb5a6a5-194e-4c9a-98e2-b40279d1439d": {
