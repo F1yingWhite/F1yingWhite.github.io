@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="534" viewBox="0 0 960 534" role="img" aria-labelledby="title2 desc2">
+<title id="title2">算术编码三步区间细分轨迹与二进制码点定位</title>
+<desc id="desc2">以四符号分布 Q=(0.70, 0.20, 0.08, 0.02) 对序列 A B A 执行三步区间细分的嵌套缩放图：从 [0, 1) 依次缩放到 [0, 0.70)、[0.49, 0.63) 与 [0.490, 0.588)，并在最底层放大轴上标出跨越 0.5 的 E3 临界点以及完全落入目标区间的 4-bit 码字 1000 与 5-bit 保底码字 10000。</desc>
+<rect width="960" height="534" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- Title & Subtitle -->
+  <text x="34" y="38" font-size="21" font-weight="700" fill="#26364d">算术编码三步区间细分：序列 “A B A” 与二进制码点定位</text>
+  <text x="34" y="61" font-size="13" fill="#475569">分布 Q = (0.70, 0.20, 0.08, 0.02) · 每步按条件概率切片，最终宽度精确等于联合概率 W₃ = Q(A, B, A) = 0.098</text>
+
+  <!-- Main Card -->
+  <rect x="28" y="76" width="904" height="388" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Zoom Trapezoid 0 -> 1 -->
+  <polygon points="148.0,146 614.2,146 814.0,196 148.0,196" fill="#dbeafe" opacity="0.45"/>
+  <line x1="148.0" y1="146" x2="148.0" y2="196" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="614.2" y1="146" x2="814.0" y2="196" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Zoom Trapezoid 1 -> 2 -->
+  <polygon points="614.2,234 747.4,234 814.0,284 148.0,284" fill="#ccfbf1" opacity="0.50"/>
+  <line x1="614.2" y1="234" x2="148.0" y2="284" stroke="#07948a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="747.4" y1="234" x2="814.0" y2="284" stroke="#07948a" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Zoom Trapezoid 2 -> 3 -->
+  <polygon points="148.0,322 614.2,322 747.4,376 203.5,376" fill="#ede9fe" opacity="0.55"/>
+  <line x1="148.0" y1="322" x2="203.5" y2="376" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="614.2" y1="322" x2="747.4" y2="376" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- ==================== ROW 0 ==================== -->
+  <text x="42" y="124" font-size="12.5" font-weight="700" fill="#26364d">初始 t = 0</text>
+  <text x="42" y="140" font-size="11" fill="#64748b">读入 “A”</text>
+
+  <rect x="148.0" y="108" width="466.2" height="38" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="614.2" y="108" width="133.2" height="38" fill="#07948a" opacity="0.35" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="747.4" y="108" width="53.3" height="38" fill="#8b5cf6" opacity="0.35" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="800.7" y="108" width="13.3" height="38" fill="#d97706" opacity="0.55" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="148.0" y="108" width="666.0" height="38" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <text x="381.1" y="131" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">A（选中 · 0.70）</text>
+  <text x="680.8" y="131" font-size="12" font-weight="600" fill="#0f766e" text-anchor="middle">B (0.20)</text>
+  <text x="774.0" y="131" font-size="11" font-weight="600" fill="#6d28d9" text-anchor="middle">C</text>
+
+  <text x="148.0" y="101" font-size="10.5" fill="#475569" text-anchor="middle">0.00</text>
+  <text x="614.2" y="101" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">0.70</text>
+  <text x="747.4" y="101" font-size="10.5" fill="#475569" text-anchor="middle">0.90</text>
+  <text x="814.0" y="101" font-size="10.5" fill="#475569" text-anchor="middle">1.00</text>
+
+  <text x="828" y="124" font-size="11.5" font-weight="700" fill="#26364d">W₀ = 1.000</text>
+  <text x="828" y="140" font-size="10.5" fill="#64748b">[0.000, 1.000)</text>
+
+  <!-- ==================== ROW 1 ==================== -->
+  <text x="42" y="212" font-size="12.5" font-weight="700" fill="#2563eb">第 1 步 “A”</text>
+  <text x="42" y="228" font-size="11" fill="#64748b">读入 “B”</text>
+
+  <rect x="148.0" y="196" width="466.2" height="38" fill="#2563eb" opacity="0.22" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="614.2" y="196" width="133.2" height="38" fill="#07948a" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="747.4" y="196" width="53.3" height="38" fill="#8b5cf6" opacity="0.25" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="800.7" y="196" width="13.3" height="38" fill="#d97706" opacity="0.45" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="148.0" y="196" width="666.0" height="38" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <text x="381.1" y="219" font-size="12" font-weight="600" fill="#1e40af" text-anchor="middle">AA [0.00, 0.49)</text>
+  <text x="680.8" y="219" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">AB（选中）</text>
+  <text x="774.0" y="219" font-size="10.5" fill="#6d28d9" text-anchor="middle">AC</text>
+
+  <text x="152.0" y="189" font-size="10.5" fill="#475569" text-anchor="start">0.000</text>
+  <text x="614.2" y="189" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">0.490</text>
+  <text x="739.0" y="189" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="end">0.630</text>
+  <text x="816.0" y="189" font-size="10.5" fill="#475569" text-anchor="start">0.700</text>
+
+  <text x="828" y="212" font-size="11.5" font-weight="700" fill="#2563eb">W₁ = 0.700</text>
+  <text x="828" y="228" font-size="10.5" fill="#64748b">[0.000, 0.700)</text>
+
+  <!-- ==================== ROW 2 ==================== -->
+  <text x="42" y="300" font-size="12.5" font-weight="700" fill="#07948a">第 2 步 “AB”</text>
+  <text x="42" y="316" font-size="11" fill="#64748b">读入 “A”</text>
+
+  <rect x="148.0" y="284" width="466.2" height="38" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="614.2" y="284" width="133.2" height="38" fill="#07948a" opacity="0.25" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="747.4" y="284" width="53.3" height="38" fill="#8b5cf6" opacity="0.22" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="800.7" y="284" width="13.3" height="38" fill="#d97706" opacity="0.45" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="148.0" y="284" width="666.0" height="38" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <text x="381.1" y="307" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">ABA（最终目标区间 · [0.490, 0.588)）</text>
+  <text x="680.8" y="307" font-size="11.5" fill="#0f766e" text-anchor="middle">ABB</text>
+  <text x="774.0" y="307" font-size="10.5" fill="#6d28d9" text-anchor="middle">ABC</text>
+
+  <text x="148.0" y="277" font-size="10.5" font-weight="700" fill="#8b5cf6" text-anchor="end">0.490</text>
+  <text x="614.2" y="277" font-size="10.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">0.588</text>
+  <text x="747.4" y="277" font-size="10.5" fill="#475569" text-anchor="middle">0.616</text>
+  <text x="818.0" y="277" font-size="10.5" fill="#475569" text-anchor="start">0.630</text>
+
+  <text x="828" y="300" font-size="11.5" font-weight="700" fill="#07948a">W₂ = 0.140</text>
+  <text x="828" y="316" font-size="10.5" fill="#64748b">0.70 × 0.20</text>
+
+  <!-- ==================== ROW 3 ==================== -->
+  <text x="42" y="392" font-size="12.5" font-weight="700" fill="#8b5cf6">第 3 步码点</text>
+  <text x="42" y="409" font-size="10.5" fill="#64748b">放大 [0.48, 0.60]</text>
+
+  <!-- Base axis track -->
+  <rect x="148.0" y="376" width="666.0" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Target interval [0.490, 0.588) -->
+  <rect x="203.5" y="376" width="543.9" height="48" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+
+  <!-- 4-bit dyadic interval 1000: [0.5000, 0.5625) -->
+  <rect x="259.0" y="382" width="346.9" height="17" rx="3" fill="#07948a"/>
+  <text x="432.4" y="394" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4-bit 码字 1000：[0.5000, 0.5625)</text>
+
+  <!-- 5-bit guaranteed formula interval 10000: [0.5000, 0.53125) -->
+  <rect x="259.0" y="402" width="173.4" height="17" rx="3" fill="#2563eb"/>
+  <text x="345.7" y="414" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">5-bit 保底 10000</text>
+
+  <!-- Midpoint 0.539 marker -->
+  <circle cx="475.5" cy="411" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="508.8" y="415" font-size="10" font-weight="700" fill="#b45309">中点 0.539</text>
+
+  <!-- E3 straddle line at 0.5000 -->
+  <line x1="259.0" y1="376" x2="259.0" y2="432" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <rect x="153.0" y="431" width="212" height="22" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="259.0" y="446" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">0.500 跨中点 → 触发 E3 下溢缩放</text>
+
+  <!-- Zoomed axis tick labels (placed cleanly outside the diagonal zoom lines!) -->
+  <text x="208.5" y="369" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="start">L₃ = 0.490</text>
+  <text x="605.9" y="369" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">9/16 = 0.5625</text>
+  <text x="752.4" y="369" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="start">H₃ = 0.588</text>
+
+  <!-- Right metric badge Row 3 -->
+  <text x="828" y="392" font-size="11.5" font-weight="700" fill="#8b5cf6">W₃ = 0.098</text>
+  <text x="828" y="409" font-size="10.5" fill="#475569">−log₂ W₃ = 3.351</text>
+  <text x="828" y="424" font-size="10.2" font-weight="600" fill="#07948a">k = ⌈3.351⌉+1 = 5</text>
+
+  <!-- Bottom Theorem Strip -->
+  <rect x="28" y="476" width="904" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="480" y="495" font-size="12.2" font-weight="700" fill="#26364d" text-anchor="middle">自回归等价定理：W_N = ∏ Q(x_t | x_&lt;t) = Q(x₁:N)  ⇒  总码长 ≤ ⌈−log₂ Q(x₁:N)⌉ + 2 比特</text>
+  <text x="480" y="512" font-size="11" fill="#475569" text-anchor="middle">每符号额外开销 &lt; 3/N → 0：只要语言模型交叉熵降 0.01 bit/token，磁盘无损压缩体积立刻 1:1 缩小 0.01 bit/token</text>
+</g>
+</svg>

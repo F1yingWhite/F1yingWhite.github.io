@@ -31,6 +31,16 @@ export const COLLECTION_SHELVES: Record<
 
 export const COLLECTION_DEFS: CollectionDef[] = [
 	{
+		id: "math-info-theory",
+		title: "信息论与压缩",
+		description:
+			"00–03 系统课程：从香农熵、Kraft 不等式与算术编码、互信息与信息瓶颈，一路走到 MDL、Kolmogorov 复杂度、Solomonoff 归纳与「压缩即智能」的四条硬边界。",
+		shelf: "math",
+		icon: "material-symbols:compress-rounded",
+		sort: "chapter-asc",
+		slugPrefixes: ["数学/信息论与压缩/"],
+	},
+	{
 		id: "math-opt-rl",
 		title: "优化与强化学习",
 		description:

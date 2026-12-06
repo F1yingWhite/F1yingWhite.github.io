@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title3 desc3">
+<title id="title3">跨词表评测陷阱：单 Token 困惑度 PPL 幻觉 vs 字节级 BPB 真实压缩率</title>
+<desc id="desc3">双面板定量柱状图：在同一份 10,000 字节 UTF-8 测试文档上对比 Byte-level (V=256)、Model A (32k BPE) 与 Model B (128k BPE)。左面板显示单 Token PPL 依次为 2.46、8.00、16.00，看似 Model B 惨败；右面板显示字节级 BPB 依次为 1.300、1.200、1.000 bits/byte（总码长 13,000 / 12,000 / 10,000 比特），排名完全反转，Model B 才是最佳无损压缩器。</desc>
+<rect width="960" height="500" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- Title & Subtitle -->
+  <text x="34" y="38" font-size="21" font-weight="700" fill="#26364d">跨词表评测陷阱：单 Token PPL 幻觉 vs 字节级 BPB 真实压缩率</text>
+  <text x="34" y="61" font-size="13" fill="#475569">同一份 10,000 字节 UTF-8 文档对照：词表越粗、每 token 吞字节越多，PPL 被指数放大，却实际用更少比特无损存盘</text>
+
+  <!-- Panel Cards -->
+  <rect x="30" y="78" width="438" height="352" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="492" y="78" width="438" height="352" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ================= LEFT PANEL: MISLEADING PPL ================= -->
+  <text x="249" y="106" font-size="15" font-weight="700" fill="#dc2626" text-anchor="middle">误导榜单：单 Token 困惑度 PPL = 2^(L_bit)</text>
+  <text x="249" y="124" font-size="11.2" fill="#64748b" text-anchor="middle">直接拿 PPL 跨词表对比 → 排名完全颠倒！</text>
+
+  <!-- Gridlines PPL: 0, 4, 8, 12, 16 -->
+  <line x1="88" y1="356.0" x2="444" y2="356.0" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="88" y1="308.9" x2="444" y2="308.9" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="88" y1="261.8" x2="444" y2="261.8" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="88" y1="214.7" x2="444" y2="214.7" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="88" y1="167.6" x2="444" y2="167.6" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="88" y1="144.0" x2="88" y2="356.0" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Y ticks Left -->
+  <text x="80" y="360.0" font-size="11" fill="#475569" text-anchor="end">0</text>
+  <text x="80" y="312.9" font-size="11" fill="#475569" text-anchor="end">4</text>
+  <text x="80" y="265.8" font-size="11" fill="#475569" text-anchor="end">8</text>
+  <text x="80" y="218.7" font-size="11" fill="#475569" text-anchor="end">12</text>
+  <text x="80" y="171.6" font-size="11" fill="#475569" text-anchor="end">16</text>
+  <text x="50" y="250" font-size="12" fill="#26364d" text-anchor="middle" transform="rotate(-90 50 250)">单 Token 困惑度 PPL（越低看似越好）</text>
+
+  <!-- Bars Left -->
+  <!-- Byte-level: 2.46 -->
+  <rect x="121.0" y="327.0" width="66" height="29.0" rx="5" fill="#07948a" opacity="0.85"/>
+  <text x="154" y="319.0" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">2.46</text>
+  <text x="154" y="303.0" font-size="10.2" font-weight="600" fill="#0f766e" text-anchor="middle">看似“冠军”</text>
+
+  <!-- Model A: 8.00 -->
+  <rect x="235.0" y="261.8" width="66" height="94.2" rx="5" fill="#2563eb" opacity="0.88"/>
+  <text x="268" y="253.8" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">8.00</text>
+  <text x="268" y="237.8" font-size="10" fill="#475569" text-anchor="middle">L_bit = 3.00</text>
+
+  <!-- Model B: 16.00 -->
+  <rect x="349.0" y="167.6" width="66" height="188.4" rx="5" fill="#dc2626" opacity="0.88"/>
+  <text x="382" y="159.6" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">16.00</text>
+  <rect x="336" y="181.6" width="92" height="36" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="382" y="196.6" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">看似惨败 2×</text>
+  <text x="382" y="211.6" font-size="9.5" fill="#b91c1c" text-anchor="middle">L_bit = 4.00</text>
+
+  <!-- Callout box Left -->
+  <rect x="102" y="150" width="198" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="201" y="168" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="middle">为什么 PPL 失真？</text>
+  <text x="201" y="185" font-size="10.2" fill="#92400e" text-anchor="middle">切词粗 1.6×，每步需猜 4 字节</text>
+
+  <!-- X-axis model labels Left -->
+  <text x="154" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Byte-level</text>
+  <text x="154" y="391" font-size="10" fill="#64748b" text-anchor="middle">1.00 B/tok</text>
+  <text x="154" y="405" font-size="10" fill="#64748b" text-anchor="middle">10,000 tok</text>
+
+  <text x="268" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Model A (32k)</text>
+  <text x="268" y="391" font-size="10" fill="#64748b" text-anchor="middle">2.50 B/tok</text>
+  <text x="268" y="405" font-size="10" fill="#64748b" text-anchor="middle">4,000 tok</text>
+
+  <text x="382" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Model B (128k)</text>
+  <text x="382" y="391" font-size="10" fill="#64748b" text-anchor="middle">4.00 B/tok</text>
+  <text x="382" y="405" font-size="10" fill="#64748b" text-anchor="middle">2,500 tok</text>
+
+  <!-- ================= RIGHT PANEL: TRUE BPB ================= -->
+  <text x="711" y="106" font-size="15" font-weight="700" fill="#07948a" text-anchor="middle">真实真相：字节级 BPB（bits / byte）</text>
+  <text x="711" y="124" font-size="11.2" fill="#64748b" text-anchor="middle">唯一词表无关指标：压缩同一文件，越低越省盘！</text>
+
+  <!-- Gridlines BPB: 0.0, 0.3, 0.6, 0.9, 1.2, 1.5 -->
+  <line x1="550" y1="356.0" x2="906" y2="356.0" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="550" y1="313.6" x2="906" y2="313.6" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="271.2" x2="906" y2="271.2" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="228.8" x2="906" y2="228.8" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="186.4" x2="906" y2="186.4" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="144.0" x2="906" y2="144.0" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="144.0" x2="550" y2="356.0" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Y ticks Right -->
+  <text x="542" y="360.0" font-size="11" fill="#475569" text-anchor="end">0.0</text>
+  <text x="542" y="317.6" font-size="11" fill="#475569" text-anchor="end">0.3</text>
+  <text x="542" y="275.2" font-size="11" fill="#475569" text-anchor="end">0.6</text>
+  <text x="542" y="232.8" font-size="11" fill="#475569" text-anchor="end">0.9</text>
+  <text x="542" y="190.4" font-size="11" fill="#475569" text-anchor="end">1.2</text>
+  <text x="542" y="148.0" font-size="11" fill="#475569" text-anchor="end">1.5</text>
+  <text x="512" y="250" font-size="12" fill="#26364d" text-anchor="middle" transform="rotate(-90 512 250)">字节级比特率 BPB（bits / UTF-8 byte）</text>
+
+  <!-- Bars Right -->
+  <!-- Byte-level: 1.300 (13,000 bits) -->
+  <rect x="583.0" y="172.3" width="66" height="183.7" rx="5" fill="#dc2626" opacity="0.85"/>
+  <text x="616" y="164.3" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">1.300</text>
+  <text x="616" y="192.3" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">13,000 b</text>
+  <text x="616" y="207.3" font-size="9.5" fill="#fee2e2" text-anchor="middle">实际最差</text>
+
+  <!-- Model A: 1.200 (12,000 bits) -->
+  <rect x="697.0" y="186.4" width="66" height="169.6" rx="5" fill="#2563eb" opacity="0.88"/>
+  <text x="730" y="178.4" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">1.200</text>
+  <text x="730" y="206.4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">12,000 b</text>
+
+  <!-- Model B: 1.000 (10,000 bits) -->
+  <rect x="811.0" y="214.7" width="66" height="141.3" rx="5" fill="#07948a"/>
+  <text x="844" y="206.7" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">1.000</text>
+  <text x="844" y="234.7" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">10,000 b</text>
+  <text x="844" y="250.7" font-size="9.8" font-weight="700" fill="#ccfbf1" text-anchor="middle">真正冠军!</text>
+
+  <!-- Savings annotation arrow from Model A (1.20) to Model B (1.00) -->
+  <line x1="767.0" y1="186.4" x2="877.0" y2="186.4" stroke="#07948a" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="798" y="148" width="94" height="36" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="845" y="163" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">比 A 省 2,000 b</text>
+  <text x="845" y="177" font-size="9.8" fill="#07948a" text-anchor="middle">体积直降 16.7%</text>
+
+  <!-- X-axis model labels Right -->
+  <text x="616" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Byte-level</text>
+  <text x="616" y="391" font-size="10" fill="#64748b" text-anchor="middle">缩至 16.3%</text>
+  <text x="616" y="405" font-size="10" fill="#64748b" text-anchor="middle">1,625 Bytes</text>
+
+  <text x="730" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Model A (32k)</text>
+  <text x="730" y="391" font-size="10" fill="#64748b" text-anchor="middle">缩至 15.0%</text>
+  <text x="730" y="405" font-size="10" fill="#64748b" text-anchor="middle">1,500 Bytes</text>
+
+  <text x="844" y="375" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">Model B (128k)</text>
+  <text x="844" y="391" font-size="10" fill="#07948a" font-weight="600" text-anchor="middle">缩至 12.5%</text>
+  <text x="844" y="405" font-size="10" fill="#07948a" font-weight="600" text-anchor="middle">1,250 Bytes</text>
+
+  <!-- Bottom Formula Strip -->
+  <rect x="30" y="444" width="900" height="42" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="480" y="462" font-size="12" font-weight="700" fill="#26364d" text-anchor="middle">精确换算：BPB = (1 / ln 2) · (N_tok / N_bytes) · L_CE(nats) = (N_tok · log₂ PPL) / N_bytes</text>
+  <text x="480" y="479" font-size="11" fill="#475569" text-anchor="middle">工程铁律：跨 Tokenizer 比较语言模型只认 UTF-8 BPB，且评测前必须校验 tokenizer.decode(tokenizer.encode(text)) == text 无损往返</text>
+</g>
+</svg>

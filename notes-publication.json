@@ -422,7 +422,7 @@
       "file": "数学/学习导航.md",
       "source": "数学/00-数学学习导航.md",
       "published": "2026-11-03",
-      "sha256": "b8f83dc42ffc60194af4294a37154f345b3058b060e83cda28fab1c2c0d291ae",
+      "sha256": "60a8f5e9fa761de7062eea527e73287fd4a29bd69d928532ca9a826f9fa3b218",
       "legacy": false
     },
     "note:876462f9-53c4-5c25-8ebe-e19c8751bb56": {
@@ -1031,6 +1031,38 @@
       "source": "数学/优化与强化学习/05-信息几何、f-散度与上下文蒸馏投影.md",
       "published": "2026-12-05",
       "sha256": "2564d3321c40c256bd82c527798a79bf24ffec13e80d074091e8db0de41fb3a1",
+      "legacy": false
+    },
+    "note:e2026b00-8d2f-5c0e-9b12-4f5a6b7c0000": {
+      "slug": "数学/信息论与压缩/00-学习路线与直觉地图",
+      "file": "数学/信息论与压缩/00-学习路线与直觉地图.md",
+      "source": "数学/信息论与压缩/00-学习路线与直觉地图.md",
+      "published": "2026-12-06",
+      "sha256": "3cf76a9d8121ed5605a6fee213a859a93dc129c17f5c931af5f585e952630e80",
+      "legacy": false
+    },
+    "note:e2026b00-8d2f-5c0e-9b12-4f5a6b7c0001": {
+      "slug": "数学/信息论与压缩/01-信息熵、交叉熵、Kraft-不等式与算术编码",
+      "file": "数学/信息论与压缩/01-信息熵、交叉熵、Kraft-不等式与算术编码.md",
+      "source": "数学/信息论与压缩/01-信息熵、交叉熵、Kraft 不等式与算术编码.md",
+      "published": "2026-12-06",
+      "sha256": "28b4abf3377be3a20428e76bf9c206891be350d7320cde67fcd11efdce440830",
+      "legacy": false
+    },
+    "note:e2026b00-8d2f-5c0e-9b12-4f5a6b7c0002": {
+      "slug": "数学/信息论与压缩/02-互信息、数据处理不等式、Fano-界与信息瓶颈",
+      "file": "数学/信息论与压缩/02-互信息、数据处理不等式、Fano-界与信息瓶颈.md",
+      "source": "数学/信息论与压缩/02-互信息、数据处理不等式、Fano 界与信息瓶颈.md",
+      "published": "2026-12-06",
+      "sha256": "5cc21c11ffad315f3e75d5578b5e1894689d718610df399c1780a92c9eba55b8",
+      "legacy": false
+    },
+    "note:e2026b00-8d2f-5c0e-9b12-4f5a6b7c0003": {
+      "slug": "数学/信息论与压缩/03-MDL、Kolmogorov-复杂度、Solomonoff-归纳与压缩即智能的边界",
+      "file": "数学/信息论与压缩/03-MDL、Kolmogorov-复杂度、Solomonoff-归纳与压缩即智能的边界.md",
+      "source": "数学/信息论与压缩/03-MDL、Kolmogorov 复杂度、Solomonoff 归纳与「压缩即智能」的边界.md",
+      "published": "2026-12-06",
+      "sha256": "544310f9a35a8dbf202224069daf74ee5f3ab0bc8adab80f5e7ed4a71cecafa2",
       "legacy": false
     }
   }
