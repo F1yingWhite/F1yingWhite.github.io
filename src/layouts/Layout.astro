@@ -306,7 +306,7 @@ function loadHue() {
 }
 
 let bodyScrollbarInitialized = false;
-let katexObserver: IntersectionObserver | null = null;
+let katexScrollbarRafId: number | null = null;
 
 function initBodyScrollbar() {
 	if (bodyScrollbarInitialized) return;
@@ -332,54 +332,40 @@ function initBodyScrollbar() {
 }
 
 function initKatexScrollbars() {
-	if (katexObserver) {
-		katexObserver.disconnect();
-		katexObserver = null;
+	if (katexScrollbarRafId !== null) {
+		cancelAnimationFrame(katexScrollbarRafId);
+		katexScrollbarRafId = null;
 	}
 
 	const katexElements = document.querySelectorAll('.katex-display') as NodeListOf<HTMLElement>;
 	if (katexElements.length === 0) return;
 
-	const katexObserverOptions = {
-		root: null,
-		rootMargin: '100px',
-		threshold: 0.1
-	};
+	katexScrollbarRafId = requestAnimationFrame(() => {
+		katexScrollbarRafId = null;
+		katexElements.forEach((element) => {
+			if (!element.parentNode) return;
+			if (element.hasAttribute('data-scrollbar-initialized')) return;
+			if (element.closest('.katex-display-container')) return;
+			if (element.scrollWidth <= element.clientWidth + 1) return;
 
-	const processKatexElement = (element: HTMLElement) => {
-		if (!element.parentNode) return;
-		if (element.hasAttribute('data-scrollbar-initialized')) return;
+			const container = document.createElement('div');
+			container.className = 'katex-display-container';
+			container.setAttribute('aria-label', 'scrollable container for formulas');
 
-		const container = document.createElement('div');
-		container.className = 'katex-display-container';
-		container.setAttribute('aria-label', 'scrollable container for formulas');
+			element.parentNode.insertBefore(container, element);
+			container.appendChild(element);
 
-		element.parentNode.insertBefore(container, element);
-		container.appendChild(element);
+			OverlayScrollbars(container, {
+				scrollbars: {
+					theme: 'scrollbar-base scrollbar-auto',
+					autoHide: 'leave',
+					autoHideDelay: 500,
+					autoHideSuspend: false
+				}
+			});
 
-		OverlayScrollbars(container, {
-			scrollbars: {
-				theme: 'scrollbar-base scrollbar-auto',
-				autoHide: 'leave',
-				autoHideDelay: 500,
-				autoHideSuspend: false
-			}
+			element.setAttribute('data-scrollbar-initialized', 'true');
 		});
-
-		element.setAttribute('data-scrollbar-initialized', 'true');
-	};
-
-	katexObserver = new IntersectionObserver((entries, observer) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-				processKatexElement(entry.target as HTMLElement);
-				observer.unobserve(entry.target);
-			}
-		});
-	}, katexObserverOptions);
-
-	katexElements.forEach(element => {
-		katexObserver?.observe(element);
 	});
 }
 
