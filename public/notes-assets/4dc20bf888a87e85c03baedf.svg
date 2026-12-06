@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">NVIDIA H100 SXM5 Roofline 模型</title>
+<desc id="desc">对数-对数坐标展示 H100 SXM5 的 BF16（989 TFLOPS）与 FP8（1979 TFLOPS）屋顶线、HBM3 3.35 TB/s 带宽斜坡、屋脊点 295.2 与 590.7，以及六类典型算子的位置。</desc>
+<rect width="960" height="560" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="40" font-size="22" font-weight="700" fill="#26364d">NVIDIA H100 SXM5 屋顶线模型（Roofline Model，Log–Log）</text>
+<text x="32" y="66" font-size="13.5" fill="#475569">HBM3 峰值带宽 3.35 TB/s ｜ BF16 稠密峰值 989 TFLOPS（I* = 295.2）｜ FP8 稠密峰值 1979 TFLOPS（I* = 590.7）</text>
+<rect x="92" y="96" width="824" height="380" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="92" y="96" width="594.9" height="380" fill="#fef3c7" fill-opacity="0.30"/>
+<rect x="686.9" y="96" width="58.3" height="380" fill="#ede9fe" fill-opacity="0.36"/>
+<rect x="745.2" y="96" width="170.8" height="380" fill="#dbeafe" fill-opacity="0.26"/>
+<text x="389.5" y="118" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">Memory-Bound（带宽受限区）</text>
+<text x="716.1" y="113" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">BF16 满载</text>
+<text x="716.1" y="126" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">FP8 受限</text>
+<text x="830.6" y="113" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Compute-Bound</text>
+<text x="830.6" y="127" font-size="10.8" font-weight="700" fill="#1d4ed8" text-anchor="middle">（算力受限区）</text>
+<line x1="208.6" y1="96" x2="208.6" y2="476" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="208.6" y="496" font-size="12" fill="#475569" text-anchor="middle">1</text>
+<line x1="266.9" y1="96" x2="266.9" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="343.9" y1="96" x2="343.9" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="402.2" y1="96" x2="402.2" y2="476" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="402.2" y="496" font-size="12" fill="#475569" text-anchor="middle">10</text>
+<line x1="460.5" y1="96" x2="460.5" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="537.6" y1="96" x2="537.6" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="595.9" y1="96" x2="595.9" y2="476" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="595.9" y="496" font-size="12" fill="#475569" text-anchor="middle">100</text>
+<line x1="654.2" y1="96" x2="654.2" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="731.2" y1="96" x2="731.2" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="789.5" y1="96" x2="789.5" y2="476" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="789.5" y="496" font-size="12" fill="#475569" text-anchor="middle">1000</text>
+<line x1="847.8" y1="96" x2="847.8" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="150.3" y1="96" x2="150.3" y2="476" stroke="#f1f5f9" stroke-width="1"/>
+<text x="150.3" y="496" font-size="12" fill="#475569" text-anchor="middle">0.5</text>
+<line x1="92" y1="461.3" x2="916" y2="461.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="465.3" font-size="12" fill="#475569" text-anchor="end">1</text>
+<line x1="92" y1="366.3" x2="916" y2="366.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="370.3" font-size="12" fill="#475569" text-anchor="end">10</text>
+<line x1="92" y1="271.3" x2="916" y2="271.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="275.3" font-size="12" fill="#475569" text-anchor="end">100</text>
+<line x1="92" y1="176.3" x2="916" y2="176.3" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="180.3" font-size="12" fill="#475569" text-anchor="end">1000</text>
+<line x1="686.9" y1="176.7" x2="686.9" y2="476" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,4"/>
+<line x1="745.2" y1="148.1" x2="745.2" y2="476" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="5,4"/>
+<rect x="638.9" y="452" width="96" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="686.9" y="466" font-size="10.8" font-weight="700" fill="#2563eb" text-anchor="middle">I*_BF16 = 295.2</text>
+<rect x="699.2" y="428" width="92" height="20" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
+<text x="745.2" y="442" font-size="10.8" font-weight="700" fill="#7c3aed" text-anchor="middle">I*_FP8 = 590.7</text>
+<line x1="92" y1="176.7" x2="686.9" y2="176.7" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,4" stroke-opacity="0.45"/>
+<line x1="92" y1="148.1" x2="745.2" y2="148.1" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="3,4" stroke-opacity="0.45"/>
+<text x="906" y="140.1" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">FP8 屋顶：1979 TFLOPS</text>
+<text x="906" y="168.7" font-size="12" font-weight="700" fill="#2563eb" text-anchor="end">BF16 屋顶：989 TFLOPS</text>
+<polyline points="92.0,468.6 745.2,148.1 916.0,148.1" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="8,4"/>
+<polyline points="92.0,468.6 686.9,176.7 916.0,176.7" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+<text x="393.4" y="310.8" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle" transform="rotate(-26.1 393.4 310.8)">HBM3 带宽斜坡：3.35 TB/s</text>
+<line x1="733.2" y1="176.7" x2="733.2" y2="154.0" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="3,3"/>
+<circle cx="733.2" cy="154.0" r="5.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5"/>
+<line x1="849.8" y1="176.7" x2="849.8" y2="148.1" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="3,3"/>
+<circle cx="849.8" cy="148.1" r="5.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5"/>
+<line x1="150.3" y1="440.0" x2="242.0" y2="440.0" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="150.3" cy="440.0" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="242" y="422" width="174" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="252" y="440" font-size="11.8" font-weight="700" fill="#dc2626">朴素 GEMM（无分块）</text>
+<text x="252" y="457" font-size="11" fill="#475569">I = 0.50 ｜ 1.68 TFLOPS</text>
+<line x1="169.1" y1="430.8" x2="169.1" y2="326.0" stroke="#d97706" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="169.1" cy="430.8" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="104" y="282" width="196" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<text x="114" y="300" font-size="11.8" font-weight="700" fill="#d97706">融合 Residual+RMSNorm</text>
+<text x="114" y="317" font-size="11" fill="#475569">I = 0.63 ｜ 2.09 TFLOPS</text>
+<line x1="208.6" y1="411.4" x2="342.0" y2="404.0" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="208.6" cy="411.4" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="342" y="360" width="198" height="44" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="352" y="378" font-size="11.8" font-weight="700" fill="#dc2626">单请求 Decode GEMV</text>
+<text x="352" y="395" font-size="11" fill="#475569">I = 1.00 ｜ 3.35T (0.34%)</text>
+<line x1="558.3" y1="239.8" x2="506.0" y2="239.8" stroke="#d97706" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="558.3" cy="239.8" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="292" y="224" width="214" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<text x="302" y="242" font-size="11.8" font-weight="700" fill="#d97706">Tiled GEMM（无 L2 Swizzle）</text>
+<text x="302" y="259" font-size="11" fill="#475569">I = 64 ｜ 214.4 TFLOPS</text>
+<line x1="733.2" y1="176.7" x2="690.0" y2="294.0" stroke="#07948a" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="733.2" cy="176.7" r="5.5" fill="#07948a" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="472" y="294" width="218" height="44" rx="8" fill="#ffffff" stroke="#07948a" stroke-width="1.6"/>
+<text x="482" y="312" font-size="11.8" font-weight="700" fill="#07948a">Tiled GEMM + L2 Swizzle</text>
+<text x="482" y="329" font-size="11" fill="#475569">I = 512 ｜ BF16 989T / FP8 1715T</text>
+<line x1="849.8" y1="176.7" x2="849.8" y2="222.0" stroke="#07948a" stroke-width="1.5" stroke-opacity="0.85"/>
+<circle cx="849.8" cy="176.7" r="5.5" fill="#07948a" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="698" y="222" width="206" height="44" rx="8" fill="#ffffff" stroke="#07948a" stroke-width="1.6"/>
+<text x="708" y="240" font-size="11.8" font-weight="700" fill="#07948a">Prefill / 训练大矩阵 GEMM</text>
+<text x="708" y="257" font-size="11" fill="#475569">I = 2048 ｜ BF16 989T / FP8 1979T</text>
+<rect x="108" y="130" width="246" height="82" rx="10" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="122" y1="152" x2="154" y2="152" stroke="#2563eb" stroke-width="3.5"/>
+<text x="162" y="156" font-size="12" fill="#26364d">H100 BF16 Roofline（989 T）</text>
+<line x1="122" y1="175" x2="154" y2="175" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="7,3"/>
+<text x="162" y="179" font-size="12" fill="#26364d">H100 FP8 Roofline（1979 T）</text>
+<circle cx="138" cy="197" r="5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.2"/>
+<text x="162" y="201" font-size="12" fill="#475569">FP8 对应实得算力上限</text>
+<text x="504.0" y="522" font-size="14" font-weight="700" fill="#26364d" text-anchor="middle">算术强度 Arithmetic Intensity  I = W / Q（FLOPs / Byte，对数刻度）</text>
+<text x="28" y="286.0" font-size="14" font-weight="700" fill="#26364d" text-anchor="middle" transform="rotate(-90 28 286.0)">可达计算吞吐 Perf(I)（TFLOPS，对数刻度）</text>
+<text x="32" y="546" font-size="11.5" fill="#64748b">注：Decode GEMV 与 Prefill GEMM 均以 70B 线性层 K = N = 8192（BF16）计；L2 Swizzle 以 8×8 超块 8× 片上复用计。</text>
+</g></svg>

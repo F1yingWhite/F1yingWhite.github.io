@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="488" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+<title id="title">PPO 悲观截断几何与 DAPO Clip-Higher 非对称信赖域</title>
+<desc id="desc">双面板定量图：左面板展示正优势 A_t=+1 时的未截断线、截断线、PPO min 包络、零梯度死区及 DAPO Clip-Higher 扩展探索带；右面板展示负优势 A_t=-1 时的非对称截断包络与死区。</desc>
+<rect width="960" height="488" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="36" y="40" font-size="22" font-weight="700" fill="#26364d">PPO 悲观截断几何与 DAPO Clip-Higher 非对称信赖域</text>
+<text x="36" y="64" font-size="13.5" fill="#475569">对比未截断项 r_t A_t、截断项 clip(r_t) A_t 与 min 悲观包络（ε = 0.20；DAPO 上界 ε_high = 0.28）</text>
+<rect x="32" y="80" width="436" height="340" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="492" y="80" width="436" height="340" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="250" y="106" font-size="15.5" font-weight="700" fill="#2563eb" text-anchor="middle">正优势 A_t = +1（拉高好动作概率）</text>
+<rect x="326.67" y="134" width="117.33" height="232" fill="#fef2f2" opacity="0.9"/>
+<rect x="326.67" y="134" width="23.47" height="232" fill="#fef3c7" opacity="0.92"/>
+<line x1="150.67" y1="134" x2="150.67" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="209.33" y1="134" x2="209.33" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="268.00" y1="134" x2="268.00" y2="366" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="326.67" y1="134" x2="326.67" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="385.33" y1="134" x2="385.33" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="92" y1="349.43" x2="444" y2="349.43" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="92" y1="283.14" x2="444" y2="283.14" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="92" y1="250.00" x2="444" y2="250.00" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="92" y1="216.86" x2="444" y2="216.86" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="92" y1="150.57" x2="444" y2="150.57" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="209.33" y1="134" x2="209.33" y2="366" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="326.67" y1="134" x2="326.67" y2="366" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="350.13" y1="134" x2="350.13" y2="366" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+<rect x="92" y="134" width="352" height="232" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="92.00" y1="349.43" x2="444.00" y2="150.57" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="92.00,283.14 209.33,283.14 326.67,216.86 444.00,216.86" fill="none" stroke="#8b5cf6" stroke-width="2.0" stroke-dasharray="3,3"/>
+<polyline points="326.67,216.86 350.13,203.60 444.00,203.60" fill="none" stroke="#d97706" stroke-width="2.6"/>
+<polyline points="92.00,349.43 326.67,216.86 444.00,216.86" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="326.67" cy="216.86" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="350.13" cy="203.60" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="92.00" y1="366" x2="92.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="92.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.4</text>
+<line x1="150.67" y1="366" x2="150.67" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="150.67" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.6</text>
+<line x1="209.33" y1="366" x2="209.33" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="209.33" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.8</text>
+<line x1="268.00" y1="366" x2="268.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="268.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.0</text>
+<line x1="326.67" y1="366" x2="326.67" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="326.67" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.2</text>
+<line x1="385.33" y1="366" x2="385.33" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="385.33" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.4</text>
+<line x1="444.00" y1="366" x2="444.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="444.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.6</text>
+<line x1="87" y1="349.43" x2="92" y2="349.43" stroke="#64748b" stroke-width="1.2"/>
+<text x="83" y="353.43" font-size="11.5" fill="#475569" text-anchor="end">0.4</text>
+<line x1="87" y1="283.14" x2="92" y2="283.14" stroke="#64748b" stroke-width="1.2"/>
+<text x="83" y="287.14" font-size="11.5" fill="#475569" text-anchor="end">0.8</text>
+<line x1="87" y1="250.00" x2="92" y2="250.00" stroke="#64748b" stroke-width="1.2"/>
+<text x="83" y="254.00" font-size="11.5" fill="#475569" text-anchor="end">1.0</text>
+<line x1="87" y1="216.86" x2="92" y2="216.86" stroke="#64748b" stroke-width="1.2"/>
+<text x="83" y="220.86" font-size="11.5" fill="#475569" text-anchor="end">1.2</text>
+<line x1="87" y1="150.57" x2="92" y2="150.57" stroke="#64748b" stroke-width="1.2"/>
+<text x="83" y="154.57" font-size="11.5" fill="#475569" text-anchor="end">1.6</text>
+<text x="268.00" y="405" font-size="12.5" fill="#26364d" text-anchor="middle">概率比 r_t(θ) = π_θ / π_old</text>
+<text x="52" y="250.00" font-size="12.5" fill="#26364d" text-anchor="middle" transform="rotate(-90 52 250.00)">代理目标 L(r_t)</text>
+<text x="209.33" y="128" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">1−ε</text>
+<text x="323.67" y="128" font-size="11" font-weight="600" fill="#dc2626" text-anchor="end">1+ε</text>
+<text x="353.13" y="128" font-size="11" font-weight="600" fill="#d97706" text-anchor="start">1.28</text>
+<text x="401.47" y="299.71" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">PPO 截断死区</text>
+<text x="401.47" y="324.57" font-size="10.8" fill="#dc2626" text-anchor="middle">∇L = 0（防过冲）</text>
+<rect x="206.40" y="147.26" width="116" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+<text x="264.40" y="162.26" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">DAPO +0.08 探索带</text>
+<path d="M322.40,158.26 L338.40,158.26 L338.40,200.29" fill="none" stroke="#d97706" stroke-width="1.3"/>
+<path d="M334.90,192.00 L338.40,201.94 L341.90,192.00" fill="none" stroke="#d97706" stroke-width="1.3"/>
+<text x="150.67" y="203.60" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">r_t &lt; 1−ε：放行纠偏</text>
+<text x="150.67" y="228.46" font-size="11" fill="#475569" text-anchor="middle">取 min 保留斜率 +1</text>
+<line x1="150.67" y1="240.06" x2="150.67" y2="306.34" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<path d="M146.67,296.40 L150.67,309.66 L154.67,296.40" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+<text x="710" y="106" font-size="15.5" font-weight="700" fill="#07948a" text-anchor="middle">负优势 A_t = −1（压低坏动作概率）</text>
+<rect x="552.00" y="134" width="117.33" height="232" fill="#fef2f2" opacity="0.9"/>
+<line x1="610.67" y1="134" x2="610.67" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="669.33" y1="134" x2="669.33" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="728.00" y1="134" x2="728.00" y2="366" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="786.67" y1="134" x2="786.67" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="845.33" y1="134" x2="845.33" y2="366" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="552" y1="349.43" x2="904" y2="349.43" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="552" y1="283.14" x2="904" y2="283.14" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="552" y1="250.00" x2="904" y2="250.00" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="552" y1="216.86" x2="904" y2="216.86" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="552" y1="150.57" x2="904" y2="150.57" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="669.33" y1="134" x2="669.33" y2="366" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="786.67" y1="134" x2="786.67" y2="366" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<rect x="552" y="134" width="352" height="232" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="552.00" y1="150.57" x2="904.00" y2="349.43" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="552.00,216.86 669.33,216.86 786.67,283.14 904.00,283.14" fill="none" stroke="#8b5cf6" stroke-width="2.0" stroke-dasharray="3,3"/>
+<polyline points="552.00,216.86 669.33,216.86 904.00,349.43" fill="none" stroke="#07948a" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="669.33" cy="216.86" r="4.2" fill="#07948a" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="552.00" y1="366" x2="552.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="552.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.4</text>
+<line x1="610.67" y1="366" x2="610.67" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="610.67" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.6</text>
+<line x1="669.33" y1="366" x2="669.33" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="669.33" y="385" font-size="11.5" fill="#475569" text-anchor="middle">0.8</text>
+<line x1="728.00" y1="366" x2="728.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="728.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.0</text>
+<line x1="786.67" y1="366" x2="786.67" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="786.67" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.2</text>
+<line x1="845.33" y1="366" x2="845.33" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="845.33" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.4</text>
+<line x1="904.00" y1="366" x2="904.00" y2="371" stroke="#64748b" stroke-width="1.2"/>
+<text x="904.00" y="385" font-size="11.5" fill="#475569" text-anchor="middle">1.6</text>
+<line x1="547" y1="349.43" x2="552" y2="349.43" stroke="#64748b" stroke-width="1.2"/>
+<text x="543" y="353.43" font-size="11.5" fill="#475569" text-anchor="end">-1.6</text>
+<line x1="547" y1="283.14" x2="552" y2="283.14" stroke="#64748b" stroke-width="1.2"/>
+<text x="543" y="287.14" font-size="11.5" fill="#475569" text-anchor="end">-1.2</text>
+<line x1="547" y1="250.00" x2="552" y2="250.00" stroke="#64748b" stroke-width="1.2"/>
+<text x="543" y="254.00" font-size="11.5" fill="#475569" text-anchor="end">-1.0</text>
+<line x1="547" y1="216.86" x2="552" y2="216.86" stroke="#64748b" stroke-width="1.2"/>
+<text x="543" y="220.86" font-size="11.5" fill="#475569" text-anchor="end">-0.8</text>
+<line x1="547" y1="150.57" x2="552" y2="150.57" stroke="#64748b" stroke-width="1.2"/>
+<text x="543" y="154.57" font-size="11.5" fill="#475569" text-anchor="end">-0.4</text>
+<text x="728.00" y="405" font-size="12.5" fill="#26364d" text-anchor="middle">概率比 r_t(θ) = π_θ / π_old</text>
+<text x="508" y="250.00" font-size="12.5" fill="#26364d" text-anchor="middle" transform="rotate(-90 508 250.00)">代理目标 L(r_t)</text>
+<text x="669.33" y="128" font-size="11" font-weight="600" fill="#dc2626" text-anchor="middle">1−ε</text>
+<text x="786.67" y="128" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">1+ε</text>
+<text x="610.67" y="303.03" font-size="12" font-weight="600" fill="#dc2626" text-anchor="middle">PPO 截断死区</text>
+<text x="610.67" y="326.23" font-size="11" fill="#dc2626" text-anchor="middle">∇L = 0（防熵崩塌）</text>
+<text x="839.47" y="187.03" font-size="11.5" font-weight="600" fill="#07948a" text-anchor="middle">r_t &gt; 1+ε：放行压回</text>
+<text x="839.47" y="210.23" font-size="11" fill="#475569" text-anchor="middle">取 min 保留斜率 −1</text>
+<line x1="839.47" y1="221.83" x2="839.47" y2="299.71" stroke="#07948a" stroke-width="1.2" stroke-dasharray="3,2"/>
+<path d="M835.47,289.77 L839.47,303.03 L843.47,289.77" fill="none" stroke="#07948a" stroke-width="1.3"/>
+<rect x="32" y="432" width="896" height="40" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="52" y1="454" x2="82" y2="454" stroke="#2563eb" stroke-width="3.2"/>
+<text x="90" y="458" font-size="12" fill="#26364d">PPO min 包络 (A&gt;0)</text>
+<line x1="224" y1="454" x2="254" y2="454" stroke="#07948a" stroke-width="3.2"/>
+<text x="262" y="458" font-size="12" fill="#26364d">PPO min 包络 (A&lt;0)</text>
+<line x1="396" y1="454" x2="426" y2="454" stroke="#d97706" stroke-width="2.6"/>
+<text x="434" y="458" font-size="12" fill="#26364d">DAPO Clip-Higher</text>
+<line x1="560" y1="454" x2="590" y2="454" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="598" y="458" font-size="12" fill="#475569">未截断 r_t A_t</text>
+<line x1="696" y1="454" x2="726" y2="454" stroke="#8b5cf6" stroke-width="2.0" stroke-dasharray="3,3"/>
+<text x="734" y="458" font-size="12" fill="#475569">clip(r_t) A_t</text>
+<rect x="822" y="447" width="18" height="14" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+<text x="846" y="458" font-size="12" fill="#dc2626">零梯度死区</text>
+</g></svg>

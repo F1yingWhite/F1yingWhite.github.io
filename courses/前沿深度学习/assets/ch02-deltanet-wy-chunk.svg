@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc"><title id="title">Gated DeltaNet 分块并行 WY 计算流架构图</title><desc id="desc">展示 Gated DeltaNet 的三阶段 Chunkwise WY 并行化流程：Stage 1 对所有 N=T/C 块并行计算对数前缀和衰减与下三角求逆得到 W 与 U_tilde；Stage 2 仅需 N 步块间 GEMM 修正伪值 U 并更新块末状态 S；Stage 3 并行合并块间历史读出与块内因果伪注意力输出 O。</desc>
+<rect width="960" height="530" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="21" font-weight="700" fill="#26364d">Gated DeltaNet 分块并行 WY（Chunkwise WY）计算流</text>
+<text x="32" y="61" font-size="13.5" fill="#475569">按块大小 C = 64 切分为 N = T/C 块：Stage 1 全块并行三角求逆，Stage 2 仅剩 N 步块间 GEMM，Stage 3 块内因果并行读出</text>
+<rect x="26" y="78" width="908" height="114" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="42" y="98" font-size="12.5" font-weight="700" fill="#2563eb">Stage 1 · 全 N 块完全并行（零状态依赖，GPU 满载）</text>
+<rect x="42" y="108" width="236" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="160" y="129" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">输入切块 &amp; 键归一化</text>
+<text x="160" y="149" font-size="12" fill="#26364d" text-anchor="middle">Q, K, V: [B, H, N, C, D]</text>
+<text x="160" y="167" font-size="11.5" fill="#475569" text-anchor="middle">k ← k/‖k‖₂ · β, log α: [B, H, N, C]</text>
+<line x1="278.00" y1="144.00" x2="316.80" y2="144.00" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M314.81,140.49 L322.00,144.00 L314.81,147.51 Z" fill="#2563eb"/>
+<rect x="322" y="108" width="268" height="72" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="456" y="129" font-size="14" font-weight="700" fill="#8b5cf6" text-anchor="middle">块内对数前缀和（FP32 防下溢）</text>
+<text x="456" y="149" font-size="12" fill="#26364d" text-anchor="middle">γ_r = Σ (m=1..r) log α_m ≤ 0</text>
+<text x="456" y="167" font-size="11.5" fill="#475569" text-anchor="middle">Γ_ri = exp(γ_r − γ_i) ∈ (0, 1]（r ≥ i）</text>
+<line x1="590.00" y1="144.00" x2="628.80" y2="144.00" stroke="#8b5cf6" stroke-width="2.0"/>
+<path d="M626.81,140.49 L634.00,144.00 L626.81,147.51 Z" fill="#8b5cf6"/>
+<rect x="634" y="108" width="284" height="72" rx="10" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+<text x="776" y="129" font-size="14" font-weight="700" fill="#07948a" text-anchor="middle">WY 下三角求逆 T_WY = (I + L)⁻¹</text>
+<text x="776" y="149" font-size="12" fill="#26364d" text-anchor="middle">L_ri = β_r e^(γ_r−γ_i) (k_rᵀ k_i)  [C×C]</text>
+<text x="776" y="167" font-size="11.5" fill="#475569" text-anchor="middle">solve_triangular → W, Ũ: [B,H,N,C,D]</text>
+<rect x="26" y="218" width="908" height="148" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="42" y="238" font-size="12.5" font-weight="700" fill="#d97706">Stage 2 · 块间递推循环（仅 N = T/C 步）</text>
+<text x="536" y="238" font-size="12" fill="#475569">串行深度缩减 64×，每步仅 2 次 GEMM</text>
+<line x1="776.00" y1="180.00" x2="776.00" y2="204.00" stroke="#07948a" stroke-width="2.0"/>
+<path d="M776.00,204.00 L776.00,204.00 L776.00,204.00" fill="none" stroke="#07948a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="776" y1="204" x2="365" y2="204" stroke="#07948a" stroke-width="2.0"/>
+<line x1="365.00" y1="204.00" x2="365.00" y2="248.80" stroke="#07948a" stroke-width="2.0"/>
+<path d="M368.51,246.81 L365.00,254.00 L361.49,246.81 Z" fill="#07948a"/>
+<rect x="469.5" y="194.0" width="200.9" height="20.0" rx="6" fill="#f0fdfa" stroke="#07948a" stroke-width="1.3"/><text x="570.0" y="208.0" font-size="11.5" fill="#07948a" text-anchor="middle" font-weight="600">W, Ũ（块间解耦，已预计算完毕）</text>
+<rect x="44" y="256" width="160" height="72" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.0"/>
+<text x="124" y="280" font-size="14.5" font-weight="700" fill="#d97706" text-anchor="middle">块入口状态 S_[c]</text>
+<text x="124" y="301" font-size="12" fill="#26364d" text-anchor="middle">[B, H, D_v, D_k]</text>
+<text x="124" y="319" font-size="11" fill="#475569" text-anchor="middle">FP32 维护防漂移</text>
+<line x1="204.00" y1="292.00" x2="242.80" y2="292.00" stroke="#d97706" stroke-width="2.0"/>
+<path d="M240.81,288.49 L248.00,292.00 L240.81,295.51 Z" fill="#d97706"/>
+<rect x="248" y="254" width="234" height="78" rx="10" fill="#ffffff" stroke="#26364d" stroke-width="1.8"/>
+<text x="365" y="275" font-size="14" font-weight="700" fill="#26364d" text-anchor="middle">伪值修正（GEMM #1）</text>
+<text x="365" y="298" font-size="13" font-weight="600" fill="#2563eb" text-anchor="middle">U = Ũ − W S_[c]ᵀ</text>
+<text x="365" y="319" font-size="11.5" fill="#475569" text-anchor="middle">U: [B, H, C, D_v]（精确块内残差）</text>
+<line x1="482.00" y1="292.00" x2="530.80" y2="292.00" stroke="#26364d" stroke-width="2.0"/>
+<path d="M528.81,288.49 L536.00,292.00 L528.81,295.51 Z" fill="#26364d"/>
+<text x="509" y="284" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="middle">U</text>
+<rect x="536" y="254" width="380" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.0"/>
+<text x="726" y="275" font-size="14" font-weight="700" fill="#d97706" text-anchor="middle">块末状态一步跃迁（GEMM #2）</text>
+<text x="726" y="298" font-size="12.5" font-weight="600" fill="#26364d" text-anchor="middle">S_[c+1] = e^(γ_C) S_[c] + Uᵀ diag(e^(γ_C−γ)) K</text>
+<text x="726" y="319" font-size="11.5" fill="#475569" text-anchor="middle">一步跨过 C = 64 个非交换秩一更新 → 传给下一块</text>
+<path d="M 726 332 L 726 352 L 124 352 L 124 330" fill="none" stroke="#d97706" stroke-width="2.0"/>
+<line x1="124.00" y1="344.00" x2="124.00" y2="333.20" stroke="#d97706" stroke-width="2.0"/>
+<path d="M120.49,335.19 L124.00,328.00 L127.51,335.19 Z" fill="#d97706"/>
+<rect x="471.4" y="342.0" width="209.2" height="20.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/><text x="576.0" y="356.0" font-size="11.5" fill="#d97706" text-anchor="middle" font-weight="600">c ← c + 1（递归传递至第 N 块）</text>
+<rect x="26" y="384" width="908" height="122" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="415" y="403" font-size="12.5" font-weight="700" fill="#07948a">Stage 3 · 块内全部 C 个 token 并行读出（全块可再次并行）</text>
+<line x1="80" y1="328" x2="80" y2="414" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="4,3"/>
+<line x1="80.00" y1="396.00" x2="80.00" y2="408.80" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M83.51,406.81 L80.00,414.00 L76.49,406.81 Z" fill="#2563eb"/>
+<text x="90" y="378" font-size="11" font-weight="600" fill="#2563eb">S_[c]</text>
+<line x1="365" y1="332" x2="365" y2="414" stroke="#07948a" stroke-width="2.0"/>
+<line x1="365.00" y1="396.00" x2="365.00" y2="408.80" stroke="#07948a" stroke-width="2.0"/>
+<path d="M368.51,406.81 L365.00,414.00 L361.49,406.81 Z" fill="#07948a"/>
+<text x="375" y="378" font-size="11.5" font-weight="600" fill="#07948a">U</text>
+<rect x="42" y="414" width="244" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="164" y="435" font-size="13.5" font-weight="700" fill="#2563eb" text-anchor="middle">历史记忆读出（块间项）</text>
+<text x="164" y="455" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">O_inter = diag(e^γ) Q S_[c]ᵀ</text>
+<text x="164" y="472" font-size="11" fill="#475569" text-anchor="middle">[B, H, C, D_v]</text>
+<rect x="316" y="414" width="290" height="66" rx="10" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+<text x="461" y="435" font-size="13.5" font-weight="700" fill="#07948a" text-anchor="middle">块内因果伪注意力（块内项）</text>
+<text x="461" y="455" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">O_intra = Mask(Q Kᵀ ⊙ Γ) U</text>
+<text x="461" y="472" font-size="11" fill="#475569" text-anchor="middle">SRAM 内 [C×C] 因果掩码 GEMM</text>
+<circle cx="654" cy="447" r="15" fill="#ffffff" stroke="#26364d" stroke-width="2"/>
+<text x="654" y="453" font-size="18" font-weight="700" fill="#26364d" text-anchor="middle">+</text>
+<line x1="606.00" y1="447.00" x2="633.80" y2="447.00" stroke="#07948a" stroke-width="2.0"/>
+<path d="M631.81,443.49 L639.00,447.00 L631.81,450.51 Z" fill="#07948a"/>
+<path d="M 164 480 L 164 494 L 654 494 L 654 464" fill="none" stroke="#2563eb" stroke-width="2.0"/>
+<line x1="654.00" y1="476.00" x2="654.00" y2="467.20" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M650.49,469.19 L654.00,462.00 L657.51,469.19 Z" fill="#2563eb"/>
+<line x1="669.00" y1="447.00" x2="700.80" y2="447.00" stroke="#26364d" stroke-width="2.0"/>
+<path d="M698.81,443.49 L706.00,447.00 L698.81,450.51 Z" fill="#26364d"/>
+<rect x="706" y="414" width="210" height="66" rx="10" fill="#26364d" stroke="#26364d" stroke-width="1.8"/>
+<text x="811" y="437" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">合并输出 O</text>
+<text x="811" y="456" font-size="12" fill="#e2e8f0" text-anchor="middle">O_c = O_inter + O_intra</text>
+<text x="811" y="473" font-size="11" fill="#94a3b8" text-anchor="middle">reshape → [B, H, T, D_v]</text>
+</g>
+</svg>

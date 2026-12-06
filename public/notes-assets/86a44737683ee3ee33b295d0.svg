@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
+<title id="title">极小极大博弈相图：Euler GDA、外梯度/乐观梯度与双时间尺度轨迹</title>
+<desc id="desc">三联定量相图，统一从 z0=(1,0) 出发，对比双线性博弈上的 Euler GDA 向外螺旋发散、Extragradient 与 OGDA 向内收缩及探路向量，以及弱正则博弈上双时间尺度快速贴近慢流形 y*=5x 并单调收敛到原点。</desc>
+<defs>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#07948a"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b5cf6"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+<clipPath id="clip-p1"><rect x="46" y="114" width="292" height="252"/></clipPath>
+<clipPath id="clip-p2"><rect x="394" y="114" width="292" height="252"/></clipPath>
+<clipPath id="clip-p3"><rect x="742" y="114" width="292" height="252"/></clipPath>
+</defs>
+<rect width="1080" height="448" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="30" y="38" font-size="20.5" fill="#26364d" font-weight="700">极小极大动力学相图：发散螺旋、外梯度/乐观收缩与双时间尺度慢流形</text>
+<text x="30" y="61" font-size="13.5" fill="#475569">统一初值 z₀ = (1, 0)，对比三种离散更新法则的相平面轨迹与稳定性机制</text>
+<rect x="30" y="78" width="324" height="350" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="192" y="101" font-size="13.8" fill="#26364d" font-weight="700" text-anchor="middle">1. 同步 Euler GDA（f = xy，η = 0.35）</text>
+<rect x="46" y="114" width="292" height="252" rx="6" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="46" y="376" width="292" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192" y="399" font-size="11.8" fill="#dc2626" font-weight="600" text-anchor="middle">‖zₜ‖² = (1+η²)ᵗ‖z₀‖² → ∞（任意 η&gt;0 发散）</text>
+<rect x="378" y="78" width="324" height="350" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="540" y="101" font-size="13.8" fill="#26364d" font-weight="700" text-anchor="middle">2. 外梯度 EG 与乐观 OGDA（η = 0.45）</text>
+<rect x="394" y="114" width="292" height="252" rx="6" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="394" y="376" width="292" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="540" y="399" font-size="11.8" fill="#07948a" font-weight="600" text-anchor="middle">探路校正生出 −η²I 阻尼；EG: η&lt;1，OGDA: η&lt;1/√3</text>
+<rect x="726" y="78" width="324" height="350" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="888" y="101" font-size="13.8" fill="#26364d" font-weight="700" text-anchor="middle">3. 双时间尺度（f = xy−0.1y²，μ = 0.2）</text>
+<rect x="742" y="114" width="292" height="252" rx="6" fill="#fcfdff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="742" y="376" width="292" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="888" y="399" font-size="11.8" fill="#2563eb" font-weight="600" text-anchor="middle">ηₓ=0.02, ηᵧ=4.0：纯实特征值 0.883, 0.317</text>
+<line x1="46" y1="245.6" x2="338" y2="245.6" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="192.0" y1="114" x2="192.0" y2="366" stroke="#cbd5e1" stroke-width="1"/>
+<text x="333" y="239.6" font-size="11.5" fill="#475569" text-anchor="end">x</text>
+<text x="200.0" y="128" font-size="11.5" fill="#475569">y</text>
+<ellipse cx="192.00" cy="245.60" rx="58.40" ry="56.00" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4"/>
+<g clip-path="url(#clip-p1)">
+<polyline points="250.40,245.60 250.40,226.00 243.25,206.40 228.94,189.20 208.35,176.80 183.24,171.32 156.13,174.26 130.09,186.29 108.44,207.07 94.38,235.12 90.55,267.88 98.68,301.93 119.24,333.25 151.24,357.66 192.14,371.35 238.04,371.30" fill="none" stroke="#dc2626" stroke-width="2.1" marker-end="url(#arr-red)"/>
+<circle cx="250.40" cy="245.60" r="2.6" fill="#dc2626"/>
+<circle cx="250.40" cy="226.00" r="2.6" fill="#dc2626"/>
+<circle cx="243.25" cy="206.40" r="2.6" fill="#dc2626"/>
+<circle cx="228.94" cy="189.20" r="2.6" fill="#dc2626"/>
+<circle cx="208.35" cy="176.80" r="2.6" fill="#dc2626"/>
+<circle cx="183.24" cy="171.32" r="2.6" fill="#dc2626"/>
+<circle cx="156.13" cy="174.26" r="2.6" fill="#dc2626"/>
+<circle cx="130.09" cy="186.29" r="2.6" fill="#dc2626"/>
+<circle cx="108.44" cy="207.07" r="2.6" fill="#dc2626"/>
+<circle cx="94.38" cy="235.12" r="2.6" fill="#dc2626"/>
+<circle cx="90.55" cy="267.88" r="2.6" fill="#dc2626"/>
+<circle cx="98.68" cy="301.93" r="2.6" fill="#dc2626"/>
+<circle cx="119.24" cy="333.25" r="2.6" fill="#dc2626"/>
+</g>
+<circle cx="192.00" cy="245.60" r="3.5" fill="#26364d"/>
+<circle cx="250.40" cy="245.60" r="4.2" fill="#ffffff" stroke="#26364d" stroke-width="2"/>
+<text x="257.4" y="260.6" font-size="11.5" fill="#26364d" font-weight="600">z₀(1,0)</text>
+<text x="186.0" y="259.6" font-size="11" fill="#26364d" text-anchor="end">(0,0)</text>
+<rect x="172" y="119" width="160" height="39" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="179" y1="131.5" x2="198" y2="131.5" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="203" y="135.5" font-size="10.6" fill="#475569">连续 GDA 闭轨 (r=1)</text>
+<line x1="179" y1="148.5" x2="198" y2="148.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="203" y="152.5" font-size="10.6" fill="#dc2626">离散 Euler 外旋</text>
+<line x1="394" y1="257.1" x2="686" y2="257.1" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="528.9" y1="114" x2="528.9" y2="366" stroke="#cbd5e1" stroke-width="1"/>
+<text x="681" y="251.1" font-size="11.5" fill="#475569" text-anchor="end">x</text>
+<text x="516.9" y="128" font-size="11.5" fill="#475569">y</text>
+<ellipse cx="528.94" cy="257.14" rx="110.61" ry="100.80" fill="none" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,4"/>
+<g clip-path="url(#clip-p2)">
+<polyline points="639.55,257.14 639.55,211.78 594.75,166.42 527.56,157.80 474.25,185.92 452.97,230.21 461.55,270.09 487.64,294.21 517.85,300.45 542.32,292.61 555.96,277.08 558.15,260.41 551.53,247.53 540.43,240.98 529.22,240.82 521.09,245.31 517.46,251.86 518.09,258.06 521.61,262.25" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-dasharray="5,3"/>
+<polyline points="639.55,257.14 617.15,211.78 576.89,184.79 531.45,179.77 492.74,194.41 469.10,221.95 463.85,253.62 475.29,281.03 497.95,298.19 524.50,302.58 547.84,295.20 562.81,279.74 567.11,261.28 561.43,244.78 548.75,233.96 533.29,230.53 519.27,234.13 509.87,242.75 506.63,253.49 509.35,263.37 516.39,270.14 525.36,272.66 533.75,270.98" fill="none" stroke="#07948a" stroke-width="2.2"/>
+<circle cx="617.15" cy="211.78" r="2.4" fill="#07948a"/>
+<circle cx="576.89" cy="184.79" r="2.4" fill="#07948a"/>
+<circle cx="531.45" cy="179.77" r="2.4" fill="#07948a"/>
+<circle cx="492.74" cy="194.41" r="2.4" fill="#07948a"/>
+<circle cx="469.10" cy="221.95" r="2.4" fill="#07948a"/>
+<circle cx="463.85" cy="253.62" r="2.4" fill="#07948a"/>
+<circle cx="475.29" cy="281.03" r="2.4" fill="#07948a"/>
+<circle cx="497.95" cy="298.19" r="2.4" fill="#07948a"/>
+<circle cx="524.50" cy="302.58" r="2.4" fill="#07948a"/>
+<line x1="639.55" y1="257.14" x2="639.55" y2="211.78" stroke="#d97706" stroke-width="2.0" stroke-dasharray="3,2" marker-end="url(#arr-amber)"/>
+<line x1="639.55" y1="257.14" x2="617.15" y2="211.78" stroke="#07948a" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+<circle cx="639.55" cy="211.78" r="3.4" fill="#d97706"/>
+</g>
+<circle cx="528.94" cy="257.14" r="3.8" fill="#26364d"/>
+<circle cx="639.55" cy="257.14" r="4.2" fill="#ffffff" stroke="#26364d" stroke-width="2"/>
+<text x="639.5" y="273.1" font-size="11.5" fill="#26364d" font-weight="600" text-anchor="middle">z₀</text>
+<text x="647.5" y="204.8" font-size="10.8" fill="#d97706" font-weight="600" text-anchor="middle">探路 z̃₀</text>
+<text x="607.1" y="224.8" font-size="11" fill="#07948a" font-weight="700" text-anchor="end">z₁</text>
+<rect x="530" y="119" width="150" height="39" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="537" y1="131.5" x2="556" y2="131.5" stroke="#07948a" stroke-width="2.2"/>
+<text x="561" y="135.5" font-size="10.6" fill="#07948a">Extragradient 内旋</text>
+<line x1="537" y1="148.5" x2="556" y2="148.5" stroke="#8b5cf6" stroke-width="1.9" stroke-dasharray="5,3"/>
+<text x="561" y="152.5" font-size="10.6" fill="#8b5cf6">OGDA 更快内旋</text>
+<line x1="742" y1="314.6" x2="1034" y2="314.6" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="878.0" y1="114" x2="878.0" y2="366" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1029" y="308.6" font-size="11.5" fill="#475569" text-anchor="end">x</text>
+<text x="886.0" y="128" font-size="11.5" fill="#475569">y</text>
+<g clip-path="url(#clip-p3)">
+<line x1="842.49" y1="366.00" x2="1016.27" y2="114.00" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="996.17,314.57 996.17,297.43 966.62,282.00 910.46,272.40 837.76,271.90 764.20,282.00 708.04,301.75 685.94,327.67 708.52,354.21 776.85,374.81 880.71,383.45 999.45,376.16" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="4,3"/>
+<polyline points="996.17,314.57 996.17,177.43 986.71,150.00 975.36,155.49 964.39,169.75 954.41,185.33 945.49,200.03 937.59,213.31 930.61,225.13 924.44,235.59 919.00,244.84 914.19,253.01 909.94,260.22 906.19,266.59 902.89,272.21 899.96,277.17 897.39,281.55 895.11,285.42 893.10,288.84 891.32,291.85 889.76,294.51 888.37,296.86 887.15,298.94 886.08,300.77 885.12,302.39 884.28,303.81 883.54,305.07 882.89,306.19 882.31,307.17" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="996.17" cy="177.43" r="3.0" fill="#2563eb"/>
+<circle cx="986.71" cy="150.00" r="3.0" fill="#2563eb"/>
+<circle cx="975.36" cy="155.49" r="3.0" fill="#2563eb"/>
+<circle cx="954.41" cy="185.33" r="3.0" fill="#2563eb"/>
+<circle cx="919.00" cy="244.84" r="3.0" fill="#2563eb"/>
+<line x1="964.39" y1="169.75" x2="945.49" y2="200.03" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<line x1="996.17" y1="314.57" x2="996.17" y2="177.43" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+</g>
+<circle cx="877.95" cy="314.57" r="3.8" fill="#26364d"/>
+<circle cx="996.17" cy="314.57" r="4.2" fill="#ffffff" stroke="#26364d" stroke-width="2"/>
+<text x="994.2" y="330.6" font-size="11.2" fill="#26364d" font-weight="600" text-anchor="middle">z₀(1,0)</text>
+<text x="1003.2" y="181.4" font-size="10.5" fill="#2563eb" font-weight="600">t=1</text>
+<text x="993.7" y="148.0" font-size="10.5" fill="#2563eb" font-weight="600">t=2</text>
+<text x="917.6" y="210.0" font-size="11" fill="#d97706" font-weight="600" text-anchor="end">慢流形 y*=5x</text>
+<rect x="748" y="119" width="124" height="39" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="754" y1="131.5" x2="770" y2="131.5" stroke="#2563eb" stroke-width="2.4"/>
+<text x="775" y="135.5" font-size="10.1" fill="#2563eb">双时间尺度 (0.02,4)</text>
+<line x1="754" y1="148.5" x2="770" y2="148.5" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="775" y="152.5" font-size="10.1" fill="#dc2626">同速 (0.5,0.5) 发散</text>
+</g></svg>

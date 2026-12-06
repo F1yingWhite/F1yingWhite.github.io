@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" role="img" aria-labelledby="title desc">
+<title id="title">1F1B 与 DualPipe 双向流水线及 Ring 与树形 AllReduce 拐点</title>
+<desc id="desc">上半部分对比标准 1F1B 与 DeepSeek-V3 DualPipe 双向流水线及 B_in/W 拆分隐藏 EP All-to-All；下半部分展示 P=4 Ring AllReduce 分块接力以及 P=1024 下 Ring 与 Double-Binary-Tree 延迟拐点曲线。</desc>
+<rect width="960" height="690" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="30" y="38" font-size="21" font-weight="700" fill="#26364d">大规模分布式训练：DualPipe 双向调度与集合通信拓扑拐点</text>
+<rect x="24" y="54" width="912" height="328" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="42" y="79" font-size="15" font-weight="700" fill="#2563eb">一、流水线调度对比：标准 1F1B（左） vs DeepSeek-V3 DualPipe 双向重叠（中）与稳态单元格解剖（右）</text>
+<text x="42" y="100" font-size="12.5" font-weight="700" fill="#26364d">1F1B（p=4, m=5）：气泡 = (p-1)(F+B)</text>
+<text x="74" y="140" font-size="11" font-weight="600" fill="#475569" text-anchor="end">S0</text>
+<rect x="80" y="122" width="264.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="80.8" y="123" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="88.2" y="139" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F0</text>
+<rect x="97.3" y="123" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.8" y="139" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F1</text>
+<rect x="113.8" y="123" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="121.2" y="139" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F2</text>
+<rect x="130.3" y="123" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="137.8" y="139" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F3</text>
+<rect x="196.3" y="123" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="203.8" y="139" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B0</text>
+<rect x="212.8" y="123" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="220.2" y="139" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F4</text>
+<rect x="229.3" y="123" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="236.8" y="139" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B1</text>
+<rect x="262.3" y="123" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="269.8" y="139" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B2</text>
+<rect x="295.3" y="123" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="302.8" y="139" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B3</text>
+<rect x="328.3" y="123" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="335.8" y="139" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B4</text>
+<text x="74" y="174" font-size="11" font-weight="600" fill="#475569" text-anchor="end">S1</text>
+<rect x="80" y="156" width="264.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="97.3" y="157" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.8" y="173" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F0</text>
+<rect x="113.8" y="157" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="121.2" y="173" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F1</text>
+<rect x="130.3" y="157" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="137.8" y="173" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F2</text>
+<rect x="146.8" y="157" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="154.2" y="173" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F3</text>
+<rect x="179.8" y="157" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="187.2" y="173" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B0</text>
+<rect x="212.8" y="157" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="220.2" y="173" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B1</text>
+<rect x="229.3" y="157" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="236.8" y="173" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F4</text>
+<rect x="245.8" y="157" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="253.2" y="173" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B2</text>
+<rect x="278.8" y="157" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="286.2" y="173" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B3</text>
+<rect x="311.8" y="157" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="319.2" y="173" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B4</text>
+<text x="74" y="208" font-size="11" font-weight="600" fill="#475569" text-anchor="end">S2</text>
+<rect x="80" y="190" width="264.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="113.8" y="191" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="121.2" y="207" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F0</text>
+<rect x="130.3" y="191" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="137.8" y="207" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F1</text>
+<rect x="146.8" y="191" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="154.2" y="207" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F2</text>
+<rect x="163.3" y="191" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="170.8" y="207" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B0</text>
+<rect x="179.8" y="191" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="187.2" y="207" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F3</text>
+<rect x="196.3" y="191" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="203.8" y="207" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B1</text>
+<rect x="229.3" y="191" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="236.8" y="207" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B2</text>
+<rect x="245.8" y="191" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="253.2" y="207" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F4</text>
+<rect x="262.3" y="191" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="269.8" y="207" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B3</text>
+<rect x="295.3" y="191" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="302.8" y="207" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B4</text>
+<text x="74" y="242" font-size="11" font-weight="600" fill="#475569" text-anchor="end">S3</text>
+<rect x="80" y="224" width="264.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="130.3" y="225" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="137.8" y="241" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F0</text>
+<rect x="146.8" y="225" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="154.2" y="241" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B0</text>
+<rect x="163.3" y="225" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="170.8" y="241" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F1</text>
+<rect x="179.8" y="225" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="187.2" y="241" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B1</text>
+<rect x="196.3" y="225" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="203.8" y="241" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F2</text>
+<rect x="212.8" y="225" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="220.2" y="241" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B2</text>
+<rect x="229.3" y="225" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="236.8" y="241" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F3</text>
+<rect x="245.8" y="225" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="253.2" y="241" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B3</text>
+<rect x="262.3" y="225" width="14.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="269.8" y="241" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">F4</text>
+<rect x="278.8" y="225" width="14.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="286.2" y="241" font-size="8.8" font-weight="700" fill="#d97706" text-anchor="middle">B4</text>
+<text x="113.0" y="274" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">Warmup</text>
+<text x="212.0" y="274" font-size="10.5" font-weight="600" fill="#07948a" text-anchor="middle">Steady (1F1B)</text>
+<text x="302.8" y="274" font-size="10.5" font-weight="600" fill="#d97706" text-anchor="middle">Cooldown</text>
+<text x="212.0" y="294" font-size="11" fill="#dc2626" text-anchor="middle">红框为空转气泡（6/16 = 37.5%）</text>
+<text x="212.0" y="312" font-size="11" fill="#475569" text-anchor="middle">峰值在途激活 ≤ p = 4 份</text>
+<text x="378" y="100" font-size="12.5" font-weight="700" fill="#07948a">DualPipe（p=4 双向）：气泡 ≈ (p/2-1)(F&amp;B+B-3W)</text>
+<text x="408" y="140" font-size="11" font-weight="600" fill="#475569" text-anchor="end">R0</text>
+<rect x="414" y="122" width="258.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="414.8" y="123" width="19.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="424.8" y="139" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="middle">F</text>
+<rect x="436.3" y="123" width="19.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="446.2" y="139" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="middle">F</text>
+<rect x="457.8" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="467.8" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="479.3" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="489.2" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="500.8" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="510.8" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="522.3" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="532.2" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="543.8" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="553.8" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="565.3" y="123" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="575.2" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="586.8" y="123" width="19.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="596.8" y="139" font-size="8.5" font-weight="700" fill="#d97706" text-anchor="middle">B</text>
+<rect x="608.3" y="123" width="19.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="618.2" y="139" font-size="8.5" font-weight="700" fill="#d97706" text-anchor="middle">B</text>
+<rect x="629.8" y="123" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="639.8" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">W</text>
+<rect x="651.3" y="123" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="661.2" y="139" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">W</text>
+<text x="408" y="174" font-size="11" font-weight="600" fill="#475569" text-anchor="end">R1</text>
+<rect x="414" y="156" width="258.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="436.3" y="157" width="19.9" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+<text x="446.2" y="173" font-size="8.5" font-weight="700" fill="#2563eb" text-anchor="middle">F</text>
+<rect x="457.8" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="467.8" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="479.3" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="489.2" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="500.8" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="510.8" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="522.3" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="532.2" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="543.8" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="553.8" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="565.3" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="575.2" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="586.8" y="157" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="596.8" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="608.3" y="157" width="19.9" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="618.2" y="173" font-size="8.5" font-weight="700" fill="#d97706" text-anchor="middle">B</text>
+<rect x="629.8" y="157" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="639.8" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">W</text>
+<rect x="651.3" y="157" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="661.2" y="173" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">W</text>
+<text x="408" y="208" font-size="11" font-weight="600" fill="#475569" text-anchor="end">R2</text>
+<rect x="414" y="190" width="258.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="436.3" y="191" width="19.9" height="24" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.2"/>
+<text x="446.2" y="207" font-size="8.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">f</text>
+<rect x="457.8" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="467.8" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="479.3" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="489.2" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="500.8" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="510.8" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="522.3" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="532.2" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="543.8" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="553.8" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="565.3" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="575.2" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="586.8" y="191" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="596.8" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="608.3" y="191" width="19.9" height="24" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="618.2" y="207" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="middle">b</text>
+<rect x="629.8" y="191" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="639.8" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">w</text>
+<rect x="651.3" y="191" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="661.2" y="207" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">w</text>
+<text x="408" y="242" font-size="11" font-weight="600" fill="#475569" text-anchor="end">R3</text>
+<rect x="414" y="224" width="258.0" height="26" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2"/>
+<rect x="414.8" y="225" width="19.9" height="24" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.2"/>
+<text x="424.8" y="241" font-size="8.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">f</text>
+<rect x="436.3" y="225" width="19.9" height="24" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.2"/>
+<text x="446.2" y="241" font-size="8.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">f</text>
+<rect x="457.8" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="467.8" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="479.3" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="489.2" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="500.8" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="510.8" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="522.3" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="532.2" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="543.8" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="553.8" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="565.3" y="225" width="19.9" height="24" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+<text x="575.2" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">F&amp;B</text>
+<rect x="586.8" y="225" width="19.9" height="24" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="596.8" y="241" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="middle">b</text>
+<rect x="608.3" y="225" width="19.9" height="24" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="618.2" y="241" font-size="8.5" font-weight="700" fill="#7c3aed" text-anchor="middle">b</text>
+<rect x="629.8" y="225" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="639.8" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">w</text>
+<rect x="651.3" y="225" width="19.9" height="24" rx="3" fill="#e0f2fe" stroke="#07948a" stroke-width="1.2"/>
+<text x="661.2" y="241" font-size="8.5" font-weight="700" fill="#07948a" text-anchor="middle">w</text>
+<text x="543.0" y="274" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">L→R（蓝/橙）与 R→L（紫）双向对冲喂入</text>
+<text x="543.0" y="294" font-size="11" fill="#07948a" text-anchor="middle">气泡骤降近 2/3；W 块（权重梯度）填补尾部空隙</text>
+<text x="543.0" y="312" font-size="11" fill="#475569" text-anchor="middle">代价：对称双副本参数 2×（大 EP=64 下仅 ~19 GB）</text>
+<rect x="700" y="100" width="222" height="266" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.5"/>
+<text x="811.0" y="122" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">放大：稳态 [F&amp;B] 重叠单元</text>
+<text x="811.0" y="139" font-size="10.5" fill="#475569" text-anchor="middle">112 SM 计算 ∥ 20 SM IB/NVLink 通信</text>
+<text x="712" y="162" font-size="11" font-weight="700" fill="#2563eb">计算流（Tensor Core）</text>
+<rect x="712" y="168" width="48" height="32" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+<text x="736.0" y="188" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">MLA F</text>
+<rect x="762" y="168" width="48" height="32" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+<text x="786.0" y="188" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">MoE F</text>
+<rect x="812" y="168" width="50" height="32" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="837.0" y="188" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">B_in</text>
+<rect x="864" y="168" width="46" height="32" rx="5" fill="#ccfbf1" stroke="#07948a" stroke-width="1.3"/>
+<text x="887.0" y="188" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">W</text>
+<text x="712" y="222" font-size="11" font-weight="700" fill="#8b5cf6">通信流（EP All-to-All IB）</text>
+<rect x="712" y="228" width="48" height="32" rx="5" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.3"/>
+<text x="736.0" y="248" font-size="10" font-weight="700" fill="#8b5cf6" text-anchor="middle">Disp F</text>
+<rect x="762" y="228" width="48" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="786.0" y="248" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">Comb B</text>
+<rect x="812" y="228" width="50" height="32" rx="5" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.3"/>
+<text x="837.0" y="248" font-size="10" font-weight="700" fill="#8b5cf6" text-anchor="middle">Comb F</text>
+<rect x="864" y="228" width="46" height="32" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="887.0" y="248" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">Disp B</text>
+<line x1="712" y1="274" x2="910" y2="274" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="712" y="293" font-size="11" font-weight="700" fill="#26364d">单 MoE 层实算核对（S=4096）：</text>
+<text x="712" y="311" font-size="10.8" fill="#475569">• F+B 计算总窗口：16.28 ms</text>
+<text x="712" y="328" font-size="10.8" fill="#475569">• M=4 FP8/BF16 IB：12.46 ms</text>
+<text x="712" y="346" font-size="11" font-weight="700" fill="#07948a">✓ 通信占比 76.5% → 100% 隐藏！</text>
+<rect x="24" y="396" width="912" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="42" y="422" font-size="15" font-weight="700" fill="#07948a">二、P = 4 Ring AllReduce 分块接力（左）与 P = 1024 环/树延迟-带宽拐点（右）</text>
+<rect x="74" y="444" width="124" height="54" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+<text x="136.0" y="466" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">G0</text>
+<text x="136.0" y="486" font-size="11" fill="#475569" text-anchor="middle">RS终: S1</text>
+<rect x="292" y="444" width="124" height="54" rx="10" fill="#f8fafc" stroke="#07948a" stroke-width="2"/>
+<text x="354.0" y="466" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">G1</text>
+<text x="354.0" y="486" font-size="11" fill="#475569" text-anchor="middle">RS终: S2</text>
+<rect x="292" y="550" width="124" height="54" rx="10" fill="#f8fafc" stroke="#8b5cf6" stroke-width="2"/>
+<text x="354.0" y="572" font-size="13" font-weight="700" fill="#8b5cf6" text-anchor="middle">G2</text>
+<text x="354.0" y="592" font-size="11" fill="#475569" text-anchor="middle">RS终: S3</text>
+<rect x="74" y="550" width="124" height="54" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="2"/>
+<text x="136.0" y="572" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">G3</text>
+<text x="136.0" y="592" font-size="11" fill="#475569" text-anchor="middle">RS终: S0</text>
+<line x1="202" y1="471" x2="284" y2="471" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M276,465 L286,471 L276,477" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="245" y="462" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">M/4 块</text>
+<line x1="354" y1="502" x2="354" y2="544" stroke="#07948a" stroke-width="2.2"/>
+<path d="M348,536 L354,546 L360,536" fill="none" stroke="#07948a" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="288" y1="577" x2="206" y2="577" stroke="#8b5cf6" stroke-width="2.2"/>
+<path d="M214,571 L204,577 L214,583" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="245" y="594" font-size="10.5" font-weight="600" fill="#8b5cf6" text-anchor="middle">每拍 1/4</text>
+<line x1="136" y1="546" x2="136" y2="504" stroke="#d97706" stroke-width="2.2"/>
+<path d="M130,512 L136,502 L142,512" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="245" y="514" font-size="11.5" font-weight="700" fill="#26364d" text-anchor="middle">2(P-1) = 6 拍</text>
+<text x="245" y="531" font-size="10.5" fill="#475569" text-anchor="middle">RS 3 拍 + AG 3 拍</text>
+<rect x="44" y="616" width="406" height="42" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="247" y="633" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">单卡总收发 = 2·(P-1)/P·M ≈ 2M（与卡数 P 无关！）</text>
+<text x="247" y="650" font-size="10.8" fill="#475569" text-anchor="middle">ZeRO-1/2 在第 3 拍 RS 结束即止步，直接用 1/P 完整梯度更新本地分片</text>
+<rect x="528" y="442" width="384" height="180" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="528.0" y1="442" x2="528.0" y2="622" stroke="#e2e8f0" stroke-width="1"/>
+<text x="528.0" y="637" font-size="10.5" fill="#475569" text-anchor="middle">1MB</text>
+<line x1="617.3" y1="442" x2="617.3" y2="622" stroke="#e2e8f0" stroke-width="1"/>
+<text x="617.3" y="637" font-size="10.5" fill="#475569" text-anchor="middle">10MB</text>
+<line x1="706.6" y1="442" x2="706.6" y2="622" stroke="#e2e8f0" stroke-width="1"/>
+<text x="706.6" y="637" font-size="10.5" fill="#475569" text-anchor="middle">100MB</text>
+<line x1="795.8" y1="442" x2="795.8" y2="622" stroke="#e2e8f0" stroke-width="1"/>
+<text x="795.8" y="637" font-size="10.5" fill="#475569" text-anchor="middle">1GB</text>
+<line x1="885.1" y1="442" x2="885.1" y2="622" stroke="#e2e8f0" stroke-width="1"/>
+<text x="885.1" y="637" font-size="10.5" fill="#475569" text-anchor="middle">10GB</text>
+<line x1="528" y1="602.0" x2="912" y2="602.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="522" y="605.5" font-size="10" fill="#475569" text-anchor="end">0.1ms</text>
+<line x1="528" y1="563.7" x2="912" y2="563.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="522" y="567.2" font-size="10" fill="#475569" text-anchor="end">1ms</text>
+<line x1="528" y1="525.4" x2="912" y2="525.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="522" y="528.9" font-size="10" fill="#475569" text-anchor="end">10ms</text>
+<line x1="528" y1="487.1" x2="912" y2="487.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="522" y="490.6" font-size="10" fill="#475569" text-anchor="end">100ms</text>
+<line x1="528" y1="448.7" x2="912" y2="448.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="522" y="452.2" font-size="10" fill="#475569" text-anchor="end">1s</text>
+<polyline points="528.0,533.4 534.5,533.4 541.0,533.3 547.5,533.3 554.0,533.3 560.5,533.2 567.1,533.2 573.6,533.1 580.1,533.1 586.6,533.0 593.1,532.9 599.6,532.8 606.1,532.7 612.6,532.5 619.1,532.4 625.6,532.2 632.1,532.0 638.6,531.7 645.2,531.4 651.7,531.0 658.2,530.6 664.7,530.2 671.2,529.6 677.7,529.0 684.2,528.3 690.7,527.5 697.2,526.6 703.7,525.6 710.2,524.5 716.7,523.3 723.3,521.9 729.8,520.5 736.3,518.9 742.8,517.2 749.3,515.4 755.8,513.5 762.3,511.5 768.8,509.4 775.3,507.3 781.8,505.0 788.3,502.7 794.8,500.3 801.4,497.9 807.9,495.4 814.4,492.8 820.9,490.3 827.4,487.7 833.9,485.1 840.4,482.4 846.9,479.7 853.4,477.0 859.9,474.3 866.4,471.6 872.9,468.9 879.5,466.1 886.0,463.4 892.5,460.6 899.0,457.9 905.5,455.1 912.0,452.3" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+<polyline points="528.0,602.0 534.5,600.8 541.0,599.5 547.5,598.1 554.0,596.6 560.5,594.9 567.1,593.2 573.6,591.3 580.1,589.4 586.6,587.3 593.1,585.2 599.6,583.0 606.1,580.7 612.6,578.3 619.1,575.9 625.6,573.4 632.1,570.9 638.6,568.4 645.2,565.8 651.7,563.2 658.2,560.5 664.7,557.9 671.2,555.2 677.7,552.5 684.2,549.8 690.7,547.0 697.2,544.3 703.7,541.6 710.2,538.8 716.7,536.0 723.3,533.3 729.8,530.5 736.3,527.7 742.8,525.0 749.3,522.2 755.8,519.4 762.3,516.6 768.8,513.8 775.3,511.1 781.8,508.3 788.3,505.5 794.8,502.7 801.4,499.9 807.9,497.1 814.4,494.3 820.9,491.5 827.4,488.7 833.9,486.0 840.4,483.2 846.9,480.4 853.4,477.6 859.9,474.8 866.4,472.0 872.9,469.2 879.5,466.4 886.0,463.6 892.5,460.8 899.0,458.0 905.5,455.2 912.0,452.5" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<polyline points="528.0,601.2 534.5,600.0 541.0,598.6 547.5,597.2 554.0,595.6 560.5,593.9 567.1,592.0 573.6,590.1 580.1,588.1 586.6,586.0 593.1,583.8 599.6,581.5 606.1,579.2 612.6,576.8 619.1,574.4 625.6,571.9 632.1,569.3 638.6,566.7 645.2,564.1 651.7,561.5 658.2,558.8 664.7,556.2 671.2,553.5 677.7,550.8 684.2,548.0 690.7,545.3 697.2,542.6 703.7,539.8 710.2,537.1 716.7,534.3 723.3,531.5 729.8,528.8 736.3,526.0 742.8,523.2 749.3,520.4 755.8,517.7 762.3,514.9 768.8,512.1 775.3,509.3 781.8,506.5 788.3,503.7 794.8,500.9 801.4,498.2 807.9,495.4 814.4,492.6 820.9,489.8 827.4,487.0 833.9,484.2 840.4,481.4 846.9,478.6 853.4,475.8 859.9,473.0 866.4,470.2 872.9,467.5 879.5,464.7 886.0,461.9 892.5,459.1 899.0,456.3 905.5,453.5 912.0,450.7" fill="none" stroke="#07948a" stroke-width="2.2" stroke-dasharray="6,3"/>
+<line x1="807.6" y1="495.5" x2="807.6" y2="622" stroke="#07948a" stroke-width="1.2" stroke-dasharray="3,3"/>
+<circle cx="807.6" cy="495.5" r="5.5" fill="#07948a" stroke="#ffffff" stroke-width="2"/>
+<line x1="807.6" y1="495.5" x2="786" y2="486" stroke="#07948a" stroke-width="1.3"/>
+<rect x="656" y="450" width="152" height="36" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/>
+<text x="732.0" y="465" font-size="10.4" font-weight="700" fill="#0f766e" text-anchor="middle">工程拐点 M* ≈ 1.36 GB</text>
+<text x="732.0" y="479" font-size="9.5" fill="#475569" text-anchor="middle">理论理想 M* = 155.6 GB</text>
+<text x="534" y="526.5" font-size="10" font-weight="700" fill="#dc2626">Ring 延迟地板 6.14 ms</text>
+<text x="534" y="616.0" font-size="9.8" font-weight="700" fill="#2563eb">DBT 延迟地板 0.06 ms（102×更低）</text>
+<rect x="720" y="558" width="186" height="58" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="728" y1="573" x2="750" y2="573" stroke="#dc2626" stroke-width="2.5"/>
+<text x="756" y="577" font-size="10" fill="#26364d">Ring（P=1024, α=3μs）</text>
+<line x1="728" y1="590" x2="750" y2="590" stroke="#2563eb" stroke-width="2.2"/>
+<text x="756" y="594" font-size="10" fill="#26364d">Double-Binary-Tree（理想）</text>
+<line x1="728" y1="607" x2="750" y2="607" stroke="#07948a" stroke-width="2.2" stroke-dasharray="5,2"/>
+<text x="756" y="611" font-size="10" fill="#26364d">DBT（工程 η=0.90 效率）</text>
+<text x="720.0" y="657" font-size="11.5" font-weight="700" fill="#26364d" text-anchor="middle">AllReduce 消息大小 M（P = 1024, B = 50 GB/s）</text>
+</g></svg>

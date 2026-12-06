@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">循环核心动力学相图：输入注入防坍缩与 RMSNorm 超球面保稳</title>
+<desc id="desc">左图精确绘制二维压缩系统 s_{t+1}=W s_t + B e_x 在无输入注入（B=0，两输入坍缩至原点）与有输入注入（B=I，收敛至相距 5.0 的专属不动点 (5,0) 与 (2,4)）下的 12 步轨迹；右图绘制 RMSNorm 半径 √2 超球面上的径向零空间投影与切向 4 周期旋转轨道，对比无归一化径向发散。</desc>
+<rect width="1040" height="500" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="30" y="36" font-size="20" font-weight="700" fill="#26364d">循环核心动力学相图：输入注入防坍缩 vs RMSNorm 超球面保稳</text>
+<text x="30" y="57" font-size="13" fill="#475569">精确数值轨迹对比：左侧 W = [[0.6, 0.2], [0, 0.5]]（‖W‖₂ ≈ 0.671）；右侧 d = 2 超球面 S¹(√2)</text>
+<rect x="24" y="72" width="492" height="404" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="42" y="98" font-size="14" font-weight="700" fill="#26364d">（左）输入注入对照：B = 0 坍缩 vs B = I 专属不动点</text>
+<line x1="107.71" y1="114" x2="107.71" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="107.71" y="445" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="175.13" y1="114" x2="175.13" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="175.13" y="445" font-size="11" fill="#475569" text-anchor="middle">1</text>
+<line x1="242.55" y1="114" x2="242.55" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="242.55" y="445" font-size="11" fill="#475569" text-anchor="middle">2</text>
+<line x1="309.97" y1="114" x2="309.97" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="309.97" y="445" font-size="11" fill="#475569" text-anchor="middle">3</text>
+<line x1="377.39" y1="114" x2="377.39" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="377.39" y="445" font-size="11" fill="#475569" text-anchor="middle">4</text>
+<line x1="444.81" y1="114" x2="444.81" y2="428" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="444.81" y="445" font-size="11" fill="#475569" text-anchor="middle">5</text>
+<line x1="74" y1="397.81" x2="492" y2="397.81" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="64" y="401.81" font-size="11" fill="#475569" text-anchor="end">0</text>
+<line x1="74" y1="337.42" x2="492" y2="337.42" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="64" y="341.42" font-size="11" fill="#475569" text-anchor="end">1</text>
+<line x1="74" y1="277.04" x2="492" y2="277.04" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="64" y="281.04" font-size="11" fill="#475569" text-anchor="end">2</text>
+<line x1="74" y1="216.65" x2="492" y2="216.65" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="64" y="220.65" font-size="11" fill="#475569" text-anchor="end">3</text>
+<line x1="74" y1="156.27" x2="492" y2="156.27" stroke="#f1f5f9" stroke-width="1.2"/>
+<text x="64" y="160.27" font-size="11" fill="#475569" text-anchor="end">4</text>
+<line x1="74" y1="397.81" x2="492" y2="397.81" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="107.71" y1="114" x2="107.71" y2="428" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="490" y="413.81" font-size="11.5" font-weight="600" fill="#475569" text-anchor="end">s[1]</text>
+<text x="115.71" y="126" font-size="11.5" font-weight="600" fill="#475569">s[2]</text>
+<line x1="444.81" y1="397.81" x2="242.55" y2="156.27" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5,4"/>
+<rect x="299.05" y="262.02" width="112" height="22" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
+<text x="355.05" y="277.02" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">间距 = 5.0（稳定）</text>
+<path d="M242.55,397.81 L188.61,397.81 L156.25,397.81 L136.83,397.81 L125.18,397.81 L118.19,397.81 L114.00,397.81 L111.48,397.81 L109.97,397.81 L109.07,397.81 L108.52,397.81 L108.20,397.81 L108.00,397.81 L107.89,397.81 L107.82,397.81" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="242.55" cy="397.81" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="188.61" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="156.25" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="136.83" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="125.18" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="118.19" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="114.00" cy="397.81" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<path d="M221.49,394.06 L215.58,397.81 L221.49,401.56" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.71,277.04 L134.68,337.42 L137.37,367.62 L132.25,382.71 L125.81,390.26 L120.25,394.03 L116.08,395.92 L113.15,396.86 L111.19,397.34 L109.90,397.57 L109.08,397.69 L108.56,397.75 L108.23,397.78 L108.03,397.79 L107.90,397.80" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="107.71" cy="277.04" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="134.68" cy="337.42" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="137.37" cy="367.62" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="132.25" cy="382.71" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="125.81" cy="390.26" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="120.25" cy="394.03" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="116.08" cy="395.92" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<path d="M115.36,303.36 L121.19,307.23 L122.21,300.30" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242.55,397.81 L323.45,397.81 L371.99,397.81 L401.12,397.81 L418.59,397.81 L429.08,397.81 L435.37,397.81 L439.14,397.81 L441.41,397.81 L442.77,397.81 L443.58,397.81 L444.07,397.81 L444.37,397.81 L444.54,397.81 L444.65,397.81" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+<circle cx="242.55" cy="397.81" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="323.45" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="371.99" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="401.12" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="418.59" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="429.08" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="435.37" cy="397.81" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<path d="M277.09,401.56 L283.00,397.81 L277.09,394.06" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M107.71,277.04 L134.68,216.65 L164.34,186.46 L188.88,171.37 L206.98,163.82 L219.52,160.04 L227.89,158.16 L233.33,157.21 L236.81,156.74 L239.00,156.51 L240.37,156.39 L241.21,156.33 L241.73,156.30 L242.05,156.28 L242.25,156.28" fill="none" stroke="#07948a" stroke-width="2.6"/>
+<circle cx="107.71" cy="277.04" r="4.2" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="134.68" cy="216.65" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="164.34" cy="186.46" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="188.88" cy="171.37" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="206.98" cy="163.82" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="219.52" cy="160.04" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<circle cx="227.89" cy="158.16" r="2.8" fill="#07948a" stroke="#ffffff" stroke-width="1"/>
+<path d="M122.21,253.77 L121.19,246.85 L115.36,250.71" fill="none" stroke="#07948a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="107.71" cy="397.81" r="6.5" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="444.81" cy="397.81" r="6.5" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="242.55" cy="156.27" r="6.5" fill="#f0fdfa" stroke="#07948a" stroke-width="2.2"/>
+<text x="242.55" y="415.81" font-size="11" font-weight="700" fill="#26364d" text-anchor="middle">e₁=(2,0)</text>
+<text x="115.80" y="274.02" font-size="11" font-weight="700" fill="#26364d" text-anchor="start">e₂=(0,2)</text>
+<text x="117.82" y="376.94" font-size="11" font-weight="700" fill="#dc2626" text-anchor="start">坍缩至 (0,0)</text>
+<text x="444.81" y="384.81" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">s*(e₁)=(5,0)</text>
+<text x="254.68" y="160.27" font-size="11.5" font-weight="700" fill="#07948a" text-anchor="start">s*(e₂)=(2,4)</text>
+<rect x="330" y="120" width="166" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="340" y1="136" x2="364" y2="136" stroke="#2563eb" stroke-width="2.4"/>
+<text x="372" y="140" font-size="11" fill="#26364d">B=I, 输入 e₁</text>
+<line x1="340" y1="155" x2="364" y2="155" stroke="#07948a" stroke-width="2.4"/>
+<text x="372" y="159" font-size="11" fill="#26364d">B=I, 输入 e₂</text>
+<line x1="340" y1="174" x2="364" y2="174" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+<text x="372" y="178" font-size="11" fill="#26364d">B=0, e₁ → (0,0)</text>
+<line x1="340" y1="193" x2="364" y2="193" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3"/>
+<text x="372" y="197" font-size="11" fill="#26364d">B=0, e₂ → (0,0)</text>
+<text x="270.0" y="464" font-size="11.5" fill="#475569" text-anchor="middle">T = 32 步后：B=0 两题距离跌至 1.58×10⁻⁷；B=I 保持 5.0</text>
+<rect x="532" y="72" width="484" height="404" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="550" y="98" font-size="14" font-weight="700" fill="#26364d">（右）RMSNorm 超球面 S^(d−1)(√d)：径向锁定 + 切向轨道</text>
+<line x1="595.0" y1="272.0" x2="945.0" y2="272.0" stroke="#e2e8f0" stroke-width="1.3"/>
+<line x1="770.0" y1="127.0" x2="770.0" y2="417.0" stroke="#e2e8f0" stroke-width="1.3"/>
+<circle cx="770.0" cy="272.0" r="96.17" fill="#eff6ff" fill-opacity="0.45" stroke="#2563eb" stroke-width="2.5"/>
+<text x="657.8" y="203.8" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">超球面</text>
+<text x="657.8" y="219.8" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">‖s‖₂ = √d</text>
+<path d="M682.84,312.64 L686.90,326.60 L693.13,340.28 L701.56,353.35 L712.12,365.46 L724.75,376.27 L739.28,385.44 L755.52,392.66 L773.21,397.62 L792.05,400.05 L811.69,399.71 L831.74,396.44" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+<path d="M826.51,401.10 L831.74,396.44 L825.30,393.69" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="839.7" y="402.4" font-size="11" font-weight="700" fill="#dc2626">无归一化 |λ|&gt;1</text>
+<text x="839.7" y="416.4" font-size="10.5" fill="#dc2626">径向爆炸发散</text>
+<path d="M860.23,263.11 L858.92,254.31 L856.76,245.68 L853.76,237.30 L849.96,229.26 L845.39,221.63 L840.09,214.48 L834.11,207.89 L827.52,201.91 L820.37,196.61 L812.74,192.04 L804.70,188.24 L796.32,185.24 L787.69,183.08 L778.89,181.77" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M784.37,179.33 L778.89,181.77 L783.43,185.69" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M761.11,181.77 L752.31,183.08 L743.68,185.24 L735.30,188.24 L727.26,192.04 L719.63,196.61 L712.48,201.91 L705.89,207.89 L699.91,214.48 L694.61,221.63 L690.04,229.26 L686.24,237.30 L683.24,245.68 L681.08,254.31 L679.77,263.11" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M677.33,257.63 L679.77,263.11 L683.69,258.57" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M679.77,280.89 L681.08,289.69 L683.24,298.32 L686.24,306.70 L690.04,314.74 L694.61,322.37 L699.91,329.52 L705.89,336.11 L712.48,342.09 L719.63,347.39 L727.26,351.96 L735.30,355.76 L743.68,358.76 L752.31,360.92 L761.11,362.23" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M755.63,364.67 L761.11,362.23 L756.57,358.31" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M778.89,362.23 L787.69,360.92 L796.32,358.76 L804.70,355.76 L812.74,351.96 L820.37,347.39 L827.52,342.09 L834.11,336.11 L840.09,329.52 L845.39,322.37 L849.96,314.74 L853.76,306.70 L856.76,298.32 L858.92,289.69 L860.23,280.89" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M862.67,286.37 L860.23,280.89 L856.31,285.43" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="866.17" cy="272.00" r="4.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.3"/>
+<text x="878.2" y="288.0" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="start">(√2, 0)</text>
+<circle cx="770.00" cy="175.83" r="4.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.3"/>
+<text x="760.0" y="163.8" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="end">(0, √2)</text>
+<circle cx="673.83" cy="272.00" r="4.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.3"/>
+<text x="661.8" y="288.0" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="end">(−√2, 0)</text>
+<circle cx="770.00" cy="368.17" r="4.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.3"/>
+<text x="770.0" y="355.2" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">(0, −√2)</text>
+<line x1="869.85" y1="257.35" x2="831.10" y2="177.89" stroke="#07948a" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="856.43" y1="229.84" x2="877.68" y2="172.57" stroke="#d97706" stroke-width="2.2"/><path d="M879.14,179.42 L877.68,172.57 L872.11,176.81" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="856.43" y1="229.84" x2="837.95" y2="191.95" stroke="#07948a" stroke-width="2.4"/><path d="M843.91,195.62 L837.95,191.95 L837.17,198.91" fill="none" stroke="#07948a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="877.68" y1="172.57" x2="840.65" y2="206.76" stroke="#dc2626" stroke-width="2.4"/><path d="M842.45,200.00 L840.65,206.76 L847.54,205.51" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="856.43" cy="229.84" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="877.68" cy="172.57" r="4.8" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="840.65" cy="206.76" r="5" fill="#07948a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="867.4" y="243.8" font-size="11.5" font-weight="700" fill="#2563eb">s_t</text>
+<text x="887.7" y="174.6" font-size="11" font-weight="700" fill="#b45309">u = s_t + αΔ</text>
+<text x="887.7" y="191.6" font-size="10.5" font-weight="700" fill="#dc2626">RMSNorm 径向拍回</text>
+<text x="887.7" y="205.6" font-size="10.5" fill="#dc2626">(J_RMS·û = 0)</text>
+<text x="830.7" y="224.8" font-size="11" font-weight="700" fill="#07948a" text-anchor="end">s_(t+1)</text>
+<text x="830.7" y="238.8" font-size="10.5" font-weight="600" fill="#07948a" text-anchor="end">切向保留</text>
+<rect x="548" y="110" width="218" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="558" y="128" font-size="11" font-weight="700" fill="#26364d">J_RMS(u) = (√d/‖u‖₂)(I − ûûᵀ)</text>
+<text x="558" y="145" font-size="10.5" fill="#475569">径向特征值 = 0 · 切向 ≈ 1（保非收敛轨）</text>
+<text x="774.0" y="464" font-size="11.5" fill="#475569" text-anchor="middle">紫线：4 周期切向推理轨道（临界非压缩，永不爆炸也不坍缩）</text>
+</g></svg>

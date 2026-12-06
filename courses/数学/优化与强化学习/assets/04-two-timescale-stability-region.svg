@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">双时间尺度 GDA 的精确 Jury 稳定域</title>
+<desc id="desc">在 (ηx, ηy) 参数平面上给出 μ=0.2 时双时间尺度 GDA 的精确 Jury 充要稳定区域 ηx&lt;μ 且 ηy&lt;4/(2μ-ηx)，并用判别式边界 ηy=4ηx/μ² 将稳定域划分为实特征值无振荡区与复特征值阻尼振荡区，标出三组算例测试点。</desc>
+<defs>
+<clipPath id="clip-jury"><rect x="84" y="88" width="566" height="362"/></clipPath>
+</defs>
+<rect width="960" height="520" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="21" fill="#26364d" font-weight="700">双时间尺度 GDA 的精确 Jury 稳定域（μ = 0.2）</text>
+<text x="32" y="61" font-size="13.5" fill="#475569">充要条件：ηₓ &lt; μ（det M &lt; 1）且 ηᵧ &lt; 4/(2μ − ηₓ)（P(−1) &gt; 0）；切线 ηᵧ = 4ηₓ/μ² 切分振荡与无振荡区</text>
+<rect x="84" y="88" width="566" height="362" fill="#fff5f5" stroke="#cbd5e1" stroke-width="1.3"/>
+<line x1="185.1" y1="88" x2="185.1" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="185.1" y="470" font-size="12" fill="#475569" text-anchor="middle">0.1</text>
+<line x1="286.1" y1="88" x2="286.1" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="286.1" y="470" font-size="12" fill="#475569" text-anchor="middle">0.2</text>
+<line x1="387.2" y1="88" x2="387.2" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="387.2" y="470" font-size="12" fill="#475569" text-anchor="middle">0.3</text>
+<line x1="488.3" y1="88" x2="488.3" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="488.3" y="470" font-size="12" fill="#475569" text-anchor="middle">0.4</text>
+<line x1="589.4" y1="88" x2="589.4" y2="450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="589.4" y="470" font-size="12" fill="#475569" text-anchor="middle">0.5</text>
+<text x="84" y="470" font-size="12" fill="#475569" text-anchor="middle">0</text>
+<line x1="84" y1="450.0" x2="650" y2="450.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="454.0" font-size="12" fill="#475569" text-anchor="end">0</text>
+<line x1="84" y1="369.6" x2="650" y2="369.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="373.6" font-size="12" fill="#475569" text-anchor="end">5</text>
+<line x1="84" y1="289.1" x2="650" y2="289.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="293.1" font-size="12" fill="#475569" text-anchor="end">10</text>
+<line x1="84" y1="208.7" x2="650" y2="208.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="212.7" font-size="12" fill="#475569" text-anchor="end">15</text>
+<line x1="84" y1="128.2" x2="650" y2="128.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="74" y="132.2" font-size="12" fill="#475569" text-anchor="end">20</text>
+<text x="367.0" y="496" font-size="14" fill="#26364d" font-weight="600" text-anchor="middle">慢变量步长 ηₓ（外层 / Leader）</text>
+<text x="26" y="269.0" font-size="14" fill="#26364d" font-weight="600" text-anchor="middle" transform="rotate(-90 26 269.0)">快变量步长 ηᵧ（内层 / Follower）</text>
+<g clip-path="url(#clip-jury)">
+<polygon points="84.00,450.00 84.00,289.11 86.53,288.10 89.05,287.07 91.58,286.04 94.11,284.99 96.63,283.92 99.16,282.84 101.69,281.75 104.21,280.64 106.74,279.52 109.27,278.39 111.79,277.23 114.32,276.07 116.85,274.88 119.38,273.68 121.90,272.47 124.43,271.23 126.96,269.98 129.48,268.72 132.01,267.43 134.54,266.13 137.06,264.80 139.59,263.46 142.12,262.10 144.64,260.72 147.17,259.32 149.70,257.89 152.22,256.45 154.75,254.98 157.28,253.49 159.80,251.98 162.33,250.45 164.86,248.89 167.38,247.31 169.91,245.70 172.44,244.06 174.96,242.40 177.49,240.71 180.02,239.00 182.54,237.25 185.07,235.48 187.60,233.68 190.12,231.85 192.65,229.98 195.18,228.08 197.71,226.15 200.23,224.19 202.76,222.19 205.29,220.16 207.81,218.09 210.34,215.98 212.87,213.83 215.39,211.65 217.92,209.42 220.45,207.15 222.97,204.84 225.50,202.48 228.03,200.08 230.55,197.63 233.08,195.13 235.61,192.58 238.13,189.98 240.66,187.32 243.19,184.62 245.71,181.85 248.24,179.03 250.77,176.15 253.29,173.20 255.82,170.19 258.35,167.12 260.88,163.98 263.40,160.76 265.93,157.47 268.46,154.11 270.98,150.67 273.51,147.15 276.04,143.54 278.56,139.85 281.09,136.07 283.62,132.19 286.14,128.22 84.00,450.00" fill="#ccfbf1" fill-opacity="0.9"/>
+<polygon points="84.00,450.00 286.14,128.22 286.14,450.00 84.00,450.00" fill="#dbeafe" fill-opacity="0.9"/>
+<polyline points="84.00,369.56 86.28,368.64 88.57,367.70 90.85,366.73 93.14,365.75 95.42,364.74 97.70,363.71 99.99,362.65 102.27,361.56 104.56,360.45 106.84,359.31 109.13,358.14 111.41,356.94 113.69,355.70 115.98,354.44 118.26,353.14 120.55,351.80 122.83,350.43 125.11,349.02 127.40,347.56 129.68,346.07 131.97,344.53 134.25,342.94 136.53,341.31 138.82,339.62 141.10,337.88 143.39,336.09 145.67,334.24 147.95,332.33 150.24,330.35 152.52,328.30 154.81,326.19 157.09,323.99 159.38,321.72 161.66,319.37 163.94,316.93 166.23,314.39 168.51,311.76 170.80,309.02 173.08,306.18 175.36,303.21 177.65,300.12 179.93,296.90 182.22,293.53 184.50,290.01 186.78,286.34 189.07,282.49 191.35,278.45 193.64,274.21 195.92,269.76 198.21,265.08 200.49,260.15 202.77,254.95 205.06,249.46 207.34,243.64 209.63,237.48 211.91,230.94 214.19,223.99 216.48,216.58 218.76,208.67" fill="none" stroke="#07948a" stroke-width="1.3" stroke-dasharray="3,3" stroke-opacity="0.8"/>
+<polyline points="84.00,289.11 86.53,288.10 89.05,287.07 91.58,286.04 94.11,284.99 96.63,283.92 99.16,282.84 101.69,281.75 104.21,280.64 106.74,279.52 109.27,278.39 111.79,277.23 114.32,276.07 116.85,274.88 119.38,273.68 121.90,272.47 124.43,271.23 126.96,269.98 129.48,268.72 132.01,267.43 134.54,266.13 137.06,264.80 139.59,263.46 142.12,262.10 144.64,260.72 147.17,259.32 149.70,257.89 152.22,256.45 154.75,254.98 157.28,253.49 159.80,251.98 162.33,250.45 164.86,248.89 167.38,247.31 169.91,245.70 172.44,244.06 174.96,242.40 177.49,240.71 180.02,239.00 182.54,237.25 185.07,235.48 187.60,233.68 190.12,231.85 192.65,229.98 195.18,228.08 197.71,226.15 200.23,224.19 202.76,222.19 205.29,220.16 207.81,218.09 210.34,215.98 212.87,213.83 215.39,211.65 217.92,209.42 220.45,207.15 222.97,204.84 225.50,202.48 228.03,200.08 230.55,197.63 233.08,195.13 235.61,192.58 238.13,189.98 240.66,187.32 243.19,184.62 245.71,181.85 248.24,179.03 250.77,176.15 253.29,173.20 255.82,170.19 258.35,167.12 260.88,163.98 263.40,160.76 265.93,157.47 268.46,154.11 270.98,150.67 273.51,147.15 276.04,143.54 278.56,139.85 281.09,136.07 283.62,132.19 286.14,128.22" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="286.14" y1="450.00" x2="286.14" y2="128.22" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="286.14" y1="128.22" x2="286.14" y2="88.00" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+<line x1="84.00" y1="450.00" x2="286.14" y2="128.22" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="6,4"/>
+<circle cx="286.14" cy="128.22" r="4.4" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.6"/>
+</g>
+<text x="488.3" y="184.5" font-size="16" fill="#dc2626" font-weight="700" text-anchor="middle">不稳定发散区</text>
+<text x="488.3" y="204.5" font-size="12" fill="#dc2626" text-anchor="middle">ρ(M) ≥ 1（ηₓ ≥ μ 或越过上边界）</text>
+<text x="296.1" y="132.2" font-size="11.5" fill="#8b5cf6" font-weight="600">切点 (μ, 4/μ) = (0.2, 20)</text>
+<text x="180.0" y="134.7" font-size="11.5" fill="#dc2626" font-weight="600" text-anchor="middle">ηᵧ = 4/(2μ − ηₓ)</text>
+<line x1="180.0" y1="139.7" x2="180.0" y2="236.0" stroke="#dc2626" stroke-width="1.1"/>
+<text x="132.5" y="306.8" font-size="11.8" fill="#07948a" font-weight="700" text-anchor="middle">纯实特征值</text>
+<text x="132.5" y="321.8" font-size="10.8" fill="#07948a" text-anchor="middle">无振荡稳定</text>
+<text x="237.6" y="266.6" font-size="11.8" fill="#2563eb" font-weight="700" text-anchor="middle">复特征值</text>
+<text x="237.6" y="281.6" font-size="10.8" fill="#2563eb" text-anchor="middle">阻尼振荡</text>
+<text x="293.1" y="240.8" font-size="11.5" fill="#dc2626" font-weight="600">ηₓ = μ = 0.2</text>
+<line x1="104.2" y1="385.6" x2="336.0" y2="304.0" stroke="#07948a" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="104.2" cy="385.6" r="5.2" fill="#07948a" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="336.0" y="286.0" width="144" height="36" rx="7" fill="#ffffff" stroke="#07948a" stroke-width="1.4"/>
+<text x="344.0" y="301.0" font-size="11.5" fill="#07948a" font-weight="700">C (0.02, 4.0)</text>
+<text x="344.0" y="316.0" font-size="11" fill="#26364d">λ = 0.883, 0.317 单调</text>
+<line x1="134.5" y1="417.8" x2="336.0" y2="360.0" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="134.5" cy="417.8" r="5.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="336.0" y="342.0" width="144" height="36" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="344.0" y="357.0" font-size="11.5" fill="#2563eb" font-weight="700">B (0.05, 2.0)</text>
+<text x="344.0" y="372.0" font-size="11" fill="#26364d">ρ = 0.837 阻尼振荡</text>
+<line x1="589.4" y1="442.0" x2="589.8" y2="414.0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+<circle cx="589.4" cy="442.0" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.8"/>
+<rect x="496.0" y="378.0" width="138" height="36" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<text x="504.0" y="393.0" font-size="11.5" fill="#dc2626" font-weight="700">A (0.5, 0.5)</text>
+<text x="504.0" y="408.0" font-size="11" fill="#26364d">ρ = 1.072 螺旋发散</text>
+<rect x="672" y="88" width="262" height="362" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="690" y="116" font-size="15" fill="#26364d" font-weight="700">Jury 判据与物理边界</text>
+<line x1="690" y1="128" x2="916" y2="128" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="690" y="138" width="16" height="16" rx="4" fill="#ccfbf1" stroke="#07948a" stroke-width="1.5"/>
+<text x="714" y="150" font-size="12.4" fill="#26364d" font-weight="700">纯实特征值区（Δ &gt; 0）</text>
+<text x="714" y="166" font-size="11.1" fill="#475569">τ = ηᵧ/ηₓ &gt; 4/μ² = 100；虚线</text>
+<text x="714" y="181" font-size="11.1" fill="#475569">det M=0 以下两根均正，单调衰减</text>
+<rect x="690" y="198" width="16" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="714" y="210" font-size="12.4" fill="#26364d" font-weight="700">阻尼振荡区（Δ &lt; 0）</text>
+<text x="714" y="226" font-size="11.1" fill="#475569">τ &lt; 4/μ²；螺旋收拢至 (0,0)</text>
+<rect x="690" y="238" width="16" height="16" rx="4" fill="#fff5f5" stroke="#dc2626" stroke-width="1.5"/>
+<text x="714" y="250" font-size="12.4" fill="#26364d" font-weight="700">发散不稳定区（ρ ≥ 1）</text>
+<text x="714" y="266" font-size="11.1" fill="#475569">ηₓ ≥ μ 或 ηᵧ 越过双曲线上界</text>
+<line x1="690" y1="290" x2="916" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+<text x="690" y="312" font-size="13" fill="#26364d" font-weight="700">两条铁律（对应 LLM 后训练）</text>
+<text x="690" y="333" font-size="11.8" fill="#2563eb" font-weight="700">1. 内层必须有曲率 μ &gt; 0</text>
+<text x="690" y="350" font-size="11.1" fill="#475569">若 KL 权重 β → 0（μ → 0），右边界</text>
+<text x="690" y="367" font-size="11.1" fill="#475569">ηₓ &lt; μ 坍缩为零，稳定域彻底消失！</text>
+<text x="690" y="384" font-size="11.8" fill="#2563eb" font-weight="700">2. 快慢分离须配合上界</text>
+<text x="690" y="401" font-size="11.1" fill="#475569">拉开 τ = ηᵧ/ηₓ 消掉振荡，同时内层</text>
+<text x="690" y="418" font-size="11.1" fill="#475569">步长 ηᵧ 不能超过 4/(2μ − ηₓ)。</text>
+</g></svg>

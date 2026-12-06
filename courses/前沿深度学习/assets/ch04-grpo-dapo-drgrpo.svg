@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">8-Rollout 基准对比：Vanilla GRPO vs DAPO vs Dr. GRPO</title>
+  <desc id="desc">上下双图对比 G=8 组内不同长度正确、错误及超长截断轨迹在 Vanilla GRPO、DAPO 和 Dr. GRPO 下的单 token 梯度权重与整条序列累计梯度权重。</desc>
+  <rect width="960" height="640" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="32" y="36" font-size="21" font-weight="700" fill="#26364d">8-Rollout 基准对比：Vanilla GRPO vs DAPO vs Dr. GRPO</text>
+    <text x="32" y="59" font-size="13" fill="#475569">G = 8, L_max = 2000, L_cache = 400（同策略点 ρ = 1；o4 落入软惩罚区 [1600, 2000]，o8 触顶截断）</text>
+    <rect x="32" y="71" width="14" height="12" rx="3" fill="#2563eb"/>
+    <text x="52" y="82" font-size="12.5" font-weight="600" fill="#26364d">Vanilla GRPO (1/|oᵢ|, ÷σ_r)</text>
+    <rect x="275" y="71" width="14" height="12" rx="3" fill="#07948a"/>
+    <text x="295" y="82" font-size="12.5" font-weight="600" fill="#26364d">DAPO (Token-Level + 软惩罚 + 截断掩码)</text>
+    <rect x="590" y="71" width="14" height="12" rx="3" fill="#8b5cf6"/>
+    <text x="610" y="82" font-size="12.5" font-weight="600" fill="#26364d">Dr. GRPO (无 σ_r, 固定 G·L_max)</text>
+    <text x="86" y="112" font-size="14" font-weight="700" fill="#26364d">上：单 Token 梯度权重 w(i,t)（单位：×10⁻⁴）</text>
+    <rect x="86" y="122" width="842" height="204" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="405.8" y="123" width="97.2" height="202" fill="#fef3c7" opacity="0.5"/>
+    <rect x="826.8" y="123" width="97.2" height="202" fill="#fee2e2" opacity="0.5"/>
+    <text x="454.4" y="139" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">软惩罚区</text>
+    <text x="875.4" y="139" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">截断轨迹</text>
+    <line x1="86" y1="302.46" x2="928" y2="302.46" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="306.46" font-size="11.5" fill="#475569" text-anchor="end">-6</text>
+    <line x1="86" y1="263.23" x2="928" y2="263.23" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="267.23" font-size="11.5" fill="#475569" text-anchor="end">-3</text>
+    <line x1="86" y1="224.00" x2="928" y2="224.00" stroke="#26364d" stroke-width="1.4"/>
+    <text x="76" y="228.00" font-size="11.5" fill="#475569" text-anchor="end">0</text>
+    <line x1="86" y1="184.77" x2="928" y2="184.77" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="188.77" font-size="11.5" fill="#475569" text-anchor="end">+3</text>
+    <line x1="86" y1="145.54" x2="928" y2="145.54" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="149.54" font-size="11.5" fill="#475569" text-anchor="end">+6</text>
+    <line x1="191.2" y1="122" x2="191.2" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="296.5" y1="122" x2="296.5" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="401.8" y1="122" x2="401.8" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="507.0" y1="122" x2="507.0" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="612.2" y1="122" x2="612.2" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="717.5" y1="122" x2="717.5" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="822.8" y1="122" x2="822.8" y2="326" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="103.1" y="142.27" width="21" height="81.73" rx="2.5" fill="#2563eb"/>
+    <rect x="128.1" y="202.87" width="21" height="21.13" rx="2.5" fill="#07948a"/>
+    <rect x="153.1" y="219.91" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="113.6" y="137.3" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">+6.25</text>
+    <text x="138.6" y="197.9" font-size="10" font-weight="600" fill="#07948a" text-anchor="middle">+1.62</text>
+    <rect x="208.4" y="196.76" width="21" height="27.24" rx="2.5" fill="#2563eb"/>
+    <rect x="233.4" y="202.87" width="21" height="21.13" rx="2.5" fill="#07948a"/>
+    <rect x="258.4" y="219.91" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <rect x="313.6" y="212.32" width="21" height="11.68" rx="2.5" fill="#2563eb"/>
+    <rect x="338.6" y="202.87" width="21" height="21.13" rx="2.5" fill="#07948a"/>
+    <rect x="363.6" y="219.91" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="324.1" y="207.3" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">+0.89</text>
+    <text x="349.1" y="197.9" font-size="10" font-weight="600" fill="#07948a" text-anchor="middle">+1.62</text>
+    <rect x="418.9" y="214.38" width="21" height="9.62" rx="2.5" fill="#2563eb"/>
+    <rect x="443.9" y="214.25" width="21" height="9.75" rx="2.5" fill="#07948a"/>
+    <rect x="468.9" y="219.91" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="454.4" y="209.2" font-size="10" font-weight="700" fill="#07948a" text-anchor="middle">+0.75</text>
+    <rect x="524.1" y="224.00" width="21" height="81.73" rx="2.5" fill="#2563eb"/>
+    <rect x="549.1" y="224.00" width="21" height="24.38" rx="2.5" fill="#07948a"/>
+    <rect x="574.1" y="224.00" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="534.6" y="318.7" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">-6.25</text>
+    <text x="559.6" y="261.4" font-size="10" font-weight="600" fill="#07948a" text-anchor="middle">-1.86</text>
+    <rect x="629.4" y="224.00" width="21" height="27.24" rx="2.5" fill="#2563eb"/>
+    <rect x="654.4" y="224.00" width="21" height="24.38" rx="2.5" fill="#07948a"/>
+    <rect x="679.4" y="224.00" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <rect x="734.6" y="224.00" width="21" height="11.68" rx="2.5" fill="#2563eb"/>
+    <rect x="759.6" y="224.00" width="21" height="24.38" rx="2.5" fill="#07948a"/>
+    <rect x="784.6" y="224.00" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="745.1" y="248.7" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">-0.89</text>
+    <text x="770.1" y="261.4" font-size="10" font-weight="700" fill="#07948a" text-anchor="middle">-1.86</text>
+    <rect x="839.9" y="224.00" width="21" height="8.17" rx="2.5" fill="#2563eb"/>
+    <circle cx="875.4" cy="224.00" r="4.2" fill="#ffffff" stroke="#07948a" stroke-width="2.2"/>
+    <rect x="889.9" y="224.00" width="21" height="4.09" rx="2.5" fill="#8b5cf6"/>
+    <text x="850.4" y="245.2" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">-0.63</text>
+    <text x="875.4" y="215.0" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">0 (掩码)</text>
+    <rect x="526" y="140" width="286" height="46" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+    <text x="538" y="159" font-size="11.5" font-weight="700" fill="#2563eb">GRPO 长度稀释效应（错解侧）</text>
+    <text x="538" y="177" font-size="11" fill="#26364d">o7 (1400 tok) 单 token 惩罚仅为 o5 的 1/7</text>
+    <text x="86" y="360" font-size="14" font-weight="700" fill="#26364d">下：整条序列累计梯度权重 W(i) = |oᵢ| · w(i,t)</text>
+    <rect x="86" y="370" width="842" height="198" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="405.8" y="371" width="97.2" height="196" fill="#fef3c7" opacity="0.5"/>
+    <rect x="826.8" y="371" width="97.2" height="196" fill="#fee2e2" opacity="0.5"/>
+    <line x1="86" y1="546.34" x2="928" y2="546.34" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="550.34" font-size="11.5" fill="#475569" text-anchor="end">-0.25</text>
+    <line x1="86" y1="507.67" x2="928" y2="507.67" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="511.67" font-size="11.5" fill="#475569" text-anchor="end">-0.125</text>
+    <line x1="86" y1="469.00" x2="928" y2="469.00" stroke="#26364d" stroke-width="1.4"/>
+    <text x="76" y="473.00" font-size="11.5" fill="#475569" text-anchor="end">0</text>
+    <line x1="86" y1="430.33" x2="928" y2="430.33" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="434.33" font-size="11.5" fill="#475569" text-anchor="end">+0.125</text>
+    <line x1="86" y1="391.66" x2="928" y2="391.66" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="395.66" font-size="11.5" fill="#475569" text-anchor="end">+0.25</text>
+    <line x1="191.2" y1="370" x2="191.2" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="296.5" y1="370" x2="296.5" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="401.8" y1="370" x2="401.8" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="507.0" y1="370" x2="507.0" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="612.2" y1="370" x2="612.2" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="717.5" y1="370" x2="717.5" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="822.8" y1="370" x2="822.8" y2="568" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="103.1" y="430.33" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="128.1" y="459.00" width="21" height="10.00" rx="2.5" fill="#07948a"/>
+    <rect x="153.1" y="467.07" width="21" height="1.93" rx="2.5" fill="#8b5cf6"/>
+    <text x="113.6" y="425.3" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">+0.125</text>
+    <rect x="208.4" y="430.33" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="233.4" y="439.01" width="21" height="29.99" rx="2.5" fill="#07948a"/>
+    <rect x="258.4" y="463.20" width="21" height="5.80" rx="2.5" fill="#8b5cf6"/>
+    <rect x="313.6" y="430.33" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="338.6" y="399.02" width="21" height="69.98" rx="2.5" fill="#07948a"/>
+    <rect x="363.6" y="455.46" width="21" height="13.54" rx="2.5" fill="#8b5cf6"/>
+    <text x="349.1" y="394.0" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">+0.226</text>
+    <rect x="418.9" y="430.33" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="443.9" y="429.78" width="21" height="39.22" rx="2.5" fill="#07948a"/>
+    <rect x="468.9" y="452.56" width="21" height="16.44" rx="2.5" fill="#8b5cf6"/>
+    <text x="454.4" y="424.8" font-size="10" font-weight="600" fill="#07948a" text-anchor="middle">+0.127</text>
+    <rect x="524.1" y="469.00" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="549.1" y="469.00" width="21" height="11.53" rx="2.5" fill="#07948a"/>
+    <rect x="574.1" y="469.00" width="21" height="1.93" rx="2.5" fill="#8b5cf6"/>
+    <text x="534.6" y="520.7" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">-0.125</text>
+    <text x="559.6" y="493.5" font-size="10" font-weight="600" fill="#07948a" text-anchor="middle">-0.037</text>
+    <rect x="629.4" y="469.00" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="654.4" y="469.00" width="21" height="34.60" rx="2.5" fill="#07948a"/>
+    <rect x="679.4" y="469.00" width="21" height="5.80" rx="2.5" fill="#8b5cf6"/>
+    <rect x="734.6" y="469.00" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <rect x="759.6" y="469.00" width="21" height="80.74" rx="2.5" fill="#07948a"/>
+    <rect x="784.6" y="469.00" width="21" height="13.54" rx="2.5" fill="#8b5cf6"/>
+    <text x="770.1" y="562.7" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">-0.261</text>
+    <rect x="839.9" y="469.00" width="21" height="38.67" rx="2.5" fill="#2563eb"/>
+    <circle cx="875.4" cy="469.00" r="4.2" fill="#ffffff" stroke="#07948a" stroke-width="2.2"/>
+    <rect x="889.9" y="469.00" width="21" height="19.34" rx="2.5" fill="#8b5cf6"/>
+    <text x="850.4" y="520.7" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">-0.125</text>
+    <text x="875.4" y="460.0" font-size="10.5" font-weight="700" fill="#07948a" text-anchor="middle">0 (掩码)</text>
+    <text x="900.4" y="501.3" font-size="10" font-weight="600" fill="#8b5cf6" text-anchor="middle">-0.063</text>
+    <rect x="102" y="512" width="326" height="46" rx="7" fill="#f0fdfa" stroke="#07948a" stroke-width="1"/>
+    <text x="114" y="531" font-size="11.5" font-weight="700" fill="#07948a">DAPO 序列级重罚长错解、保护截断轨迹</text>
+    <text x="114" y="549" font-size="11" fill="#26364d">长错解 o7 累计罚分 -0.261（o5 的 7×），截断 o8 归零</text>
+    <text x="138.6" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o1 (200)</text>
+    <text x="138.6" y="611" font-size="11.5" fill="#475569" text-anchor="middle">短正确 · r=1</text>
+    <text x="243.9" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o2 (600)</text>
+    <text x="243.9" y="611" font-size="11.5" fill="#475569" text-anchor="middle">中正确 · r=1</text>
+    <text x="349.1" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o3 (1400)</text>
+    <text x="349.1" y="611" font-size="11.5" fill="#475569" text-anchor="middle">长正确 · r=1</text>
+    <text x="454.4" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o4 (1700)</text>
+    <text x="454.4" y="611" font-size="11.5" fill="#d97706" text-anchor="middle">擦边长对 · r=1</text>
+    <text x="559.6" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o5 (200)</text>
+    <text x="559.6" y="611" font-size="11.5" fill="#475569" text-anchor="middle">短错误 · r=0</text>
+    <text x="664.9" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o6 (600)</text>
+    <text x="664.9" y="611" font-size="11.5" fill="#475569" text-anchor="middle">中错误 · r=0</text>
+    <text x="770.1" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o7 (1400)</text>
+    <text x="770.1" y="611" font-size="11.5" fill="#475569" text-anchor="middle">长错误 · r=0</text>
+    <text x="875.4" y="592" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">o8 (2000)</text>
+    <text x="875.4" y="611" font-size="11.5" fill="#dc2626" text-anchor="middle">超长截断 · r=0</text>
+  </g>
+</svg>

@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+  <title id="title">FlashAttention-2/3 片上 SRAM 161 KiB 预算、在线 Softmax 与因果跳块</title>
+  <desc id="desc">展示 H100 单 SM 228 KiB SRAM 中 FlashAttention-2 的 161 KiB 分块预算（Q 32K、K 16K、V 16K、S/P 32K、O 64K、m/l 1K）、在线 Softmax 递推流程及因果上三角整块跳过。</desc>
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#07948a"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="630" rx="18" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <!-- Header -->
+    <text x="28" y="38" font-size="22" font-weight="700" fill="#26364d">FlashAttention-2/3：片上 SRAM 161 KiB 预算、在线 Softmax 与因果跳块</text>
+    <text x="28" y="61" font-size="13" fill="#475569">H100 SXM5（HBM3 80 GB @ 3.35 TB/s，单 SM SRAM 228 KiB @ &gt;19 TB/s） | 分块尺寸 B_r = 128，B_c = 64，d_h = 128</text>
+
+    <!-- ==================== COLUMN 1: HBM & SM SRAM MAP ==================== -->
+    <rect x="24" y="78" width="322" height="486" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="185" y="103" font-size="14.5" font-weight="700" fill="#2563eb" text-anchor="middle">1. HBM ↔ SM SRAM 内存预算</text>
+
+    <!-- HBM Box -->
+    <rect x="42" y="116" width="286" height="64" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="185" y="137" font-size="13" font-weight="700" fill="#26364d" text-anchor="middle">HBM3（慢速大显存，3.35 TB/s）</text>
+    <text x="185" y="155" font-size="11.5" fill="#475569" text-anchor="middle">仅存 Q, K, V, O [N, 128] 与 L [N]</text>
+    <text x="185" y="172" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">永不物化 N×N 矩阵 S/P（省 32 GiB @128K）</text>
+
+    <!-- Transfer Arrows -->
+    <line x1="62" y1="180" x2="62" y2="210" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+    <text x="70" y="199" font-size="11" fill="#2563eb" text-anchor="start">TMA 读 Q_i, K_j, V_j</text>
+    <line x1="216" y1="210" x2="216" y2="180" stroke="#07948a" stroke-width="1.8" marker-end="url(#arr-t)"/>
+    <text x="224" y="199" font-size="11" fill="#07948a" text-anchor="start">仅写 1 次 O_i</text>
+
+    <!-- SM SRAM Container (228 KiB total scale: 1 KiB = 1.32 px -> 228 KiB = 301 px) -->
+    <rect x="42" y="214" width="286" height="334" rx="10" fill="#f8fafc" stroke="#26364d" stroke-width="1.8"/>
+    <text x="185" y="234" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">单 SM 片上 SRAM / RMEM（上限 228 KiB）</text>
+
+    <!-- Stacked blocks: total inner height 228*1.22 = 278 px, y=244..522 -->
+    <!-- O_hat: 64 KiB -> 76px (y=244..320) -->
+    <rect x="54" y="244" width="262" height="72" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="185" y="274" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">Ô_i 累加器（FP32 [128, 128]）</text>
+    <text x="185" y="294" font-size="12" fill="#2563eb" text-anchor="middle">128 × 128 × 4 B = 64 KiB</text>
+
+    <!-- Q_i: 32 KiB -> 40px (y=320..360) -->
+    <rect x="54" y="320" width="262" height="38" rx="6" fill="#ccfbf1" stroke="#07948a" stroke-width="1.4"/>
+    <text x="185" y="344" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">Q_i（BF16 [128, 128]）= 32 KiB</text>
+
+    <!-- S/P: 32 KiB -> 40px (y=362..400) -->
+    <rect x="54" y="362" width="262" height="38" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="185" y="386" font-size="11.5" font-weight="700" fill="#5b21b6" text-anchor="middle">S/P 原地复用（FP32 [128, 64]）= 32 KiB</text>
+
+    <!-- K_j & V_j side-by-side: 16 + 16 = 32 KiB (y=404..440) -->
+    <rect x="54" y="404" width="128" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <text x="118" y="426" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">K_j [64,128] = 16K</text>
+    <rect x="188" y="404" width="128" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <text x="252" y="426" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">V_j [64,128] = 16K</text>
+
+    <!-- m_i, l_i: 1 KiB (y=444..468) -->
+    <rect x="54" y="444" width="262" height="24" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <text x="185" y="460" font-size="11" font-weight="700" fill="#26364d" text-anchor="middle">m_i, ℓ_i（FP32 [128]×2）= 1 KiB  → 合计 161 KiB</text>
+
+    <!-- Headroom: 67 KiB (y=474..538) -->
+    <rect x="54" y="474" width="262" height="62" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="185" y="497" font-size="12" font-weight="700" fill="#07948a" text-anchor="middle">安全余量：67 KiB（228 − 161）</text>
+    <text x="185" y="516" font-size="11" fill="#475569" text-anchor="middle">可容纳 2-Stage TMA 双缓冲 K/V（+32 KiB）</text>
+    <text x="185" y="530" font-size="11" fill="#475569" text-anchor="middle">总占 193 KiB ≤ 228 KiB，零寄存器溢出</text>
+
+    <!-- ==================== COLUMN 2: ONLINE SOFTMAX ENGINE ==================== -->
+    <rect x="364" y="78" width="388" height="486" rx="14" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+    <text x="558" y="103" font-size="14.5" font-weight="700" fill="#07948a" text-anchor="middle">2. 片上在线 Softmax 递推（FA-2/3）</text>
+
+    <!-- Outer Block Init -->
+    <rect x="382" y="116" width="352" height="42" rx="9" fill="#f0fdfa" stroke="#07948a" stroke-width="1.4"/>
+    <text x="558" y="135" font-size="12" font-weight="700" fill="#115e59" text-anchor="middle">外层并行 Q 块 i：加载 Q_i 驻留片上</text>
+    <text x="558" y="151" font-size="11.5" fill="#475569" text-anchor="middle">初始化 Ô_i = 0，ℓ_i = 0，m_i = -∞</text>
+
+    <line x1="558" y1="158" x2="558" y2="176" stroke="#07948a" stroke-width="1.6" marker-end="url(#arr-t)"/>
+
+    <!-- Inner Loop Container -->
+    <rect x="382" y="176" width="352" height="248" rx="11" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6,3"/>
+    <text x="396" y="195" font-size="12" font-weight="700" fill="#2563eb">内层循环 j = 0 … j_max(i)（因果截断）</text>
+
+    <!-- Step A -->
+    <rect x="396" y="203" width="324" height="40" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="558" y="221" font-size="12" font-weight="700" fill="#26364d" text-anchor="middle">① WGMMA 算块内打分：S_ij = Q_i K_j^T / √d_h</text>
+    <text x="558" y="237" font-size="11" fill="#475569" text-anchor="middle">仅对角块施加上三角 -∞ 掩码；满块零分支</text>
+
+    <line x1="558" y1="243" x2="558" y2="255" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-s)"/>
+
+    <!-- Step B -->
+    <rect x="396" y="259" width="324" height="58" rx="7" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.3"/>
+    <text x="558" y="276" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">② 更新行最大值与安全重缩放因子</text>
+    <text x="558" y="293" font-size="11.5" fill="#26364d" text-anchor="middle">m_new = max(m_old, rowmax(S_ij))</text>
+    <text x="558" y="310" font-size="11.5" fill="#26364d" text-anchor="middle">α = exp(m_old − m_new) ∈ (0, 1]（绝不上溢）</text>
+
+    <line x1="558" y1="317" x2="558" y2="329" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-s)"/>
+
+    <!-- Step C -->
+    <rect x="396" y="333" width="324" height="80" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="558" y="352" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">③ 延迟归一化累加（全程免除法，FP32 精度）</text>
+    <text x="558" y="370" font-size="11.5" fill="#26364d" text-anchor="middle">P_ij = exp(S_ij − m_new)（原地覆盖 S_ij 省 32K）</text>
+    <text x="558" y="388" font-size="11.5" fill="#26364d" text-anchor="middle">ℓ_new = α · ℓ_old + rowsum(P_ij)</text>
+    <text x="558" y="405" font-size="11.5" font-weight="700" fill="#07948a" text-anchor="middle">Ô_new = diag(α) · Ô_old + P_ij V_j</text>
+
+    <line x1="558" y1="424" x2="558" y2="438" stroke="#07948a" stroke-width="1.6" marker-end="url(#arr-t)"/>
+
+    <!-- Final Div -->
+    <rect x="382" y="442" width="352" height="44" rx="9" fill="#ccfbf1" stroke="#07948a" stroke-width="1.5"/>
+    <text x="558" y="461" font-size="12.5" font-weight="700" fill="#115e59" text-anchor="middle">循环结束仅做 1 次除法写回 HBM</text>
+    <text x="558" y="478" font-size="11.5" fill="#26364d" text-anchor="middle">O_i = Ô_i / ℓ_i   |   L_i = m_i + ln(ℓ_i)（供反向重算）</text>
+
+    <!-- FA-3 Note -->
+    <rect x="382" y="495" width="352" height="58" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+    <text x="558" y="514" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">FA-3 Hopper 进阶：Warp 专业化 + Hadamard FP8</text>
+    <text x="558" y="531" font-size="11" fill="#475569" text-anchor="middle">Producer TMA 异步预取重叠 Consumer WGMMA；正交变换 M=HD</text>
+    <text x="558" y="546" font-size="11" fill="#475569" text-anchor="middle">保持 (QM)(KM)^T = QK^T，1-稀疏离群峰压缩 √128 ≈ 11.31×</text>
+
+    <!-- ==================== COLUMN 3: CAUSAL BLOCK SKIP ==================== -->
+    <rect x="770" y="78" width="326" height="486" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="933" y="103" font-size="14.5" font-weight="700" fill="#d97706" text-anchor="middle">3. 因果掩码分块跳过（Causal Skip）</text>
+    <text x="933" y="124" font-size="12" fill="#475569" text-anchor="middle">列 K 块 j = 0 … 7（每列 B_c = 64）</text>
+
+    <!-- Column headers -->
+    <g font-size="11" fill="#64748b" text-anchor="middle">
+      <text x="826" y="146">j=0</text><text x="860" y="146">1</text><text x="894" y="146">2</text><text x="928" y="146">3</text>
+      <text x="962" y="146">4</text><text x="996" y="146">5</text><text x="1030" y="146">6</text><text x="1064" y="146">7</text>
+    </g>
+
+    <!-- Row labels -->
+    <g font-size="11" fill="#64748b" text-anchor="end">
+      <text x="802" y="180">i=0</text>
+      <text x="802" y="232">i=1</text>
+      <text x="802" y="284">i=2</text>
+      <text x="802" y="336">i=3</text>
+    </g>
+
+    <!-- 4x8 Grid: cell width=32, height=48, gap=2 -> origin (810, 154) -->
+    <!-- Row i=0: rows 0..127 -> j=0 (0..63 diag), j=1 (64..127 diag), j=2..7 skip -->
+    <g stroke-width="1.2">
+      <!-- i=0 -->
+      <rect x="810" y="154" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="810,154 841,177 810,200" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="844" y="154" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="844,177 875,200 844,200" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="878" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="912" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="946" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="980" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="1014" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="1048" y="154" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+
+      <!-- i=1: j=0,1 full; j=2,3 diag; j=4..7 skip -->
+      <rect x="810" y="206" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="844" y="206" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="878" y="206" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="878,206 909,229 878,252" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="912" y="206" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="912,229 943,252 912,252" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="946" y="206" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="980" y="206" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="1014" y="206" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="1048" y="206" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+
+      <!-- i=2: j=0..3 full; j=4,5 diag; j=6,7 skip -->
+      <rect x="810" y="258" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="844" y="258" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="878" y="258" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="912" y="258" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="946" y="258" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="946,258 977,281 946,304" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="980" y="258" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="980,281 1011,304 980,304" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="1014" y="258" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+      <rect x="1048" y="258" width="31" height="46" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+
+      <!-- i=3: j=0..5 full; j=6,7 diag -->
+      <rect x="810" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="844" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="878" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="912" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="946" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="980" y="310" width="31" height="46" rx="4" fill="#ccfbf1" stroke="#07948a"/>
+      <rect x="1014" y="310" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="1014,310 1045,333 1014,356" fill="#f59e0b" fill-opacity="0.35"/>
+      <rect x="1048" y="310" width="31" height="46" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <polygon points="1048,333 1079,356 1048,356" fill="#f59e0b" fill-opacity="0.35"/>
+    </g>
+
+    <!-- Skip label over upper right -->
+    <text x="996" y="182" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">整块跳过（零访存）</text>
+
+    <!-- Legend -->
+    <rect x="788" y="372" width="16" height="16" rx="3" fill="#ccfbf1" stroke="#07948a" stroke-width="1.2"/>
+    <text x="812" y="385" font-size="12" fill="#26364d">满块（c_end ≤ r_start）：免掩码直算</text>
+
+    <rect x="788" y="396" width="16" height="16" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+    <text x="812" y="409" font-size="12" fill="#26364d">对角块：仅此处加逐元素因果掩码</text>
+
+    <rect x="788" y="420" width="16" height="16" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="812" y="433" font-size="12" fill="#dc2626">上三角（c_start &gt; r_end）：直接跳过</text>
+
+    <!-- Quantitative Stats Box -->
+    <rect x="788" y="452" width="290" height="98" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="933" y="473" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">实算 N = 4096（T_r=32, T_c=64）</text>
+    <text x="802" y="494" font-size="11.5" fill="#26364d">• 总网格数：2048 块</text>
+    <text x="802" y="512" font-size="11.5" fill="#07948a">• 满块 + 对角块：992 + 64 = 1056 块（51.56%）</text>
+    <text x="802" y="530" font-size="11" font-weight="700" fill="#dc2626">• 整块跳过：992 块（直省 48.44% 算力与访存）</text>
+    <text x="802" y="544" font-size="10.5" fill="#475569">（N → ∞ 时跳过比例渐近收敛至 50%）</text>
+
+    <!-- Footer Bar -->
+    <rect x="24" y="578" width="1072" height="36" rx="8" fill="#26364d"/>
+    <text x="560" y="601" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">核心收益：HBM 显存从 O(N²) 降至 O(N)，HBM 访存量降低 O(N/B_r) 倍，与标准全局 Softmax 数学精确恒等（FP32 累加零漂移）</text>
+  </g>
+</svg>

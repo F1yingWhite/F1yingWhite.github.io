@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+<title id="title">局部 Fisher 黎曼度量与经验 Fisher 方向偏折对比</title>
+<desc id="desc">双面板定量图：左图展示一维高斯流形上欧氏圆与随标准差缩放的 Fisher 信赖域椭球；右图展示二维高斯均值估计反例中真实自然梯度指向最优解 (2,1)，而经验 Fisher 方向 (2,-3) 偏折 82.9 度。</desc>
+<rect width="960" height="470" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="28" y="36" font-size="20" font-weight="700" fill="#26364d">局部 Fisher 黎曼度量 vs 经验 Fisher 方向扭曲</text>
+<text x="28" y="58" font-size="13" fill="#475569">左：一维高斯流形 (μ, σ) 上欧氏圆与 Fisher 信赖域椭球；右：二维反例中真实自然梯度与经验 Fisher 的 82.9° 偏折</text>
+<rect x="24" y="74" width="444" height="372" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="42" y="100" font-size="15" font-weight="600" fill="#26364d">(a) 高斯流形 (μ, σ) 上的欧氏球 vs Fisher 椭球</text>
+<line x1="74.0" y1="162.0" x2="74.0" y2="404.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="74.0" y="420.0" font-size="11.5" fill="#475569" text-anchor="middle">-2</text>
+<line x1="162.0" y1="162.0" x2="162.0" y2="404.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="162.0" y="420.0" font-size="11.5" fill="#475569" text-anchor="middle">-1</text>
+<line x1="250.0" y1="162.0" x2="250.0" y2="404.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="250.0" y="420.0" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+<line x1="338.0" y1="162.0" x2="338.0" y2="404.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="338.0" y="420.0" font-size="11.5" fill="#475569" text-anchor="middle">1</text>
+<line x1="426.0" y1="162.0" x2="426.0" y2="404.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="426.0" y="420.0" font-size="11.5" fill="#475569" text-anchor="middle">2</text>
+<line x1="74.0" y1="360.0" x2="443.6" y2="360.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="66.0" y="364.0" font-size="11.5" fill="#475569" text-anchor="end">0.5</text>
+<line x1="74.0" y1="316.0" x2="443.6" y2="316.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="66.0" y="320.0" font-size="11.5" fill="#475569" text-anchor="end">1.0</text>
+<line x1="74.0" y1="272.0" x2="443.6" y2="272.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="66.0" y="276.0" font-size="11.5" fill="#475569" text-anchor="end">1.5</text>
+<line x1="74.0" y1="228.0" x2="443.6" y2="228.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="66.0" y="232.0" font-size="11.5" fill="#475569" text-anchor="end">2.0</text>
+<line x1="74.0" y1="184.0" x2="443.6" y2="184.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="66.0" y="188.0" font-size="11.5" fill="#475569" text-anchor="end">2.5</text>
+<line x1="74.00" y1="404.00" x2="450.10" y2="404.00" stroke="#475569" stroke-width="1.5"/><path d="M443.10,408.42 L451.60,404.00 L443.10,399.58" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="74.00" y1="404.00" x2="74.00" y2="153.50" stroke="#475569" stroke-width="1.5"/><path d="M78.42,160.50 L74.00,152.00 L69.58,160.50" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="455.6" y="408.0" font-size="13" font-weight="600" fill="#26364d">μ</text>
+<text x="68.0" y="148.0" font-size="13" font-weight="600" fill="#26364d" text-anchor="end">σ</text>
+<circle cx="148.80" cy="355.60" r="33.44" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<ellipse cx="148.80" cy="355.60" rx="15.49" ry="10.95" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="148.80" cy="355.60" r="3.5" fill="#2563eb"/>
+<text x="148.8" y="309.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">σ=0.55 (步长严缩)</text>
+<circle cx="245.60" cy="298.40" r="33.44" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<ellipse cx="245.60" cy="298.40" rx="33.79" ry="23.89" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="245.60" cy="298.40" r="3.5" fill="#2563eb"/>
+<text x="219.2" y="252.6" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">σ=1.20 (1:√2 扁椭)</text>
+<circle cx="351.20" cy="232.40" r="33.44" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<ellipse cx="351.20" cy="232.40" rx="54.91" ry="38.83" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="351.20" cy="232.40" r="3.5" fill="#2563eb"/>
+<text x="351.2" y="177.0" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">σ=1.95 (步长放宽)</text>
+<rect x="82" y="116" width="194" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="94" y1="133" x2="122" y2="133" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="128" y="137" font-size="11.5" fill="#475569">欧氏圆 ‖δ‖₂ = 0.38</text>
+<ellipse cx="108" cy="155" rx="12" ry="7.5" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="2"/>
+<text x="128" y="159" font-size="11.5" fill="#2563eb">Fisher 椭球 ½δᵀFδ = ε</text>
+<text x="256" y="434" font-size="11.5" fill="#475569" text-anchor="middle">F(μ,σ) = diag(1/σ², 2/σ²) ⇒ 椭球半径 ∝ σ 且 Δμ : Δσ = √2 : 1</text>
+<rect x="492" y="74" width="444" height="372" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="510" y="100" font-size="15" font-weight="600" fill="#26364d">(b) 二维高斯反例：真实 NG vs 经验 Fisher</text>
+<rect x="534.0" y="280.5" width="303.4" height="143.5" fill="#dc2626" fill-opacity="0.04"/>
+<text x="831.4" y="308.5" font-size="10.5" fill="#dc2626" text-anchor="end">θ₂ &lt; 0 反向远离区</text>
+<line x1="562.7" y1="145.2" x2="562.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="562.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">-1</text>
+<line x1="603.7" y1="145.2" x2="603.7" y2="424.0" stroke="#cbd5e1" stroke-width="1.4"/>
+<line x1="644.7" y1="145.2" x2="644.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="644.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">1</text>
+<line x1="685.7" y1="145.2" x2="685.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="685.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">2</text>
+<line x1="726.7" y1="145.2" x2="726.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="726.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">3</text>
+<line x1="767.7" y1="145.2" x2="767.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="767.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">4</text>
+<line x1="808.7" y1="145.2" x2="808.7" y2="424.0" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="808.7" y="294.5" font-size="10.5" fill="#64748b" text-anchor="middle">5</text>
+<line x1="534.0" y1="403.5" x2="837.4" y2="403.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="407.0" font-size="10.5" fill="#64748b" text-anchor="end">-3</text>
+<line x1="534.0" y1="362.5" x2="837.4" y2="362.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="366.0" font-size="10.5" fill="#64748b" text-anchor="end">-2</text>
+<line x1="534.0" y1="321.5" x2="837.4" y2="321.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="325.0" font-size="10.5" fill="#64748b" text-anchor="end">-1</text>
+<line x1="534.0" y1="280.5" x2="837.4" y2="280.5" stroke="#cbd5e1" stroke-width="1.4"/>
+<line x1="534.0" y1="239.5" x2="837.4" y2="239.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="243.0" font-size="10.5" fill="#64748b" text-anchor="end">1</text>
+<line x1="534.0" y1="198.5" x2="837.4" y2="198.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="202.0" font-size="10.5" fill="#64748b" text-anchor="end">2</text>
+<line x1="534.0" y1="157.5" x2="837.4" y2="157.5" stroke="#f1f5f9" stroke-width="1.0"/>
+<text x="596.7" y="161.0" font-size="10.5" fill="#64748b" text-anchor="end">3</text>
+<line x1="534.00" y1="280.50" x2="841.90" y2="280.50" stroke="#475569" stroke-width="1.4"/><path d="M834.90,284.92 L843.40,280.50 L834.90,276.08" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="603.70" y1="424.00" x2="603.70" y2="140.70" stroke="#475569" stroke-width="1.4"/><path d="M608.12,147.70 L603.70,139.20 L599.28,147.70" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="847.4" y="284.5" font-size="12.5" font-weight="600" fill="#26364d">θ₁</text>
+<text x="595.7" y="135.2" font-size="12.5" font-weight="600" fill="#26364d" text-anchor="end">θ₂</text>
+<circle cx="685.70" cy="239.50" r="41.00" fill="none" stroke="#07948a" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="4,4"/>
+<circle cx="685.70" cy="239.50" r="82.00" fill="none" stroke="#07948a" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="562.70" y1="321.50" x2="808.70" y2="157.50" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
+<circle cx="808.70" cy="157.50" r="4.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.2"/>
+<text x="802.7" y="148.5" font-size="11.5" font-weight="600" fill="#8b5cf6" text-anchor="end">y₁=(5, 3)</text>
+<circle cx="562.70" cy="321.50" r="4.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.2"/>
+<text x="558.7" y="338.5" font-size="11.5" font-weight="600" fill="#8b5cf6" text-anchor="middle">y₂=(-1, -1)</text>
+<path d="M634.87,264.91 A34.85,34.85 0 0,1 623.03,309.50" fill="none" stroke="#d97706" stroke-width="2.2"/>
+<text x="652.9" y="312.9" font-size="12.5" font-weight="700" fill="#d97706">82.9°</text>
+<line x1="603.70" y1="280.50" x2="684.36" y2="240.17" stroke="#07948a" stroke-width="3.0"/><path d="M680.07,247.25 L685.70,239.50 L676.12,239.35" fill="none" stroke="#07948a" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="603.70" y1="280.50" x2="684.87" y2="402.25" stroke="#dc2626" stroke-width="3.0"/><path d="M677.31,398.88 L685.70,403.50 L684.66,393.98" fill="none" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="603.70" cy="280.50" r="4.5" fill="#26364d"/>
+<text x="595.7" y="272.5" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="end">θ₀=(0,0)</text>
+<circle cx="685.70" cy="239.50" r="5.5" fill="#07948a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="693.7" y="221.5" font-size="12" font-weight="700" fill="#07948a">θ* = (2, 1)</text>
+<text x="693.7" y="237.5" font-size="11" fill="#07948a">真实 NG: F⁻¹g=(2,1)</text>
+<text x="695.7" y="397.5" font-size="11.5" font-weight="700" fill="#dc2626">经验 Fisher: F_emp⁻¹g=(2,-3)</text>
+<text x="695.7" y="413.5" font-size="11" fill="#dc2626">将 θ₂ 推向反方向!</text>
+</g></svg>

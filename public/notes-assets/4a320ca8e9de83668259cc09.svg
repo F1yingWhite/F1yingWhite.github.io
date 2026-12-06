@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="485" viewBox="0 0 960 485" role="img" aria-labelledby="title desc"><title id="title">Hebbian 纯加法线性注意力与 DeltaNet 秩一先擦再写的 2D 几何对比</title><desc id="desc">左右对比在初始记忆 S2=diag(2,3) 上写入非正交单位键 k3=(0.6,0.8) 与目标 v3=(1,1) 的几何结果：Hebbian 盲目叠加导致回忆 (2.2,3.4) 且误差 2.683，DeltaNet 沿 k3 执行残差修正精确命中 (1,1) 且保持正交补方向 (-1.6,1.8) 不变。</desc>
+<rect width="960" height="485" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="21" font-weight="700" fill="#26364d">Hebbian 纯加法叠加 vs DeltaNet 秩一先擦再写（2D 几何对比）</text>
+<text x="32" y="62" font-size="13.5" fill="#475569">初始记忆 S₂ = diag(2, 3)，写入非正交单位键 k₃ = (0.6, 0.8)ᵀ，目标值 v₃ = (1, 1)ᵀ，正交补 k₃⊥ = (-0.8, 0.6)ᵀ</text>
+<rect x="28" y="80" width="440" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="28" y="80" width="440" height="34" rx="14" fill="#f1f5f9"/>
+<rect x="28" y="100" width="440" height="14" fill="#f1f5f9"/>
+<line x1="28" y1="114" x2="468" y2="114" stroke="#cbd5e1" stroke-width="1"/>
+<text x="44" y="102" font-size="14.5" font-weight="700" fill="#dc2626">① 纯加法线性注意力（Hebbian 串台）</text>
+<line x1="91.4" y1="128" x2="91.4" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="91.4" y="406" font-size="11" fill="#475569" text-anchor="middle">-2</text>
+<line x1="162.7" y1="128" x2="162.7" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="162.7" y="406" font-size="11" fill="#475569" text-anchor="middle">-1</text>
+<line x1="234.0" y1="128" x2="234.0" y2="390" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="234.0" y="406" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="305.4" y1="128" x2="305.4" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="305.4" y="406" font-size="11" fill="#475569" text-anchor="middle">1</text>
+<line x1="376.7" y1="128" x2="376.7" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="376.7" y="406" font-size="11" fill="#475569" text-anchor="middle">2</text>
+<line x1="448.0" y1="128" x2="448.0" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="448.0" y="406" font-size="11" fill="#475569" text-anchor="middle">3</text>
+<line x1="70" y1="355.8" x2="448" y2="355.8" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="60" y="359.8" font-size="11" fill="#475569" text-anchor="end">0</text>
+<line x1="70" y1="298.9" x2="448" y2="298.9" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="60" y="302.9" font-size="11" fill="#475569" text-anchor="end">1</text>
+<line x1="70" y1="241.9" x2="448" y2="241.9" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="60" y="245.9" font-size="11" fill="#475569" text-anchor="end">2</text>
+<line x1="70" y1="185.0" x2="448" y2="185.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="60" y="189.0" font-size="11" fill="#475569" text-anchor="end">3</text>
+<line x1="70" y1="128.0" x2="448" y2="128.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="60" y="132.0" font-size="11" fill="#475569" text-anchor="end">4</text>
+<text x="446" y="418" font-size="11" fill="#475569" text-anchor="end">输出第 1 维</text>
+<text x="74" y="138" font-size="11" fill="#475569" text-anchor="start">输出第 2 维</text>
+<line x1="234.04" y1="355.83" x2="316.86" y2="223.54" stroke="#475569" stroke-width="2.0" stroke-dasharray="5,4"/>
+<path d="M312.83,223.36 L319.62,219.13 L318.78,227.09 Z" fill="#475569"/>
+<line x1="319.62" y1="219.13" x2="386.88" y2="165.42" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="4,3"/>
+<path d="M383.14,163.92 L390.94,162.17 L387.51,169.40 Z" fill="#8b5cf6"/>
+<line x1="234.04" y1="355.83" x2="300.79" y2="302.52" stroke="#07948a" stroke-width="2.4"/>
+<path d="M296.58,300.83 L305.36,298.87 L301.50,307.00 Z" fill="#07948a"/>
+<line x1="234.04" y1="355.83" x2="386.85" y2="167.22" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M381.88,166.40 L390.94,162.17 L388.69,171.92 Z" fill="#dc2626"/>
+<line x1="305.4" y1="298.9" x2="390.9" y2="162.2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,3"/>
+<circle cx="305.4" cy="298.9" r="4.5" fill="#ffffff" stroke="#07948a" stroke-width="2.2"/>
+<circle cx="390.9" cy="162.2" r="4.5" fill="#dc2626"/>
+<circle cx="319.6" cy="219.1" r="3.8" fill="#475569"/>
+<rect x="78.1" y="199.6" width="157.9" height="22.0" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3"/><text x="157.0" y="214.4" font-size="11.0" fill="#475569" text-anchor="middle">旧预测 S₂k₃=(1.2,2.4)</text>
+<line x1="223.0" y1="210.6" x2="313.6" y2="217.1" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+<rect x="213.7" y="135.7" width="80.7" height="21.0" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.3"/><text x="254.0" y="150.1" font-size="11.0" fill="#8b5cf6" text-anchor="middle" font-weight="600">盲目叠 +v₃</text>
+<line x1="282.0" y1="156.2" x2="351.3" y2="188.7" stroke="#8b5cf6" stroke-width="1"/>
+<rect x="326.9" y="132.3" width="111.0" height="21.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/><text x="382.4" y="146.7" font-size="11.0" fill="#dc2626" text-anchor="middle" font-weight="600">回忆 (2.2, 3.4)</text>
+<rect x="348.5" y="233.8" width="87.8" height="22.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/><text x="392.4" y="248.8" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="600">误差 2.683!</text>
+<line x1="352.4" y1="244.8" x2="352.2" y2="230.5" stroke="#dc2626" stroke-width="1"/>
+<rect x="316.9" y="316.3" width="102.5" height="22.0" rx="6" fill="#f0fdfa" stroke="#07948a" stroke-width="1.3"/><text x="368.1" y="331.2" font-size="11.0" fill="#07948a" text-anchor="middle" font-weight="600">目标 v₃=(1,1)</text>
+<line x1="330.1" y1="317.3" x2="311.4" y2="302.9" stroke="#07948a" stroke-width="1"/>
+<rect x="492" y="80" width="440" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="492" y="80" width="440" height="34" rx="14" fill="#f1f5f9"/>
+<rect x="492" y="100" width="440" height="14" fill="#f1f5f9"/>
+<line x1="492" y1="114" x2="932" y2="114" stroke="#cbd5e1" stroke-width="1"/>
+<text x="508" y="102" font-size="14.5" font-weight="700" fill="#07948a">② DeltaNet 秩一先擦再写（零误差）</text>
+<line x1="555.4" y1="128" x2="555.4" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="555.4" y="406" font-size="11" fill="#475569" text-anchor="middle">-2</text>
+<line x1="626.7" y1="128" x2="626.7" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="626.7" y="406" font-size="11" fill="#475569" text-anchor="middle">-1</text>
+<line x1="698.0" y1="128" x2="698.0" y2="390" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="698.0" y="406" font-size="11" fill="#475569" text-anchor="middle">0</text>
+<line x1="769.4" y1="128" x2="769.4" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="769.4" y="406" font-size="11" fill="#475569" text-anchor="middle">1</text>
+<line x1="840.7" y1="128" x2="840.7" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="840.7" y="406" font-size="11" fill="#475569" text-anchor="middle">2</text>
+<line x1="912.0" y1="128" x2="912.0" y2="390" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="912.0" y="406" font-size="11" fill="#475569" text-anchor="middle">3</text>
+<line x1="534" y1="355.8" x2="912" y2="355.8" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="524" y="359.8" font-size="11" fill="#475569" text-anchor="end">0</text>
+<line x1="534" y1="298.9" x2="912" y2="298.9" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="524" y="302.9" font-size="11" fill="#475569" text-anchor="end">1</text>
+<line x1="534" y1="241.9" x2="912" y2="241.9" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="524" y="245.9" font-size="11" fill="#475569" text-anchor="end">2</text>
+<line x1="534" y1="185.0" x2="912" y2="185.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="524" y="189.0" font-size="11" fill="#475569" text-anchor="end">3</text>
+<line x1="534" y1="128.0" x2="912" y2="128.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="524" y="132.0" font-size="11" fill="#475569" text-anchor="end">4</text>
+<text x="910" y="418" font-size="11" fill="#475569" text-anchor="end">输出第 1 维</text>
+<text x="538" y="138" font-size="11" fill="#475569" text-anchor="start">输出第 2 维</text>
+<line x1="698.04" y1="355.83" x2="588.28" y2="257.21" stroke="#2563eb" stroke-width="2.6"/>
+<path d="M587.31,261.65 L583.92,253.30 L592.58,255.78 Z" fill="#2563eb"/>
+<circle cx="583.9" cy="253.3" r="6.5" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="583.9" cy="253.3" r="3.5" fill="#2563eb"/>
+<line x1="698.04" y1="355.83" x2="780.86" y2="223.54" stroke="#475569" stroke-width="2.0" stroke-dasharray="5,4"/>
+<path d="M776.83,223.36 L783.62,219.13 L782.78,227.09 Z" fill="#475569"/>
+<circle cx="783.6" cy="219.1" r="3.8" fill="#475569"/>
+<line x1="783.62" y1="219.13" x2="770.39" y2="293.11" stroke="#d97706" stroke-width="2.6" stroke-dasharray="5,3"/>
+<path d="M774.67,291.60 L769.36,298.87 L766.90,290.21 Z" fill="#d97706"/>
+<line x1="698.04" y1="355.83" x2="764.28" y2="302.93" stroke="#07948a" stroke-width="3.0"/>
+<path d="M759.60,301.05 L769.36,298.87 L765.07,307.90 Z" fill="#07948a"/>
+<circle cx="769.4" cy="298.9" r="5" fill="#07948a" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="536.5" y="159.7" width="169.1" height="22.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/><text x="621.0" y="174.6" font-size="11.0" fill="#2563eb" text-anchor="middle" font-weight="600">k₃⊥ 原封不动 (-1.6,1.8)</text>
+<line x1="611.0" y1="181.7" x2="587.9" y2="245.3" stroke="#2563eb" stroke-width="1"/>
+<rect x="731.8" y="163.7" width="157.9" height="22.0" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3"/><text x="810.7" y="178.6" font-size="11.0" fill="#475569" text-anchor="middle">旧预测 S₂k₃=(1.2,2.4)</text>
+<line x1="788.7" y1="185.7" x2="787.6" y2="214.1" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+<rect x="789.3" y="241.2" width="124.2" height="22.0" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/><text x="851.4" y="256.0" font-size="11.0" fill="#d97706" text-anchor="middle" font-weight="600">Δv₃=(-0.2,-1.4)</text>
+<line x1="803.4" y1="252.2" x2="781.5" y2="259.0" stroke="#d97706" stroke-width="1"/>
+<rect x="758.5" y="317.5" width="147.3" height="22.0" rx="6" fill="#f0fdfa" stroke="#07948a" stroke-width="1.3"/><text x="832.1" y="332.3" font-size="11.0" fill="#07948a" text-anchor="middle" font-weight="600">精准命中 (1,1)·误差=0</text>
+<line x1="776.1" y1="318.5" x2="775.4" y2="302.9" stroke="#07948a" stroke-width="1"/>
+<rect x="28" y="438" width="904" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="480" y="459" font-size="13" fill="#26364d" text-anchor="middle">Hebbian: S₃ = S₂ + v₃k₃ᵀ（不看旧账，非正交键必串台）   ｜   DeltaNet: S₃ = S₂(I − k₃k₃ᵀ) + v₃k₃ᵀ = S₂ + (v₃ − S₂k₃)k₃ᵀ（沿 k₃ 精确擦写，k₃⊥ 零扰动）</text>
+</g>
+</svg>

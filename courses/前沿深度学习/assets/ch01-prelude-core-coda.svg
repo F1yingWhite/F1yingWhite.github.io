@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="590" viewBox="0 0 1060 590" role="img" aria-labelledby="title desc">
+<title id="title">Huginn Prelude–Core–Coda 循环深度架构与 KV-Cache 布局</title>
+<desc id="desc">上半部分展示 Prelude、共享权重 Core 循环块（含 Adapter 输入注入、Sandwich-Norm、前 r-k 步 no_grad 与 .detach() 后 k 步梯度窗口）及 Coda 解码流；下半部分对比 Per-Loop 独立 KV-Cache 与 Shared Last-Step KV-Cache 内存布局与早退对齐机制。</desc>
+<rect width="1060" height="590" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="21" font-weight="700" fill="#26364d">Huginn Prelude–Core–Coda 循环架构、截断梯度边界与 KV-Cache 布局</text>
+<text x="32" y="60" font-size="13" fill="#475569">Huginn-3.5B 典型配置：d = 5280，L_P = 2，L_C = 4（共享权重 θ），L_D = 2，截断窗口 k = 8</text>
+<rect x="24" y="74" width="1012" height="292" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="42" y="98" font-size="14" font-weight="700" fill="#26364d">（上）前向循环数据流与 k-step 截断 BPTT 梯度边界</text>
+<rect x="40" y="132" width="102" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="91" y="158" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">输入序列 x</text>
+<text x="91" y="179" font-size="12" fill="#475569" text-anchor="middle">[B, S]</text>
+<rect x="172" y="122" width="124" height="82" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="234" y="150" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">Prelude P_φ</text>
+<text x="234" y="171" font-size="12" fill="#475569" text-anchor="middle">Embed + L_P = 2</text>
+<text x="234" y="191" font-size="12" font-weight="600" fill="#2563eb" text-anchor="middle">→ e_x [B, S, d]</text>
+<rect x="172" y="238" width="124" height="58" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="234" y="262" font-size="13" font-weight="700" fill="#8b5cf6" text-anchor="middle">随机初态 s₀</text>
+<text x="234" y="282" font-size="12" fill="#475569" text-anchor="middle">N(0, σ²I) [B,S,d]</text>
+<line x1="142.00" y1="163.00" x2="170.00" y2="163.00" stroke="#2563eb" stroke-width="2"/><path d="M164.09,166.75 L170.00,163.00 L164.09,159.25" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="330" y="112" width="528" height="238" rx="14" fill="#f8fafc" stroke="#07948a" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="348" y="133" font-size="13" font-weight="700" fill="#07948a">Recurrent Core（权重共享 θ，L_C = 4 层 Sandwich-Norm，随机采样总步数 r）</text>
+<path d="M296,158 L548,158 L728,158" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="303" y="145" width="38" height="20" rx="6" fill="#eff6ff"/>
+<text x="322" y="159" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">e_x</text>
+<line x1="446.00" y1="158.00" x2="446.00" y2="178.00" stroke="#2563eb" stroke-width="1.8"/><path d="M442.79,172.93 L446.00,178.00 L449.21,172.93" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="728.00" y1="158.00" x2="728.00" y2="178.00" stroke="#2563eb" stroke-width="1.8"/><path d="M724.79,172.93 L728.00,178.00 L731.21,172.93" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586" y="152" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">每步持续注入静态语义 e_x（防坍缩失忆）</text>
+<rect x="350" y="178" width="214" height="104" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<rect x="350" y="178" width="214" height="26" rx="10" fill="#e2e8f0"/>
+<text x="457" y="196" font-size="12" font-weight="700" fill="#26364d" text-anchor="middle">Phase 1: torch.no_grad()</text>
+<text x="457" y="222" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">前 max(r − k, 0) 步循环</text>
+<text x="457" y="242" font-size="11.5" fill="#475569" text-anchor="middle">Adapter([s_t; e_x]) → Core_θ</text>
+<text x="457" y="262" font-size="11.5" fill="#07948a" font-weight="600" text-anchor="middle">激活显存 = 0（纯前向推进）</text>
+<path d="M296,267 L324,267 L324,230 L348,230" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M342.09,233.75 L348.00,230.00 L342.09,226.25" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="600" y1="164" x2="600" y2="338" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4"/>
+<rect x="567" y="288" width="66" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="600" y="303" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">.detach()</text>
+<text x="600" y="328" font-size="10.5" fill="#dc2626" text-anchor="middle">切断梯度图</text>
+<line x1="564.00" y1="230.00" x2="634.00" y2="230.00" stroke="#26364d" stroke-width="2"/><path d="M628.09,233.75 L634.00,230.00 L628.09,226.25" fill="none" stroke="#26364d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="577" y="205" width="46" height="19" rx="5" fill="#f8fafc"/>
+<text x="600" y="219" font-size="11" font-weight="700" fill="#26364d" text-anchor="middle">s_{r−k}</text>
+<rect x="636" y="178" width="204" height="104" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<rect x="636" y="178" width="204" height="26" rx="10" fill="#fef3c7"/>
+<text x="738" y="196" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Phase 2: 保留计算图（BPTT）</text>
+<text x="738" y="222" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">最后 min(r, k) 步（k = 8）</text>
+<text x="738" y="242" font-size="11.5" fill="#475569" text-anchor="middle">Sandwich-Norm: Pre+Post RMS</text>
+<text x="738" y="262" font-size="11.5" font-weight="600" fill="#d97706" text-anchor="middle">显存封顶 O(k·L_C) · 误差 ~γ^k</text>
+<path d="M518,282 L518,300 L396,300 L396,284" fill="none" stroke="#475569" stroke-width="1.6"/>
+<path d="M399.21,289.07 L396.00,284.00 L392.79,289.07" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="457" y="317" font-size="11" fill="#475569" text-anchor="middle">s_{t+1} → s_t 循环回送</text>
+<path d="M798,282 L798,300 L678,300 L678,284" fill="none" stroke="#d97706" stroke-width="1.8"/>
+<path d="M681.21,289.07 L678.00,284.00 L674.79,289.07" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="738" y="317" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">反传梯度沿最后 k 步回流</text>
+<rect x="892" y="182" width="128" height="96" rx="12" fill="#f0fdfa" stroke="#07948a" stroke-width="2"/>
+<text x="956" y="209" font-size="15" font-weight="700" fill="#07948a" text-anchor="middle">Coda C_ψ</text>
+<text x="956" y="230" font-size="12" fill="#475569" text-anchor="middle">L_D = 2 + LM Head</text>
+<text x="956" y="250" font-size="12" font-weight="600" fill="#07948a" text-anchor="middle">logits [B, S, V]</text>
+<text x="956" y="269" font-size="11" fill="#475569" text-anchor="middle">V = 65,536</text>
+<line x1="840.00" y1="230.00" x2="890.00" y2="230.00" stroke="#07948a" stroke-width="2.2"/><path d="M884.09,233.75 L890.00,230.00 L884.09,226.25" fill="none" stroke="#07948a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="866" y="220" font-size="12" font-weight="700" fill="#07948a" text-anchor="middle">s_r</text>
+<rect x="40" y="312" width="256" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="168" y="329" font-size="11.5" font-weight="700" fill="#26364d" text-anchor="middle">单步更新公式</text>
+<text x="168" y="345" font-size="11" fill="#475569" text-anchor="middle">u=Adapter([s_t;e_x]) → RMS(u+Block(RMS(u)))</text>
+<rect x="24" y="382" width="496" height="188" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<text x="42" y="407" font-size="14" font-weight="700" fill="#b45309">（左下）Per-Loop 独立 KV-Cache：[B, T, L_C, n_kv, S, d_h]</text>
+<text x="42" y="426" font-size="12" fill="#475569">每个循环深度 t 维护独立槽位（T× 显存）；动态早退会打破跨步因果对齐</text>
+<text x="56" y="454" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">步 t</text>
+<text x="132" y="454" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">tok 1 (早退t=2)</text>
+<text x="238" y="454" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">tok 2 (满跑t=4)</text>
+<text x="344" y="454" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">tok 3 (早退t=3)</text>
+<text x="450" y="454" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">tok 4 (解码中)</text>
+<text x="56" y="477" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">t=1</text>
+<rect x="90" y="463" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="132" y="476" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₁,1</text>
+<rect x="196" y="463" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="238" y="476" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₂,1</text>
+<rect x="302" y="463" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="344" y="476" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₃,1</text>
+<rect x="408" y="463" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="450" y="476" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₄,1</text>
+<text x="56" y="501" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">t=2</text>
+<rect x="90" y="487" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="132" y="500" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₁,2</text>
+<rect x="196" y="487" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="238" y="500" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₂,2</text>
+<rect x="302" y="487" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="344" y="500" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₃,2</text>
+<rect x="408" y="487" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="450" y="500" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₄,2</text>
+<text x="56" y="525" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">t=3</text>
+<rect x="90" y="511" width="84" height="19" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="132" y="524" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">广播 KV₁,₂</text>
+<rect x="196" y="511" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="238" y="524" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₂,3</text>
+<rect x="302" y="511" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="344" y="524" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₃,3</text>
+<rect x="408" y="511" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="450" y="524" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₄,3</text>
+<text x="56" y="549" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">t=4</text>
+<rect x="90" y="535" width="84" height="19" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="132" y="548" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">广播 KV₁,₂</text>
+<rect x="196" y="535" width="84" height="19" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="238" y="548" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">KV₂,4</text>
+<rect x="302" y="535" width="84" height="19" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="344" y="548" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">广播 KV₃,₃</text>
+<rect x="408" y="535" width="84" height="19" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="450" y="548" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">读 t=4 整行</text>
+<rect x="540" y="382" width="496" height="188" rx="14" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+<text x="558" y="407" font-size="14" font-weight="700" fill="#07948a">（右下）Shared Last-Step KV-Cache：[B, L_C, n_kv, S, d_h]</text>
+<text x="558" y="426" font-size="12" fill="#475569">仅写入每个 token 收敛后的末步 KV（省 T× 显存），任意早退步数天然对齐</text>
+<rect x="558" y="450" width="460" height="54" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.5"/>
+<text x="572" y="481" font-size="11.5" font-weight="700" fill="#07948a">共享槽</text>
+<rect x="626" y="460" width="84" height="34" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.5"/>
+<text x="668" y="476" font-size="11" font-weight="700" fill="#07948a" text-anchor="middle">tok 1 末态</text>
+<text x="668" y="490" font-size="10" fill="#475569" text-anchor="middle">KV₁(t=2)</text>
+<rect x="720" y="460" width="84" height="34" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.5"/>
+<text x="762" y="476" font-size="11" font-weight="700" fill="#07948a" text-anchor="middle">tok 2 末态</text>
+<text x="762" y="490" font-size="10" fill="#475569" text-anchor="middle">KV₂(t=4)</text>
+<rect x="814" y="460" width="84" height="34" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.5"/>
+<text x="856" y="476" font-size="11" font-weight="700" fill="#07948a" text-anchor="middle">tok 3 末态</text>
+<text x="856" y="490" font-size="10" fill="#475569" text-anchor="middle">KV₃(t=3)</text>
+<rect x="908" y="460" width="96" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="956" y="476" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">tok 4 循环中</text>
+<text x="956" y="490" font-size="10" fill="#2563eb" text-anchor="middle">t=1..T 全读此行</text>
+<rect x="558" y="514" width="460" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="572" y="532" font-size="11.5" font-weight="700" fill="#26364d">关键权衡（训练–推理分布漂移）：</text>
+<text x="572" y="549" font-size="11" fill="#475569">训练并行看同层 s_t，推理共享看末态 s_T；因压缩收敛 s_t≈s_T，Huginn 实测几乎无损。</text>
+</g></svg>

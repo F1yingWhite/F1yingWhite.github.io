@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">离策略前向 KL 与在策略反向 KL 上下文蒸馏流水线对比</title>
+<desc id="desc">双泳道流程图：上方展示离策略前向 KL（SFT）由教师带上下文采样导致暴露偏差与概率摊平；下方展示在策略反向 KL 与 GKD 上下文蒸馏由学生无上下文自回归采样，再由带上下文的教师对齐打分，分别导出全词表 GKD 与采样词 RL/MiniLLM 两种训练路径。</desc>
+<rect width="960" height="500" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="28" y="36" font-size="20" font-weight="700" fill="#26364d">离策略前向 KL (SFT) vs 在策略反向 KL / GKD 上下文蒸馏</text>
+<text x="28" y="58" font-size="13" fill="#475569">目标：把长上下文 c 的规则压缩进不看 c 的学生模型 q_θ(y|x)，对比两类投影的采样轨迹与梯度机制</text>
+<rect x="24" y="74" width="912" height="134" rx="14" fill="#ffffff" stroke="#fecaca" stroke-width="1.6"/>
+<rect x="24" y="74" width="8" height="134" rx="4" fill="#dc2626"/>
+<text x="46" y="99" font-size="14.5" font-weight="700" fill="#dc2626">路径一：离策略前向 KL（SFT / SeqKD · m-投影）</text>
+<rect x="46" y="114" width="178" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="135.0" y="137" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">教师带上下文 [x, c]</text>
+<text x="135.0" y="158" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">p_T(· | x, c)</text>
+<text x="135.0" y="177" font-size="11" fill="#475569" text-anchor="middle">看完整系统规则与示例</text>
+<rect x="258" y="114" width="186" height="76" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+<text x="351.0" y="137" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">离策略教师采样</text>
+<text x="351.0" y="158" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">y ~ p_T(· | x, c)</text>
+<text x="351.0" y="177" font-size="11" fill="#475569" text-anchor="middle">前缀 y_&lt;t 永远来自教师</text>
+<rect x="478" y="114" width="212" height="76" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="584.0" y="137" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">学生拟合教师交叉熵</text>
+<text x="584.0" y="158" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">min D_KL(p_T ‖ q_θ)</text>
+<text x="584.0" y="177" font-size="11" fill="#475569" text-anchor="middle">∇_z = q_k - p_k (温和摊平)</text>
+<rect x="724" y="114" width="196" height="76" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+<text x="822.0" y="137" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">两大固有隐患</text>
+<text x="822.0" y="158" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">① 暴露偏差 (前缀失配)</text>
+<text x="822.0" y="177" font-size="11" fill="#475569" text-anchor="middle">② 概率摊平 (低谷幻觉)</text>
+<line x1="224.00" y1="152.00" x2="254.50" y2="152.00" stroke="#64748b" stroke-width="2.0"/><path d="M247.50,156.42 L256.00,152.00 L247.50,147.58" fill="none" stroke="#64748b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="444.00" y1="152.00" x2="474.50" y2="152.00" stroke="#64748b" stroke-width="2.0"/><path d="M467.50,156.42 L476.00,152.00 L467.50,147.58" fill="none" stroke="#64748b" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="690.00" y1="152.00" x2="720.50" y2="152.00" stroke="#dc2626" stroke-width="2.0"/><path d="M713.50,156.42 L722.00,152.00 L713.50,147.58" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="224" width="912" height="254" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+<rect x="24" y="224" width="8" height="254" rx="4" fill="#07948a"/>
+<text x="46" y="249" font-size="14.5" font-weight="700" fill="#07948a">路径二：在策略反向 KL / GKD 上下文蒸馏（e-投影 · 根除暴露偏差）</text>
+<rect x="46" y="284" width="180" height="106" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="2"/>
+<text x="136" y="308" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">1. 学生在策略采样</text>
+<text x="136" y="330" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">仅输入 x (不含 c)</text>
+<text x="136" y="352" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">y ~ sg(q_θ(· | x))</text>
+<rect x="76" y="362" width="120" height="20" rx="10" fill="#ccfbf1"/>
+<text x="136" y="376" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">无梯度 rollout 消暴露偏差</text>
+<path d="M226,337 L248,337 L248,298 L266,298" fill="none" stroke="#2563eb" stroke-width="2"/>
+<path d="M260.00,302.16 L268.00,298.00 L260.00,293.84" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M226,337 L248,337 L248,382 L266,382" fill="none" stroke="#07948a" stroke-width="2"/>
+<path d="M260.00,386.16 L268.00,382.00 L260.00,377.84" fill="none" stroke="#07948a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="264" width="218" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"/>
+<text x="379" y="286" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">2a. 教师前向打分 (冻结 no_grad)</text>
+<text x="379" y="306" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="middle">输入 [x, c, y] → p_T(· | x, c, y_&lt;t)</text>
+<text x="379" y="324" font-size="10.5" fill="#475569" text-anchor="middle">按上下文 c 审判学生的每一步</text>
+<rect x="270" y="348" width="218" height="70" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+<text x="379" y="370" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">2b. 学生前向求导 (带梯度)</text>
+<text x="379" y="390" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="middle">输入 [x, y] → q_θ(· | x, y_&lt;t)</text>
+<text x="379" y="408" font-size="10.5" fill="#475569" text-anchor="middle">对同一条自产前缀 y_&lt;t 计算分布</text>
+<path d="M488,299 L510,299 L510,340 L526,340" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M488,383 L510,383 L510,340 L526,340" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M520.00,344.16 L528.00,340.00 L520.00,335.84" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="530" y="294" width="128" height="92" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="594" y="318" font-size="12.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">3. 位置 t 对齐</text>
+<text x="594" y="338" font-size="11" fill="#26364d" text-anchor="middle">切除提示词前缀</text>
+<text x="594" y="356" font-size="10.5" fill="#475569" text-anchor="middle">师: L_x+L_c+t-1</text>
+<text x="594" y="373" font-size="10.5" fill="#475569" text-anchor="middle">生: L_x+t-1</text>
+<path d="M658,340 L676,340 L676,299 L692,299" fill="none" stroke="#2563eb" stroke-width="2"/>
+<path d="M686.00,303.16 L694.00,299.00 L686.00,294.84" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M658,340 L676,340 L676,383 L692,383" fill="none" stroke="#d97706" stroke-width="2"/>
+<path d="M686.00,387.16 L694.00,383.00 L686.00,378.84" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="696" y="264" width="224" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="808" y="285" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">4a. 全词表 GKD / Skew-KL</text>
+<text x="808" y="305" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="middle">∑_t D_KL(q_θ ‖ p_T) 或 JSD_β</text>
+<text x="808" y="324" font-size="10.5" fill="#475569" text-anchor="middle">精确词表求和·零采样方差</text>
+<rect x="696" y="348" width="224" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+<text x="808" y="369" font-size="12.5" font-weight="700" fill="#d97706" text-anchor="middle">4b. 采样词 RL / MiniLLM</text>
+<text x="808" y="389" font-size="11.5" font-weight="600" fill="#26364d" text-anchor="middle">r_k = log p_T(y_k) - log q_θ(y_k)</text>
+<text x="808" y="408" font-size="10.5" fill="#475569" text-anchor="middle">仅需采样词 logp · 支持 150k 词表/API</text>
+<rect x="46" y="432" width="874" height="34" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="483" y="454" font-size="12" font-weight="600" fill="#0f766e" text-anchor="middle">关键洞察：反向 KL 梯度 q_k[(log q_k - log p_k) - D_KL] 自带词表基线，对违背 c 的词元 (p_k→0) 施以重锤零强制；配 Skew-KL 可控上限防坍塌</text>
+</g></svg>

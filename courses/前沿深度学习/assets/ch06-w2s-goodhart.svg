@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="474" viewBox="0 0 1040 474" role="img" aria-labelledby="title desc">
+  <title id="title">弱到强泛化正交投影几何与定量 Goodhart 赢家诅咒</title>
+  <desc id="desc">双面板图：左面板展示强预训练表征子空间 H_strong 通过正交投影自动滤除弱老师正交噪声 e_perp（PGR=96.2%）；右面板展示零真实收益下 K 次搜索的期望虚假涨幅、Cramer-Chernoff 上界及盲测留出集 K=1 重置。</desc>
+  <rect width="1040" height="474" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="28" y="36" font-size="20" font-weight="700" fill="#26364d">弱到强泛化的正交投影几何与定量 Goodhart 赢家诅咒</text>
+    <text x="28" y="57" font-size="13" fill="#475569">左：低维表征子空间自动滤除正交弱噪声（‖e‖² = 1.04 → 0.04）｜ 右：零真实收益下 K 次挑优的虚假涨幅与盲测留出集重置</text>
+    <rect x="28" y="72" width="472" height="376" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="44" y="98" font-size="15" font-weight="700" fill="#26364d">A. 弱到强正交投影几何（L² 空间）</text>
+    <polygon points="54,309 462,309 476,333 68,333" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-opacity="0.30" stroke-width="1.2"/>
+    <line x1="64" y1="320" x2="466" y2="320" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="470" y="302" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="end">表征子空间 H_strong</text>
+    <polyline points="241,320 241,307 254,307" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <line x1="120" y1="320" x2="247" y2="320" stroke="#8b5cf6" stroke-width="3.2"/>
+    <path d="M240.07,324.00 L247.00,320.00 L240.07,316.00" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="184.0" y="349" font-size="11.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">e∥（残留误差）</text>
+    <text x="184.0" y="365" font-size="11" fill="#475569" text-anchor="middle">‖e∥‖² = 0.04</text>
+    <line x1="254" y1="313" x2="254" y2="167" stroke="#07948a" stroke-width="2.4" stroke-dasharray="6,4"/>
+    <path d="M250.00,306.07 L254.00,313.00 L258.00,306.07" fill="none" stroke="#07948a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="264" y="226.0" font-size="11.5" font-weight="700" fill="#07948a">正交投影 Π_H</text>
+    <text x="264" y="243.0" font-size="11" font-weight="600" fill="#07948a">自动滤除 e⊥</text>
+    <text x="264" y="259.0" font-size="10.5" fill="#475569">‖e⊥‖² = 1.00</text>
+    <line x1="118" y1="315" x2="249" y2="166" stroke="#dc2626" stroke-width="2.4"/>
+    <path d="M247.44,173.85 L249.00,166.00 L241.43,168.57" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170.0" y="226.0" font-size="12" font-weight="700" fill="#dc2626" text-anchor="end">弱老师误差 e</text>
+    <text x="170.0" y="243.0" font-size="11" fill="#475569" text-anchor="end">‖e‖² = 1.04</text>
+    <path d="M262,313 C400,292 400,192 263,164" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M270.17,161.80 L263.00,164.00 L268.49,169.11" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="390" y="226.0" font-size="11" font-weight="700" fill="#d97706" text-anchor="start">全参无正则</text>
+    <text x="390" y="243.0" font-size="11" fill="#d97706" text-anchor="start">背诵弱错题</text>
+    <text x="390" y="259.0" font-size="10.5" fill="#475569" text-anchor="start">PGR → 0%</text>
+    <circle cx="114" cy="320" r="6" fill="#07948a" stroke="#ffffff" stroke-width="2"/>
+    <text x="100" y="304" font-size="12" font-weight="700" fill="#07948a" text-anchor="middle">真实概念 f*</text>
+    <circle cx="254" cy="320" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+    <text x="268" y="350" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">f_w2s = f* + e∥</text>
+    <text x="268" y="366" font-size="10.5" fill="#475569" text-anchor="start">（强学生最优投影）</text>
+    <circle cx="254" cy="160" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+    <text x="266" y="147" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">弱老师标签 f_weak = f* + e∥ + e⊥</text>
+    <rect x="48" y="398" width="432" height="36" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="264.0" y="421" font-size="12" font-weight="700" fill="#26364d" text-anchor="middle">勾股消错：PGR_MSE = ‖e⊥‖² / (‖e∥‖² + ‖e⊥‖²) = 1.00 / 1.04 = 96.2%</text>
+    <rect x="524" y="72" width="488" height="376" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="540" y="98" font-size="15" font-weight="700" fill="#26364d">B. 定量 Goodhart 赢家诅咒（Δ_true = 0，σ = 1.0%）</text>
+    <line x1="582" y1="372.0" x2="978" y2="372.0" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="574" y="376.0" font-size="11" fill="#475569" text-anchor="end">+0.0%</text>
+    <line x1="582" y1="315.8" x2="978" y2="315.8" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="574" y="319.8" font-size="11" fill="#475569" text-anchor="end">+1.0%</text>
+    <line x1="582" y1="259.6" x2="978" y2="259.6" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="574" y="263.6" font-size="11" fill="#475569" text-anchor="end">+2.0%</text>
+    <line x1="582" y1="203.4" x2="978" y2="203.4" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="574" y="207.4" font-size="11" fill="#475569" text-anchor="end">+3.0%</text>
+    <line x1="582" y1="147.2" x2="978" y2="147.2" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="574" y="151.2" font-size="11" fill="#475569" text-anchor="end">+4.0%</text>
+    <line x1="582.0" y1="136" x2="582.0" y2="372" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="582.0" y="390" font-size="11" fill="#475569" text-anchor="middle">1</text>
+    <line x1="714.0" y1="136" x2="714.0" y2="372" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="714.0" y="390" font-size="11" fill="#475569" text-anchor="middle">10</text>
+    <line x1="846.0" y1="136" x2="846.0" y2="372" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="846.0" y="390" font-size="11" fill="#475569" text-anchor="middle">100</text>
+    <line x1="978.0" y1="136" x2="978.0" y2="372" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="978.0" y="390" font-size="11" fill="#475569" text-anchor="middle">1000</text>
+    <line x1="582" y1="372" x2="978" y2="372" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="582" y1="136" x2="582" y2="372" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="780.0" y="410" font-size="12" font-weight="600" fill="#26364d" text-anchor="middle">验证集候选搜索次数 K（对数刻度）</text>
+    <text x="578" y="124" font-size="11" font-weight="600" fill="#26364d" text-anchor="start">虚假“最佳涨幅” E[Δ̂_max]</text>
+    <polygon points="582.0,372.0 605.2,321.4 621.7,305.8 645.0,288.7 674.3,271.2 693.6,261.1 714.0,251.4 737.2,241.2 753.7,234.5 777.0,225.4 806.3,214.8 825.6,208.2 846.0,201.5 869.2,194.1 885.7,189.1 909.0,182.2 938.3,173.9 957.6,168.6 978.0,163.1 978.0,189.9 957.6,195.7 938.3,201.4 909.0,210.3 885.7,217.7 869.2,223.1 846.0,231.1 825.6,238.4 806.3,245.6 777.0,257.2 753.7,267.1 737.2,274.5 714.0,285.5 693.6,296.0 674.3,306.7 645.0,324.4 621.7,340.3 605.2,356.1 582.0,372.0" fill="#dc2626" fill-opacity="0.06"/>
+    <path d="M582.00,372.00 L605.24,321.40 L621.74,305.84 L644.98,288.71 L674.26,271.19 L693.55,261.15 L714.00,251.42 L737.24,241.23 L753.74,234.46 L776.98,225.45 L806.26,214.83 L825.55,208.21 L846.00,201.47 L869.24,194.12 L885.74,189.09 L908.98,182.22 L938.26,173.90 L957.55,168.61 L978.00,163.14" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <path d="M582.00,372.00 L605.24,356.15 L621.74,340.30 L644.98,324.45 L674.26,306.65 L693.55,296.02 L714.00,285.54 L737.24,274.46 L753.74,267.07 L776.98,257.22 L806.26,245.62 L825.55,238.42 L846.00,231.10 L869.24,223.14 L885.74,217.70 L908.98,210.30 L938.26,201.37 L957.55,195.70 L978.00,189.86" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+    <circle cx="582.0" cy="372.0" r="5.5" fill="#07948a" stroke="#ffffff" stroke-width="2"/>
+    <path d="M842.0,237.1 Q787.4,367.5 591.0,369.0" fill="none" stroke="#07948a" stroke-width="2.4"/>
+    <path d="M598.30,364.65 L591.00,369.00 L598.42,373.15" fill="none" stroke="#07948a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="714.0" cy="285.5" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="718.0" y="307.5" font-size="11" font-weight="600" fill="#2563eb">K=10: +1.54%</text>
+    <circle cx="846.0" cy="231.1" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="856.0" y="251.1" font-size="11" font-weight="700" fill="#2563eb">K=100: +2.51%</text>
+    <circle cx="978.0" cy="189.9" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="974.0" y="231.9" font-size="11" font-weight="700" fill="#2563eb" text-anchor="end">K=1000: +3.24%</text>
+    <circle cx="978.0" cy="163.1" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="974.0" y="153.1" font-size="11" font-weight="700" fill="#dc2626" text-anchor="end">上界 σ√(2 ln K) = +3.72%</text>
+    <rect x="773.0" y="314.7" width="194" height="44" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="783.0" y="331.7" font-size="11" font-weight="700" fill="#07948a">Blind Holdout 盲测重置（K → 1）</text>
+    <text x="783.0" y="348.7" font-size="10.5" fill="#475569">单次揭榜消除全部极值选择偏差</text>
+    <line x1="548" y1="432" x2="570" y2="432" stroke="#2563eb" stroke-width="2.8"/>
+    <text x="576" y="436" font-size="11" fill="#26364d">精确期望 E[max Δ̂ₖ]</text>
+    <line x1="708" y1="432" x2="730" y2="432" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <text x="736" y="436" font-size="11" fill="#26364d">极值上界 σ√(2 ln K)</text>
+    <circle cx="868" cy="432" r="4.5" fill="#07948a"/>
+    <text x="878" y="436" font-size="11" fill="#26364d">盲测重置 K=1</text>
+  </g>
+</svg>

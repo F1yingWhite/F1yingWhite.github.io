@@ -422,7 +422,7 @@
       "file": "数学/学习导航.md",
       "source": "数学/00-数学学习导航.md",
       "published": "2026-11-03",
-      "sha256": "b365cbd8c8c5783444d6b088bca9d03b21e69c427ccdc8477228210de5174723",
+      "sha256": "b8f83dc42ffc60194af4294a37154f345b3058b060e83cda28fab1c2c0d291ae",
       "legacy": false
     },
     "note:876462f9-53c4-5c25-8ebe-e19c8751bb56": {
@@ -926,7 +926,7 @@
       "file": "数学/优化与强化学习/00-学习路线与直觉地图.md",
       "source": "数学/优化与强化学习/00-学习路线与直觉地图.md",
       "published": "2026-12-05",
-      "sha256": "57d5b91b5a0fe9141689686f708c0c6e84f7514e1e62f1ef037c3b667f56def7",
+      "sha256": "3a3b42a1141f5c9289e14284c2fcdee7d1a56a671bb99eedf2779c70b2326321",
       "legacy": false
     },
     "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0001": {
@@ -934,7 +934,103 @@
       "file": "数学/优化与强化学习/01-Bregman-散度、镜像下降与-KL-正则策略优化.md",
       "source": "数学/优化与强化学习/01-Bregman 散度、镜像下降与 KL 正则策略优化.md",
       "published": "2026-12-05",
-      "sha256": "9234233581c08d589d4016e1cbbb1a99a226b4ad0de18a90dab173f1447f3b21",
+      "sha256": "ba300b535a8c58b870c2a201823e2ac0585ac75365d642327324fb10e6f47a7d",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0000": {
+      "slug": "前沿深度学习/00-学习路线与直觉地图",
+      "file": "前沿深度学习/00-学习路线与直觉地图.md",
+      "source": "前沿深度学习/00-学习路线与直觉地图.md",
+      "published": "2026-12-05",
+      "sha256": "d9fdf1e82aa775286ec53325b2632e9843a8cc199d7ced4a740d2b56a1691555",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0001": {
+      "slug": "前沿深度学习/01-Looped-Transformer、循环深度与潜空间推理",
+      "file": "前沿深度学习/01-Looped-Transformer、循环深度与潜空间推理.md",
+      "source": "前沿深度学习/01-Looped Transformer、循环深度与潜空间推理.md",
+      "published": "2026-12-05",
+      "sha256": "6cea229b283bd7708df3b72ce8546d2633cbe434d96f09daaed37eec688c6d87",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0002": {
+      "slug": "前沿深度学习/02-Test-Time-Training、快权重与在线记忆架构",
+      "file": "前沿深度学习/02-Test-Time-Training、快权重与在线记忆架构.md",
+      "source": "前沿深度学习/02-Test-Time Training、快权重与在线记忆架构.md",
+      "published": "2026-12-05",
+      "sha256": "c2c092f8b2e934d216119a2cb09f98fa7105d9e02648a43c8c84145dc57c091e",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0003": {
+      "slug": "前沿深度学习/03-前沿大模型架构、稀疏-MoE-与高效注意力系统",
+      "file": "前沿深度学习/03-前沿大模型架构、稀疏-MoE-与高效注意力系统.md",
+      "source": "前沿深度学习/03-前沿大模型架构、稀疏 MoE 与高效注意力系统.md",
+      "published": "2026-12-05",
+      "sha256": "f984bf8441671963175d0d93f96b519631df3cf742dfffa00105ed50a9ea1330",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0004": {
+      "slug": "前沿深度学习/04-前沿推理、RLVR-与测试时算力扩展",
+      "file": "前沿深度学习/04-前沿推理、RLVR-与测试时算力扩展.md",
+      "source": "前沿深度学习/04-前沿推理、RLVR 与测试时算力扩展.md",
+      "published": "2026-12-05",
+      "sha256": "894368b0f9178252f025697d8729b05d48084072789166087803f9df331065a8",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0005": {
+      "slug": "前沿深度学习/05-智能体系统、Harness-工程与上下文动力学",
+      "file": "前沿深度学习/05-智能体系统、Harness-工程与上下文动力学.md",
+      "source": "前沿深度学习/05-智能体系统、Harness 工程与上下文动力学.md",
+      "published": "2026-12-05",
+      "sha256": "759675f5c02b3ec2cc7103afc144b8df986987844b9f1acc1a546a7cb876a3db",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0006": {
+      "slug": "前沿深度学习/06-递归自我改进（RSI）、自博弈与协同进化系统",
+      "file": "前沿深度学习/06-递归自我改进（RSI）、自博弈与协同进化系统.md",
+      "source": "前沿深度学习/06-递归自我改进（RSI）、自博弈与协同进化系统.md",
+      "published": "2026-12-05",
+      "sha256": "0c9165d9faeac90dfe4db2d22ea868593cf931ad1c02e688084955699d9319b7",
+      "legacy": false
+    },
+    "note:f2026a00-7c1e-5b9d-8a01-3e4f5a6b0007": {
+      "slug": "前沿深度学习/07-GPU-架构、算子优化与大规模分布式训练系统",
+      "file": "前沿深度学习/07-GPU-架构、算子优化与大规模分布式训练系统.md",
+      "source": "前沿深度学习/07-GPU 架构、算子优化与大规模分布式训练系统.md",
+      "published": "2026-12-05",
+      "sha256": "6d16493956184873cb1f58ff021210b3e34e653ce6b32d99ce40721b7e4d9729",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0002": {
+      "slug": "数学/优化与强化学习/02-策略梯度、重要性采样与控制变量方差缩减",
+      "file": "数学/优化与强化学习/02-策略梯度、重要性采样与控制变量方差缩减.md",
+      "source": "数学/优化与强化学习/02-策略梯度、重要性采样与控制变量方差缩减.md",
+      "published": "2026-12-05",
+      "sha256": "64458f82525cb66c1e40e710252e9ec50f14fb30d3f7a3b2da97f778ef84c9a6",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0003": {
+      "slug": "数学/优化与强化学习/03-鞅、停时、持续-PAC-泛化界与次模探索",
+      "file": "数学/优化与强化学习/03-鞅、停时、持续-PAC-泛化界与次模探索.md",
+      "source": "数学/优化与强化学习/03-鞅、停时、持续 PAC 泛化界与次模探索.md",
+      "published": "2026-12-05",
+      "sha256": "1075140dafab1f14b92e359b6c428bbb2e401ed37f02222ade8f9d7942a18c7c",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0004": {
+      "slug": "数学/优化与强化学习/04-双层优化、Stackelberg-博弈与协同进化动力学",
+      "file": "数学/优化与强化学习/04-双层优化、Stackelberg-博弈与协同进化动力学.md",
+      "source": "数学/优化与强化学习/04-双层优化、Stackelberg 博弈与协同进化动力学.md",
+      "published": "2026-12-05",
+      "sha256": "956376e90c3e53ce7737436ab168689db4b3f5226b0c15d490da8451dd76f19f",
+      "legacy": false
+    },
+    "note:c4a9e3b2-7d18-5f04-8b21-9e6a4c2d0005": {
+      "slug": "数学/优化与强化学习/05-信息几何、f-散度与上下文蒸馏投影",
+      "file": "数学/优化与强化学习/05-信息几何、f-散度与上下文蒸馏投影.md",
+      "source": "数学/优化与强化学习/05-信息几何、f-散度与上下文蒸馏投影.md",
+      "published": "2026-12-05",
+      "sha256": "2564d3321c40c256bd82c527798a79bf24ffec13e80d074091e8db0de41fb3a1",
       "legacy": false
     }
   }

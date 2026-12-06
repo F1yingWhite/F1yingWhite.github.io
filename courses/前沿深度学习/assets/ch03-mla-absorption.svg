@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="670" viewBox="0 0 1120 670" role="img" aria-labelledby="title desc">
+  <title id="title">DeepSeek-V3 MLA：Prefill 解压模式与 Decode 矩阵吸收模式对比</title>
+  <desc id="desc">展示 DeepSeek-V3 多头潜在注意力（MLA）的完整张量形状流：上方为共享低秩投影与 576 维 KV 缓存，左下为 Prefill 解压模式，右下为 Decode 矩阵吸收模式，以及算力临界点 S_q*=171。</desc>
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#07948a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="670" rx="18" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <!-- Header -->
+    <text x="28" y="38" font-size="22" font-weight="700" fill="#26364d">DeepSeek-V3 MLA：Prefill 解压模式 vs Decode 矩阵吸收模式</text>
+    <text x="28" y="61" font-size="13" fill="#475569">配置：d = 7168，n_h = 128，d_c = 512，d_c' = 1536，d_h^nope = 128，d_h^rope = 64，d_v = 128  |  缩放系数 = m² / √192（YaRN s=40 时 m ≈ 1.369）</text>
+
+    <!-- Top Shared Banner: Input & Compressed KV Cache -->
+    <rect x="24" y="76" width="1072" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- Input Box -->
+    <rect x="40" y="88" width="184" height="48" rx="9" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="132" y="109" font-size="13.5" font-weight="700" fill="#26364d" text-anchor="middle">输入隐状态 h_t</text>
+    <text x="132" y="127" font-size="12" fill="#475569" text-anchor="middle">[B, S, 7168]</text>
+
+    <!-- Arrows from Input -->
+    <line x1="224" y1="103" x2="274" y2="103" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <line x1="224" y1="122" x2="274" y2="122" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+    <!-- Q Low-Rank -->
+    <rect x="278" y="88" width="248" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="402" y="109" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">Q 低秩压缩 c^Q = Norm(W^DQ h)</text>
+    <text x="402" y="127" font-size="12" fill="#475569" text-anchor="middle">[B, S, 1536]（省训练激活显存）</text>
+
+    <!-- KV Cache Box -->
+    <rect x="556" y="88" width="522" height="48" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="817" y="109" font-size="13.5" font-weight="700" fill="#d97706" text-anchor="middle">HBM 唯一常驻缓存：[ c^KV ; k^R ] = [ Norm(W^DKV h) ; RoPE(W^KR h) ]</text>
+    <text x="817" y="127" font-size="11" fill="#475569" text-anchor="middle">[B, S_kv, 576]（单头共享；相比 128 头 MHA 省 98.24% 显存，128K 仅占 8.58 GiB）</text>
+
+    <!-- ==================== LEFT PANEL: PREFILL ==================== -->
+    <rect x="24" y="164" width="524" height="444" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="24" y="164" width="524" height="38" rx="14" fill="#eff6ff"/>
+    <rect x="24" y="188" width="524" height="14" fill="#eff6ff"/>
+    <line x1="24" y1="202" x2="548" y2="202" stroke="#bfdbfe" stroke-width="1.2"/>
+    <text x="42" y="189" font-size="15" font-weight="700" fill="#2563eb">左路：Prefill 解压模式（S_q = S_kv = S &gt; 171）</text>
+
+    <!-- Prefill Step 1: Two columns Q and KV -->
+    <rect x="42" y="216" width="234" height="74" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="159" y="236" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">1a. 展开查询 Q（内容 + RoPE）</text>
+    <text x="159" y="256" font-size="11.5" fill="#26364d" text-anchor="middle">q^C = W^UQ c^Q → [B, 128, S, 128]</text>
+    <text x="159" y="274" font-size="11.5" fill="#8b5cf6" text-anchor="middle">q^R = RoPE(W^QR c^Q) → [B, 128, S, 64]</text>
+
+    <rect x="294" y="216" width="236" height="74" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="412" y="236" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">1b. 显式解压历史 K^C, V^C</text>
+    <text x="412" y="256" font-size="11.5" fill="#26364d" text-anchor="middle">k^C = W^UK c^KV → [B, 128, S, 128]</text>
+    <text x="412" y="274" font-size="11.5" fill="#26364d" text-anchor="middle">v^C = W^UV c^KV → [B, 128, S, 128]</text>
+
+    <!-- Arrows down to Step 2 -->
+    <line x1="159" y1="290" x2="159" y2="318" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <line x1="412" y1="290" x2="412" y2="318" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+    <!-- Prefill Step 2: Concat -->
+    <rect x="42" y="322" width="488" height="54" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="286" y="344" font-size="13" font-weight="700" fill="#8b5cf6" text-anchor="middle">2. 拼接解耦通道（k^R 广播至 128 头）</text>
+    <text x="286" y="364" font-size="12" fill="#26364d" text-anchor="middle">Q = [q^C ; q^R] : [B, 128, S, 192]      K = [k^C ; k^R] : [B, 128, S, 192]</text>
+
+    <line x1="286" y1="376" x2="286" y2="402" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+    <!-- Prefill Step 3: FlashAttention -->
+    <rect x="42" y="406" width="488" height="68" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="286" y="427" font-size="13.5" font-weight="700" fill="#2563eb" text-anchor="middle">3. 标准 FlashAttention（低维 192 / 128 算力最优）</text>
+    <text x="286" y="447" font-size="12" fill="#26364d" text-anchor="middle">P = Softmax( Q K^T · scale ) : [B, 128, S, S]</text>
+    <text x="286" y="465" font-size="12" fill="#26364d" text-anchor="middle">O = P V^C : [B, 128, S, 128]  （比吸收模式省 4× 内容注意力 FLOPs）</text>
+
+    <line x1="286" y1="474" x2="286" y2="498" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+    <!-- Prefill Step 4: Output Proj -->
+    <rect x="116" y="502" width="340" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="286" y="522" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">4. 输出投影：W^O · reshape(O)</text>
+    <text x="286" y="539" font-size="11.5" fill="#475569" text-anchor="middle">[B, S, 16384] → [B, S, 7168]</text>
+
+    <!-- Prefill Metric Pill -->
+    <rect x="42" y="558" width="488" height="36" rx="8" fill="#dbeafe"/>
+    <text x="286" y="581" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">Prefill 4K 实算：1.24 TFLOPs（吸收模式会暴涨至 4.54 TFLOPs，慢 3.67×）</text>
+
+    <!-- ==================== RIGHT PANEL: ABSORBED DECODE ==================== -->
+    <rect x="572" y="164" width="524" height="444" rx="14" fill="#ffffff" stroke="#07948a" stroke-width="2"/>
+    <rect x="572" y="164" width="524" height="38" rx="14" fill="#f0fdfa"/>
+    <rect x="572" y="188" width="524" height="14" fill="#f0fdfa"/>
+    <line x1="572" y1="202" x2="1096" y2="202" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="590" y="189" font-size="15" font-weight="700" fill="#07948a">右路：Decode 矩阵吸收模式（S_q = 1 或投机验证 ≪ 171）</text>
+
+    <!-- Decode Step 1: Factorized Q absorption & Direct Cache Read -->
+    <rect x="590" y="216" width="248" height="74" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.5"/>
+    <text x="714" y="236" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">1a. 因子化吸收 W^UK 至 Q 侧</text>
+    <text x="714" y="256" font-size="11.5" fill="#26364d" text-anchor="middle">q^C × (W^UK)^T → q̃^C [B, 128, 512]</text>
+    <text x="714" y="274" font-size="11.5" fill="#8b5cf6" text-anchor="middle">q^R = RoPE(W^QR c^Q) → [B, 128, 64]</text>
+
+    <rect x="854" y="216" width="224" height="74" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="966" y="236" font-size="13" font-weight="700" fill="#d97706" text-anchor="middle">1b. 零解压直读 HBM 缓存</text>
+    <text x="966" y="256" font-size="11.5" fill="#26364d" text-anchor="middle">c^KV : [B, S_kv, 512]</text>
+    <text x="966" y="274" font-size="11.5" fill="#dc2626" font-weight="600" text-anchor="middle">k^R : [B, S_kv, 64]（仅 576 维！）</text>
+
+    <line x1="714" y1="290" x2="714" y2="318" stroke="#07948a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <line x1="966" y1="290" x2="966" y2="318" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+    <!-- Decode Step 2: Latent MQA Attention -->
+    <rect x="590" y="322" width="488" height="80" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+    <text x="834" y="343" font-size="13.5" font-weight="700" fill="#07948a" text-anchor="middle">2. 576 维潜在空间 MQA 注意力（128 头共享 1 份 KV）</text>
+    <text x="834" y="363" font-size="12" fill="#26364d" text-anchor="middle">S = ( q̃^C (c^KV)^T + q^R (k^R)^T ) · scale : [B, 128, S_kv]</text>
+    <text x="834" y="383" font-size="12" fill="#26364d" text-anchor="middle">U = Softmax(S) · c^KV : [B, 128, 512]  （直接加权压缩潜向量）</text>
+
+    <line x1="834" y1="402" x2="834" y2="426" stroke="#07948a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+    <!-- Decode Step 3: Factorized W^UV absorption -->
+    <rect x="590" y="430" width="488" height="54" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="834" y="451" font-size="13" font-weight="700" fill="#8b5cf6" text-anchor="middle">3. 因子化还原 V（避免预乘 W^O W^UV 导致参数暴涨 3.73×）</text>
+    <text x="834" y="471" font-size="12" fill="#26364d" text-anchor="middle">O = bmm(U, W^UV) : [B, 128, 512] → [B, 128, 128]</text>
+
+    <line x1="834" y1="484" x2="834" y2="500" stroke="#07948a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+    <!-- Decode Step 4: Output Proj -->
+    <rect x="664" y="502" width="340" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="834" y="522" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">4. 输出投影：W^O · reshape(O)</text>
+    <text x="834" y="539" font-size="11.5" fill="#475569" text-anchor="middle">[B, 1, 16384] → [B, 1, 7168]</text>
+
+    <!-- Decode Metric Pill -->
+    <rect x="590" y="558" width="488" height="36" rx="8" fill="#ccfbf1"/>
+    <text x="834" y="581" font-size="12.5" font-weight="700" fill="#115e59" text-anchor="middle">Decode 128K 实算：34.4 GFLOPs（省 128× 算力，KV 带宽省 56.9×）</text>
+
+    <!-- Footer Bar -->
+    <rect x="24" y="620" width="1072" height="34" rx="8" fill="#26364d"/>
+    <text x="560" y="642" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">FLOPs 精确临界点：1/S_q - 1/S_kv = 3/512 ⇒ 渐近阈值 S_q* = 512/3 ≈ 170.7（S_q &gt; 171 走左路解压，S_q ≤ 171 走右路吸收）</text>
+  </g>
+</svg>

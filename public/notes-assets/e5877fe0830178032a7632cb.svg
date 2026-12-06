@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="514" viewBox="0 0 960 514" role="img" aria-labelledby="title desc">
+<title id="title">Score-Function 与 Pathwise 重参数化计算图对比</title>
+<desc id="desc">上下两条泳道对比 Score-Function 与 Pathwise 两种梯度估计路径：上方展示离散采样与黑盒奖励阻断直接反向传播，需通过 log π_θ 侧分支绕行；下方展示把随机性剥离至外部噪声 ε 后，梯度可经由 g_θ(ε) 与 ∇_z f(z) 连续直传回参数 θ。</desc>
+<rect width="960" height="514" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="36" y="40" font-size="22" font-weight="700" fill="#26364d">计算图对比：Score-Function（黑盒得分）vs Pathwise（路径导数）</text>
+<text x="36" y="64" font-size="13.5" fill="#475569">为什么 LLM 强化学习绕不开 Score-Function，而 VAE / 扩散模型 / 连续控制能享受到低数万倍方差的重参数化梯度？</text>
+<rect x="32" y="80" width="896" height="196" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48" y="90" width="328" height="26" rx="13" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="212" y="107" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">路线 A：Score-Function / REINFORCE（LLM 必选）</text>
+<rect x="48" y="146" width="92" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="94" y="168" font-size="13.5" font-weight="700" fill="#2563eb" text-anchor="middle">策略参数 θ</text>
+<text x="94" y="186" font-size="11" fill="#475569" text-anchor="middle">待更新权重</text>
+<rect x="178" y="146" width="164" height="50" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="260" y="168" font-size="13" font-weight="700" fill="#26364d" text-anchor="middle">概率分布 π_θ(y|x)</text>
+<text x="260" y="186" font-size="11" fill="#2563eb" text-anchor="middle">log π_θ 对 θ 可微</text>
+<rect x="384" y="146" width="150" height="50" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="459" y="168" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">离散采样 y ~ π_θ</text>
+<text x="459" y="186" font-size="11" fill="#b45309" text-anchor="middle">argmax 不可微节点</text>
+<rect x="576" y="146" width="172" height="50" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="662" y="168" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">黑盒奖励 R(y) ∈ {0,1}</text>
+<text x="662" y="186" font-size="11" fill="#dc2626" text-anchor="middle">∇_y R 不存在或恒为 0</text>
+<rect x="764" y="138" width="152" height="122" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="840" y="160" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">关键特性</text>
+<text x="840" y="182" font-size="11" fill="#07948a" text-anchor="middle">✓ 兼容离散 token</text>
+<text x="840" y="201" font-size="11" fill="#07948a" text-anchor="middle">✓ 兼容阶跃黑盒 R</text>
+<text x="840" y="222" font-size="11" fill="#dc2626" text-anchor="middle">✗ 只看高度，不知斜率</text>
+<text x="840" y="241" font-size="11" fill="#dc2626" text-anchor="middle">✗ 高方差（需基线/剪裁）</text>
+<line x1="140.0" y1="171.0" x2="174.0" y2="171.0" stroke="#2563eb" stroke-width="2.0"/><path d="M168.8,174.5 L176.0,171.0 L168.8,167.5" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="342.0" y1="171.0" x2="380.0" y2="171.0" stroke="#d97706" stroke-width="2.0"/><path d="M374.8,174.5 L382.0,171.0 L374.8,167.5" fill="none" stroke="#d97706" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="534.0" y1="171.0" x2="572.0" y2="171.0" stroke="#dc2626" stroke-width="2.0"/><path d="M566.8,174.5 L574.0,171.0 L566.8,167.5" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="148" r="9.5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="554" y="152" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">✕</text>
+<circle cx="362" cy="148" r="9.5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="362" y="152" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">✕</text>
+<text x="485" y="131" font-size="11.2" font-weight="600" fill="#dc2626" text-anchor="middle">反向自动微分在此截断（无 ∂y/∂θ 与 ∇_y R）</text>
+<path d="M662,196 L662,242 L422,242" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>
+<line x1="430.0" y1="242.0" x2="418.0" y2="242.0" stroke="#dc2626" stroke-width="2.0"/><path d="M423.2,238.5 L416.0,242.0 L423.2,245.5" fill="none" stroke="#dc2626" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546" y="234" font-size="11" font-weight="600" fill="#dc2626" text-anchor="middle">仅传回标量权重 (R(y)−b)（detach）</text>
+<rect x="172" y="220" width="242" height="42" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="293" y="237" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">绕行侧分支：得分加权</text>
+<text x="293" y="255" font-size="11" fill="#26364d" text-anchor="middle">(R(y) − b) · ∇_θ log π_θ(y|x)</text>
+<line x1="260.0" y1="196.0" x2="260.0" y2="216.0" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/><path d="M256.5,210.8 L260.0,218.0 L263.5,210.8" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M172,242 L94,242 L94,200" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,4"/>
+<line x1="94.0" y1="208.0" x2="94.0" y2="200.0" stroke="#2563eb" stroke-width="2.2"/><path d="M97.5,205.2 L94.0,198.0 L90.5,205.2" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32" y="290" width="896" height="172" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="48" y="302" width="346" height="26" rx="13" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+<text x="221" y="319" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">路线 B：Pathwise / 重参数化（VAE / 连续控制）</text>
+<rect x="48" y="346" width="92" height="50" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="2"/>
+<text x="94" y="368" font-size="13.5" font-weight="700" fill="#07948a" text-anchor="middle">参数 θ</text>
+<text x="94" y="386" font-size="11" fill="#475569" text-anchor="middle">如均值 μ / σ</text>
+<rect x="426" y="300" width="210" height="30" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="531" y="320" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">外部噪声 ε ~ p(ε)（不含 θ）</text>
+<rect x="224" y="346" width="220" height="50" rx="10" fill="#ffffff" stroke="#07948a" stroke-width="2"/>
+<text x="334" y="368" font-size="13.5" font-weight="700" fill="#26364d" text-anchor="middle">确定性映射 z = g_θ(ε)</text>
+<text x="334" y="386" font-size="11" fill="#07948a" text-anchor="middle">例：z = θ + σε（对 θ 可微）</text>
+<rect x="526" y="346" width="222" height="50" rx="10" fill="#ffffff" stroke="#07948a" stroke-width="2"/>
+<text x="637" y="368" font-size="13.5" font-weight="700" fill="#26364d" text-anchor="middle">光滑目标函数 f(z)</text>
+<text x="637" y="386" font-size="11" fill="#07948a" text-anchor="middle">精确局部斜率 ∇_z f(z) 存在</text>
+<line x1="140.0" y1="371.0" x2="220.0" y2="371.0" stroke="#07948a" stroke-width="2.0"/><path d="M214.8,374.5 L222.0,371.0 L214.8,367.5" fill="none" stroke="#07948a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="444.0" y1="371.0" x2="522.0" y2="371.0" stroke="#07948a" stroke-width="2.0"/><path d="M516.8,374.5 L524.0,371.0 L516.8,367.5" fill="none" stroke="#07948a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426,315 L406,315 L406,344" fill="none" stroke="#64748b" stroke-width="1.6"/>
+<line x1="406.0" y1="334.0" x2="406.0" y2="343.0" stroke="#64748b" stroke-width="1.6"/><path d="M402.5,337.8 L406.0,345.0 L409.5,337.8" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M637,396 L637,428 L94,428 L94,400" fill="none" stroke="#07948a" stroke-width="2.6" stroke-dasharray="7,4"/>
+<line x1="94.0" y1="408.0" x2="94.0" y2="400.0" stroke="#07948a" stroke-width="2.6"/><path d="M97.5,405.2 L94.0,398.0 L90.5,405.2" fill="none" stroke="#07948a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="196" y="413" width="340" height="29" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+<text x="366" y="432" font-size="12" font-weight="700" fill="#07948a" text-anchor="middle">链式法则直通回传：∇_z f(z) · ∇_θ g_θ(ε)</text>
+<rect x="764" y="328" width="152" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="840" y="350" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">关键特性</text>
+<text x="840" y="372" font-size="11" fill="#07948a" text-anchor="middle">✓ 直接利用局部斜率</text>
+<text x="840" y="391" font-size="11" fill="#07948a" text-anchor="middle">✓ 方差低数万倍</text>
+<text x="840" y="412" font-size="11" fill="#dc2626" text-anchor="middle">✗ 阶跃 f′=0 彻底失效</text>
+<text x="840" y="431" font-size="11" fill="#dc2626" text-anchor="middle">✗ ST 松弛长链偏置大</text>
+<rect x="32" y="472" width="896" height="30" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="68" y1="487" x2="104" y2="487" stroke="#2563eb" stroke-width="2.2"/>
+<text x="112" y="491" font-size="12" fill="#475569">前向数据流</text>
+<line x1="214" y1="487" x2="250" y2="487" stroke="#07948a" stroke-width="2.4" stroke-dasharray="6,4"/>
+<text x="258" y="491" font-size="12" fill="#475569">合法反向梯度流</text>
+<line x1="396" y1="487" x2="432" y2="487" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,4"/>
+<text x="440" y="491" font-size="12" fill="#475569">无梯度标量乘数（detach）</text>
+<circle cx="642" cy="487" r="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="642" y="491" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">✕</text>
+<text x="658" y="491" font-size="12" fill="#dc2626">不可微断点（自动微分阻断）</text>
+</g></svg>

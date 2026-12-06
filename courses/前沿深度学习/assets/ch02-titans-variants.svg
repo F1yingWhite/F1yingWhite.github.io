@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc"><title id="title">Titans 神经长时记忆 MAC、MAG、MAL 三大架构变体对比</title><desc id="desc">三栏架构图并排对比 Titans 的三种组织方式：MAC 将持久化记忆与 LMM 检索结果拼接进段内全注意力上下文；MAG 将滑窗精确注意力与 LMM 并联并通过门控融合；MAL 将 LMM 与滑窗注意力串行堆叠。</desc>
+<rect width="960" height="560" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="21" font-weight="700" fill="#26364d">Titans 神经长时记忆（LMM）三大架构变体：MAC / MAG / MAL</text>
+<text x="32" y="61" font-size="13.5" fill="#475569">统一融合数据无关的持久记忆 P（任务先验）、局部精确注意力（Attention / SWA）与在线惊奇度动量记忆 LMM</text>
+<rect x="26" y="80" width="292" height="456" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="26" y="80" width="292" height="52" rx="14" fill="#f1f5f9"/>
+<rect x="26" y="116" width="292" height="16" fill="#f1f5f9"/>
+<line x1="26" y1="132" x2="318" y2="132" stroke="#cbd5e1" stroke-width="1"/>
+<text x="172.0" y="103" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">MAC · Memory as Context</text>
+<text x="172.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">记忆作为上下文拼入全注意力</text>
+<rect x="90.0" y="148" width="164" height="32" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="172.0" y="169" font-size="12.5" font-weight="600" fill="#26364d" text-anchor="middle">当前分段输入 x_t</text>
+<line x1="137.00" y1="180.00" x2="115.55" y2="197.16" stroke="#8b5cf6" stroke-width="1.8"/>
+<path d="M118.83,198.47 L112.00,200.00 L115.00,193.67 Z" fill="#8b5cf6"/>
+<line x1="220.00" y1="180.00" x2="248.33" y2="251.77" stroke="#475569" stroke-width="1.8"/>
+<path d="M250.54,249.02 L250.00,256.00 L244.84,251.27 Z" fill="#475569"/>
+<rect x="42" y="200" width="160" height="42" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="122" y="218" font-size="12" font-weight="700" fill="#8b5cf6" text-anchor="middle">查询旧 LMM（只读）</text>
+<text x="122" y="235" font-size="11.5" fill="#26364d" text-anchor="middle">h_t = M*_(t−1)(q_t)</text>
+<line x1="122.00" y1="242.00" x2="167.62" y2="254.77" stroke="#8b5cf6" stroke-width="1.8"/>
+<path d="M166.77,251.35 L172.00,256.00 L165.11,257.26 Z" fill="#8b5cf6"/>
+<rect x="42" y="258" width="260" height="38" rx="8" fill="#f8fafc" stroke="#26364d" stroke-width="1.4" stroke-dasharray="3,2"/>
+<rect x="48" y="264" width="76" height="26" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="86" y="281" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">持久记忆 P</text>
+<rect x="130" y="264" width="82" height="26" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.3"/>
+<text x="171" y="281" font-size="11" font-weight="700" fill="#8b5cf6" text-anchor="middle">检索 h_t</text>
+<rect x="218" y="264" width="78" height="26" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="257" y="281" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">当前段 x_t</text>
+<line x1="172.00" y1="296.00" x2="172.00" y2="310.80" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M175.51,308.81 L172.00,316.00 L168.49,308.81 Z" fill="#2563eb"/>
+<rect x="50" y="316" width="244" height="44" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="172.0" y="335" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">段内全注意力 Full Attention</text>
+<text x="172.0" y="352" font-size="11.5" fill="#26364d" text-anchor="middle">y_t = Attn([P ‖ h_t ‖ x_t])</text>
+<line x1="172.00" y1="360.00" x2="172.00" y2="376.80" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M175.51,374.81 L172.00,382.00 L168.49,374.81 Z" fill="#2563eb"/>
+<rect x="50" y="382" width="244" height="48" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="172.0" y="401" font-size="12.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">写回 LMM 更新 M_t 并门控输出</text>
+<text x="172.0" y="420" font-size="11.5" fill="#26364d" text-anchor="middle">o_t = y_t ⊙ M*_t(y_t)</text>
+<rect x="40" y="446" width="264" height="76" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="466" font-size="11.5" font-weight="700" fill="#2563eb">✓ 召回精度最高（直连历史槽位）</text>
+<text x="52" y="486" font-size="11.5" fill="#475569">• 长程针捞 / 多跳推理表现最佳</text>
+<text x="52" y="506" font-size="11.5" fill="#dc2626">× 段内 Attn 长度扩为 N_p+N_h+C</text>
+<rect x="334" y="80" width="292" height="456" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="334" y="80" width="292" height="52" rx="14" fill="#f1f5f9"/>
+<rect x="334" y="116" width="292" height="16" fill="#f1f5f9"/>
+<line x1="334" y1="132" x2="626" y2="132" stroke="#cbd5e1" stroke-width="1"/>
+<text x="480.0" y="103" font-size="15" font-weight="700" fill="#07948a" text-anchor="middle">MAG · Memory as a Gate</text>
+<text x="480.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">滑窗注意力与 LMM 双路门控并联</text>
+<rect x="366" y="148" width="228" height="34" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="480.0" y="169" font-size="12.5" font-weight="600" fill="#26364d" text-anchor="middle">前缀拼接输入 [ 持久记忆 P ‖ x_t ]</text>
+<path d="M 480.0 182 L 480.0 198 L 412.0 198 L 412.0 214" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="412.00" y1="202.00" x2="412.00" y2="213.45" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M415.07,211.71 L412.00,218.00 L408.93,211.71 Z" fill="#2563eb"/>
+<path d="M 480.0 182 L 480.0 198 L 548.0 198 L 548.0 214" fill="none" stroke="#8b5cf6" stroke-width="1.8"/>
+<line x1="548.00" y1="202.00" x2="548.00" y2="213.45" stroke="#8b5cf6" stroke-width="1.8"/>
+<path d="M551.07,211.71 L548.00,218.00 L544.93,211.71 Z" fill="#8b5cf6"/>
+<rect x="350" y="218" width="124" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="412.0" y="242" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">精确滑窗 SWA</text>
+<text x="412.0" y="263" font-size="11.5" fill="#26364d" text-anchor="middle">窗口宽度 W</text>
+<text x="412.0" y="281" font-size="11" fill="#475569" text-anchor="middle">局部无损查表</text>
+<text x="412.0" y="301" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle">→ y_SWA</text>
+<rect x="486" y="218" width="124" height="96" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="548.0" y="242" font-size="13" font-weight="700" fill="#8b5cf6" text-anchor="middle">长时记忆 LMM</text>
+<text x="548.0" y="263" font-size="11.5" fill="#26364d" text-anchor="middle">惊奇度动量+遗忘</text>
+<text x="548.0" y="281" font-size="11" fill="#475569" text-anchor="middle">全序列 O(1) 压缩</text>
+<text x="548.0" y="301" font-size="11.5" font-weight="600" fill="#8b5cf6" text-anchor="middle">→ y_LMM</text>
+<rect x="452.6" y="188.5" width="54.8" height="19.0" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/><text x="480.0" y="201.7" font-size="10.5" fill="#07948a" text-anchor="middle" font-weight="600">双路并行</text>
+<path d="M 412.0 314 L 412.0 348 L 462.0 348" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="454.00" y1="348.00" x2="459.45" y2="348.00" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M457.71,344.93 L464.00,348.00 L457.71,351.07 Z" fill="#2563eb"/>
+<path d="M 548.0 314 L 548.0 348 L 498.0 348" fill="none" stroke="#8b5cf6" stroke-width="1.8"/>
+<line x1="506.00" y1="348.00" x2="500.55" y2="348.00" stroke="#8b5cf6" stroke-width="1.8"/>
+<path d="M502.29,351.07 L496.00,348.00 L502.29,344.93 Z" fill="#8b5cf6"/>
+<circle cx="480.0" cy="348" r="16" fill="#f0fdfa" stroke="#07948a" stroke-width="2.2"/>
+<text x="480.0" y="354" font-size="17" font-weight="700" fill="#07948a" text-anchor="middle">⊙</text>
+<line x1="480.00" y1="364.00" x2="480.00" y2="378.80" stroke="#07948a" stroke-width="2.0"/>
+<path d="M483.51,376.81 L480.00,384.00 L476.49,376.81 Z" fill="#07948a"/>
+<rect x="358" y="384" width="244" height="46" rx="9" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+<text x="480.0" y="403" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">非线性门控融合输出</text>
+<text x="480.0" y="421" font-size="11.5" fill="#26364d" text-anchor="middle">o_t = Norm(y_SWA) ⊙ Norm(y_LMM)</text>
+<rect x="348" y="446" width="264" height="76" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="360" y="466" font-size="11.5" font-weight="700" fill="#07948a">✓ 并行度与性价比的工业甜点</text>
+<text x="360" y="486" font-size="11.5" fill="#475569">• SWA 与 LMM 双分支同时执行</text>
+<text x="360" y="506" font-size="11.5" fill="#d97706">△ 超出窗口 W 的针依赖门控调制</text>
+<rect x="642" y="80" width="292" height="456" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="642" y="80" width="292" height="52" rx="14" fill="#f1f5f9"/>
+<rect x="642" y="116" width="292" height="16" fill="#f1f5f9"/>
+<line x1="642" y1="132" x2="934" y2="132" stroke="#cbd5e1" stroke-width="1"/>
+<text x="788.0" y="103" font-size="15" font-weight="700" fill="#d97706" text-anchor="middle">MAL · Memory as a Layer</text>
+<text x="788.0" y="123" font-size="11.5" fill="#475569" text-anchor="middle">LMM 压缩后再送入滑窗注意力</text>
+<rect x="674" y="148" width="228" height="34" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="788.0" y="169" font-size="12.5" font-weight="600" fill="#26364d" text-anchor="middle">前缀拼接输入 [ 持久记忆 P ‖ x_t ]</text>
+<line x1="788.00" y1="182.00" x2="788.00" y2="204.80" stroke="#8b5cf6" stroke-width="2.0"/>
+<path d="M791.51,202.81 L788.00,210.00 L784.49,202.81 Z" fill="#8b5cf6"/>
+<rect x="668" y="210" width="240" height="68" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
+<text x="788.0" y="233" font-size="13.5" font-weight="700" fill="#8b5cf6" text-anchor="middle">第一级：神经长时记忆 LMM</text>
+<text x="788.0" y="253" font-size="11.5" fill="#26364d" text-anchor="middle">y_t = LMM([P ‖ x_t])</text>
+<text x="788.0" y="270" font-size="11" fill="#475569" text-anchor="middle">先将全序列信息压缩进特征流</text>
+<line x1="788.00" y1="278.00" x2="788.00" y2="302.80" stroke="#2563eb" stroke-width="2.0"/>
+<path d="M791.51,300.81 L788.00,308.00 L784.49,300.81 Z" fill="#2563eb"/>
+<text x="820.0" y="297" font-size="11.5" font-weight="600" fill="#475569">y_t</text>
+<rect x="668" y="308" width="240" height="68" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="788.0" y="331" font-size="13.5" font-weight="700" fill="#2563eb" text-anchor="middle">第二级：滑窗精确注意力 SWA</text>
+<text x="788.0" y="351" font-size="11.5" fill="#26364d" text-anchor="middle">o_t = SWA_W(y_t)</text>
+<text x="788.0" y="368" font-size="11" fill="#475569" text-anchor="middle">在压缩特征上执行局部精确交互</text>
+<line x1="788.00" y1="376.00" x2="788.00" y2="392.80" stroke="#d97706" stroke-width="2.0"/>
+<path d="M791.51,390.81 L788.00,398.00 L784.49,390.81 Z" fill="#d97706"/>
+<rect x="696" y="398" width="184" height="32" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="788.0" y="419" font-size="12.5" font-weight="700" fill="#d97706" text-anchor="middle">串行层输出 o_t</text>
+<rect x="656" y="446" width="264" height="76" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="668" y="466" font-size="11.5" font-weight="700" fill="#d97706">✓ 实现最简单（类混合堆叠层）</text>
+<text x="668" y="486" font-size="11.5" fill="#475569">• 直接复用标准串联块基础设施</text>
+<text x="668" y="506" font-size="11.5" fill="#dc2626">× 串行压缩瓶颈，长程消融最弱</text>
+</g>
+</svg>

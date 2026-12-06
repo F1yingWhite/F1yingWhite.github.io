@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+  <title id="title">顺序式 MTP 草稿与无损投机采样（含精确 KV-Cache 回滚指针）</title>
+  <desc id="desc">三阶段流程图展示 DeepSeek-V3 顺序式 MTP 串行起草 γ 个候选词、目标大模型单次前向并行验收与残差重采样，以及在位置 k=2 拒绝时的精确 KV-Cache 回滚指针位置。</desc>
+  <defs>
+    <marker id="arr-sl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-vi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-rd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="630" rx="18" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <!-- Header -->
+    <text x="28" y="38" font-size="22" font-weight="700" fill="#26364d">顺序式 MTP 草稿与无损投机采样：单次并行验收与精确 KV-Cache 回滚</text>
+    <text x="28" y="61" font-size="13" fill="#475569">示例：已提交序列长 L（KV-Cache 存 0…L−2，当前词 x_{L-1}），起草 γ = 3 步并在 k = 2 处触发拒绝-重采样</text>
+
+    <!-- ==================== BAND 1: SEQUENTIAL MTP DRAFTING ==================== -->
+    <rect x="24" y="76" width="1072" height="148" rx="14" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8"/>
+    <text x="42" y="100" font-size="14.5" font-weight="700" fill="#8b5cf6">阶段一：顺序式 MTP 串行起草 γ = 3 个候选词（每级仅 1 层 TRM ≈ 主干 1.6% 耗时，共享词嵌入与输出头）</text>
+
+    <!-- Backbone State -->
+    <rect x="42" y="114" width="176" height="92" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="130" y="138" font-size="13" font-weight="700" fill="#26364d" text-anchor="middle">主干末层隐状态 h⁰</text>
+    <text x="130" y="159" font-size="12" fill="#475569" text-anchor="middle">当前已确认词：x_{L-1}</text>
+    <text x="130" y="179" font-size="11.5" fill="#07948a" font-weight="600" text-anchor="middle">当前 KV 长度：L − 1</text>
+    <text x="130" y="196" font-size="11" fill="#64748b" text-anchor="middle">（覆盖槽位 0 … L−2）</text>
+
+    <line x1="218" y1="160" x2="246" y2="160" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#arr-vi)"/>
+
+    <!-- MTP-1 -->
+    <rect x="250" y="114" width="254" height="92" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="377" y="135" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">MTP 模块 1（顺序串联）</text>
+    <text x="377" y="154" font-size="11.5" fill="#26364d" text-anchor="middle">h'¹ = M₁[Norm(h⁰); Norm(Emb(x_{L-1}))]</text>
+    <text x="377" y="173" font-size="11.5" fill="#475569" text-anchor="middle">h¹ = TRM₁(h'¹) → Shared Head → q₁</text>
+    <text x="377" y="194" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">采样草稿 d₁ ~ q₁</text>
+
+    <line x1="504" y1="160" x2="532" y2="160" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#arr-vi)"/>
+
+    <!-- MTP-2 -->
+    <rect x="536" y="114" width="254" height="92" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="663" y="135" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">MTP 模块 2（注入 d₁ 嵌入）</text>
+    <text x="663" y="154" font-size="11.5" fill="#26364d" text-anchor="middle">h'² = M₂[Norm(h¹); Norm(Emb(d₁))]</text>
+    <text x="663" y="173" font-size="11.5" fill="#475569" text-anchor="middle">h² = TRM₂(h'²) → Shared Head → q₂</text>
+    <text x="663" y="194" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">采样草稿 d₂ ~ q₂</text>
+
+    <line x1="790" y1="160" x2="818" y2="160" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#arr-vi)"/>
+
+    <!-- MTP-3 -->
+    <rect x="822" y="114" width="254" height="92" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="949" y="135" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">MTP 模块 3（注入 d₂ 嵌入）</text>
+    <text x="949" y="154" font-size="11.5" fill="#26364d" text-anchor="middle">h'³ = M₃[Norm(h²); Norm(Emb(d₂))]</text>
+    <text x="949" y="173" font-size="11.5" fill="#475569" text-anchor="middle">h³ = TRM₃(h'³) → Shared Head → q₃</text>
+    <text x="949" y="194" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">采样草稿 d₃ ~ q₃</text>
+
+    <!-- Connector Band 1 -> Band 2 -->
+    <line x1="560" y1="224" x2="560" y2="246" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-bl)"/>
+    <text x="572" y="240" font-size="12" font-weight="700" fill="#2563eb">打包 γ+1 = 4 个词送入主干：[ x_{L-1}, d₁, d₂, d₃ ]</text>
+
+    <!-- ==================== BAND 2: TARGET VERIFICATION ==================== -->
+    <rect x="24" y="250" width="1072" height="148" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="42" y="274" font-size="14.5" font-weight="700" fill="#2563eb">阶段二：目标大模型 1 次前向并行验收 + 精确拒绝-重采样（算术强度 I 从 1 → 4，搬一次权重验 4 词）</text>
+
+    <!-- Target LLM Forward Box -->
+    <rect x="42" y="288" width="286" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="185" y="311" font-size="13.5" font-weight="700" fill="#1e40af" text-anchor="middle">目标大模型 1 次并行前向</text>
+    <text x="185" y="331" font-size="12" fill="#26364d" text-anchor="middle">输入：[ x_{L-1}, d₁, d₂, d₃ ]（长 4）</text>
+    <text x="185" y="351" font-size="12" fill="#26364d" text-anchor="middle">并行输出真实分布：p₁, p₂, p₃, p₄</text>
+    <text x="185" y="371" font-size="11.5" font-weight="700" fill="#d97706" text-anchor="middle">KV-Cache 暂扩至 (L−1) + 4 = L + 3</text>
+
+    <line x1="328" y1="335" x2="362" y2="335" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-bl)"/>
+
+    <!-- Verification Slot 1: Accept -->
+    <rect x="366" y="288" width="166" height="94" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+    <text x="449" y="309" font-size="13" font-weight="700" fill="#07948a" text-anchor="middle">k = 1：验证 d₁</text>
+    <text x="449" y="329" font-size="10.5" fill="#26364d" text-anchor="middle">A₁ = min(1, p₁(d₁)/q₁(d₁))</text>
+    <text x="449" y="348" font-size="11.5" fill="#07948a" font-weight="700" text-anchor="middle">u₁ ≤ A₁ → 接受 ✓</text>
+    <text x="449" y="370" font-size="11" fill="#475569" text-anchor="middle">收下精确词 d₁</text>
+
+    <line x1="532" y1="335" x2="554" y2="335" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-sl)"/>
+
+    <!-- Verification Slot 2: Reject & Resample -->
+    <rect x="558" y="288" width="214" height="94" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="665" y="309" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">k = 2：验证 d₂ → 拒绝 ✗</text>
+    <text x="665" y="329" font-size="11.5" fill="#26364d" text-anchor="middle">u₂ &gt; min(1, p₂(d₂)/q₂(d₂))</text>
+    <text x="665" y="349" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">残差重采 x_corr ~ p'₂</text>
+    <text x="665" y="370" font-size="11" fill="#475569" text-anchor="middle">p'₂ = norm(max(0, p₂ − q₂))</text>
+
+    <line x1="772" y1="335" x2="794" y2="335" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    <!-- Verification Slot 3: Dropped -->
+    <rect x="798" y="288" width="128" height="94" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="862" y="314" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">k = 3：d₃</text>
+    <text x="862" y="338" font-size="11.5" fill="#94a3b8" text-anchor="middle">依赖被拒词 d₂</text>
+    <text x="862" y="360" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">直接废弃</text>
+
+    <!-- Bonus Slot -->
+    <rect x="940" y="288" width="136" height="94" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="1008" y="314" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">Bonus 槽 p₄</text>
+    <text x="1008" y="337" font-size="11" fill="#475569" text-anchor="middle">仅 d₁,d₂,d₃ 全过</text>
+    <text x="1008" y="356" font-size="11" fill="#475569" text-anchor="middle">才白捡 x_bonus</text>
+    <text x="1008" y="373" font-size="10.5" fill="#d97706" text-anchor="middle">（本轮跳过）</text>
+
+    <!-- Connector Band 2 -> Band 3 -->
+    <line x1="665" y1="398" x2="665" y2="420" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-rd)"/>
+    <text x="678" y="414" font-size="12" font-weight="700" fill="#dc2626">在 k = 2 处截断脏 KV（丢弃 γ − k + 1 = 2 个槽位）</text>
+
+    <!-- ==================== BAND 3: EXACT KV-CACHE ROLLBACK ==================== -->
+    <rect x="24" y="424" width="1072" height="138" rx="14" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+    <text x="42" y="448" font-size="14.5" font-weight="700" fill="#07948a">阶段三：精确 KV-Cache 回滚指针（零 Off-by-One：保留前 (L−1)+k 槽，下轮从 x_corr 续算）</text>
+
+    <!-- Slot Ribbon -->
+    <!-- History 0..L-2 -->
+    <rect x="42" y="464" width="210" height="52" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="147" y="486" font-size="12.5" font-weight="700" fill="#26364d" text-anchor="middle">历史 KV 槽位 0 … L−2</text>
+    <text x="147" y="505" font-size="11.5" fill="#475569" text-anchor="middle">长度 L − 1（安全保留）</text>
+
+    <!-- Slot L-1 -->
+    <rect x="258" y="464" width="118" height="52" rx="8" fill="#ccfbf1" stroke="#07948a" stroke-width="1.6"/>
+    <text x="317" y="486" font-size="12.5" font-weight="700" fill="#115e59" text-anchor="middle">槽 L−1 (x_{L-1})</text>
+    <text x="317" y="505" font-size="11" fill="#07948a" text-anchor="middle">有效 ✓ 保留</text>
+
+    <!-- Slot L (d_1) -->
+    <rect x="382" y="464" width="118" height="52" rx="8" fill="#ccfbf1" stroke="#07948a" stroke-width="1.6"/>
+    <text x="441" y="486" font-size="12.5" font-weight="700" fill="#115e59" text-anchor="middle">槽 L (d₁)</text>
+    <text x="441" y="505" font-size="11" fill="#07948a" text-anchor="middle">已接受 ✓ 保留</text>
+
+    <!-- Cut Line between Slot L and Slot L+1 (stops cleanly above pointer label) -->
+    <line x1="508" y1="456" x2="508" y2="524" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+    <!-- Slot L+1 (d_2 poisoned) -->
+    <rect x="516" y="464" width="118" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <text x="575" y="486" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">槽 L+1 (d₂)</text>
+    <text x="575" y="505" font-size="11" fill="#dc2626" text-anchor="middle">脏 KV ✗ 截断</text>
+
+    <!-- Slot L+2 (d_3 poisoned) -->
+    <rect x="640" y="464" width="118" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <text x="699" y="486" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">槽 L+2 (d₃)</text>
+    <text x="699" y="505" font-size="11" fill="#dc2626" text-anchor="middle">脏 KV ✗ 截断</text>
+
+    <!-- Rollback Pointer Label -->
+    <text x="508" y="544" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">▲ 回滚指针 new_kv_len = (L−1) + k = L + 1（下轮 x_corr 写入槽 L+1）</text>
+
+    <!-- Right Summary Box -->
+    <rect x="780" y="460" width="296" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="928" y="481" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">本轮状态结算与无损保证</text>
+    <text x="794" y="501" font-size="11.5" fill="#26364d">• 本轮输出 k = 2 词：[ d₁, x_corr ]</text>
+    <text x="794" y="519" font-size="11.5" fill="#26364d">• 下轮状态：cur_token = x_corr，KV 长 L+1</text>
+    <text x="794" y="538" font-size="11.5" font-weight="700" fill="#07948a">• P(out = x) = min(q,p) + max(0,p−q) ≡ p(x)</text>
+
+    <!-- Footer Bar -->
+    <rect x="24" y="578" width="1072" height="36" rx="8" fill="#26364d"/>
+    <text x="560" y="601" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">期望单次产出 E[N] = (1 − α^(γ+1)) / (1 − α)：DeepSeek-V3 单层 MTP (γ=1, α=0.85) 达 1.85×；4 步草稿 (γ=4, α=0.80) 达 3.36 tokens/pass</text>
+  </g>
+</svg>

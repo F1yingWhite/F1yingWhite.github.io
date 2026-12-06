@@ -34,7 +34,7 @@ export const COLLECTION_DEFS: CollectionDef[] = [
 		id: "math-opt-rl",
 		title: "优化与强化学习",
 		description:
-			"从 Bregman 散度、镜像下降、KL 正则闭式解到 Bellman 压缩与 PDL，直通大模型 RL 与协同进化数学基础。",
+			"00–05 完整课程：从 Bregman 散度、镜像下降、策略梯度方差缩减、鞅与持续 PAC 界、Stackelberg 双层协同进化到信息几何与上下文蒸馏。",
 		shelf: "math",
 		icon: "material-symbols:trending-up-rounded",
 		sort: "chapter-asc",
@@ -97,6 +97,17 @@ export const COLLECTION_DEFS: CollectionDef[] = [
 			"数学/希腊字母对照表",
 			"数学/线性代数/线性代数",
 		],
+	},
+	{
+		id: "dl-frontier",
+		title: "前沿深度学习与智能体",
+		shortTitle: "前沿深度学习",
+		description:
+			"00–07 系统硬核前沿课：Looped Transformer 循环深度、TTT 快权重记忆、MLA/无辅助损失 MoE、RLVR 与测试时扩展、Agent Harness/Dreaming、RSI 协同进化及 GPU 算子与 5D 分布式系统。",
+		shelf: "ai-eng",
+		icon: "material-symbols:rocket-launch-rounded",
+		sort: "chapter-asc",
+		slugPrefixes: ["前沿深度学习/"],
 	},
 	{
 		id: "ai-rsi",

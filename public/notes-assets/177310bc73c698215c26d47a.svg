@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-labelledby="title desc">
+<title id="title">次模贪心 (1-1/e) 差距收缩阶梯 vs 超模工具链协同失效</title>
+<desc id="desc">双栏对比图：左栏定量展示次模贪心每步至少吃掉 1/k 剩余差距的阶梯收敛过程，在 k=5 时保证达到 67.2% 且永不低于 1-1/e (63.2%)；右栏示意次模技能覆盖的边际递减与超模工具链 B+C 强互补协同如何导致贪心只拿 1% 得分。</desc>
+<rect width="960" height="468" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="32" y="38" font-size="20" font-weight="700" fill="#26364d">次模贪心的 (1 − 1/e) 铁底保障 vs 超模协同的彻底失效</text>
+<text x="32" y="58" font-size="12.5" fill="#475569">边际收益递减保证贪心每步按比例 (1 − 1/k) 收缩差距；一旦出现强互补协同，局部最优陷阱可将近似比击穿至 0%</text>
+<rect x="24" y="74" width="448" height="374" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<rect x="488" y="74" width="448" height="374" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="42" y="96" font-size="13.5" font-weight="700" fill="#26364d">(a) 次模贪心差距等比收缩阶梯（k = 5 示意）</text>
+<line x1="76" y1="366.0" x2="434" y2="366.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="370.0" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
+<line x1="76" y1="319.1" x2="434" y2="319.1" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="323.1" font-size="10.5" fill="#64748b" text-anchor="end">20%</text>
+<line x1="76" y1="272.3" x2="434" y2="272.3" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="276.3" font-size="10.5" fill="#64748b" text-anchor="end">40%</text>
+<line x1="76" y1="225.4" x2="434" y2="225.4" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="229.4" font-size="10.5" fill="#64748b" text-anchor="end">60%</text>
+<line x1="76" y1="178.6" x2="434" y2="178.6" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="182.6" font-size="10.5" fill="#64748b" text-anchor="end">80%</text>
+<line x1="76" y1="131.7" x2="434" y2="131.7" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="135.7" font-size="10.5" fill="#64748b" text-anchor="end">100%</text>
+<line x1="76" y1="131.7" x2="434" y2="131.7" stroke="#26364d" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="432" y="125.7" font-size="10.5" font-weight="600" fill="#26364d" text-anchor="end">全局最优 f(S*) = 100%</text>
+<line x1="76" y1="217.9" x2="434" y2="217.9" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="82" y="211.9" font-size="10.5" font-weight="600" fill="#b45309">渐近底线 1 − 1/e ≈ 63.2%</text>
+<line x1="76" y1="120" x2="76" y2="366" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="76" y1="366" x2="434" y2="366" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="76.0" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=0</text>
+<text x="147.6" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=1</text>
+<text x="219.2" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=2</text>
+<text x="290.8" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=3</text>
+<text x="362.4" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=4</text>
+<text x="434.0" y="382" font-size="10.5" fill="#64748b" text-anchor="middle">i=5</text>
+<text x="255.0" y="401" font-size="11.5" fill="#475569" text-anchor="middle">贪心步数 i（总预算 k = 5）</text>
+<rect x="130.6" y="366.0" width="34" height="0.0" rx="3" fill="#dbeafe"/>
+<rect x="130.6" y="319.1" width="34" height="46.9" rx="3" fill="#07948a" fill-opacity="0.82"/>
+<text x="147.6" y="313.1" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">20.0%</text>
+<rect x="202.2" y="319.1" width="34" height="46.9" rx="3" fill="#dbeafe"/>
+<rect x="202.2" y="281.7" width="34" height="37.5" rx="3" fill="#07948a" fill-opacity="0.82"/>
+<text x="219.2" y="275.7" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">36.0%</text>
+<rect x="273.8" y="281.7" width="34" height="84.3" rx="3" fill="#dbeafe"/>
+<rect x="273.8" y="251.7" width="34" height="30.0" rx="3" fill="#07948a" fill-opacity="0.82"/>
+<rect x="345.4" y="251.7" width="34" height="114.3" rx="3" fill="#dbeafe"/>
+<rect x="345.4" y="227.7" width="34" height="24.0" rx="3" fill="#07948a" fill-opacity="0.82"/>
+<rect x="417.0" y="227.7" width="34" height="138.3" rx="3" fill="#dbeafe"/>
+<rect x="417.0" y="208.5" width="34" height="19.2" rx="3" fill="#07948a" fill-opacity="0.82"/>
+<text x="434.0" y="202.5" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">67.2%</text>
+<polyline points="76.0,366.0 147.6,319.1 219.2,281.7 290.8,251.7 362.4,227.7 434.0,208.5" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+<circle cx="76.0" cy="366.0" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="147.6" cy="319.1" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="219.2" cy="281.7" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="290.8" cy="251.7" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="362.4" cy="227.7" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="434.0" cy="208.5" r="3.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="456.0" y1="133.7" x2="456.0" y2="206.5" stroke="#8b5cf6" stroke-width="1.6"/>
+<line x1="452.0" y1="133.7" x2="460.0" y2="133.7" stroke="#8b5cf6" stroke-width="1.4"/>
+<line x1="452.0" y1="206.5" x2="460.0" y2="206.5" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="448.0" y="166.1" font-size="10" font-weight="600" fill="#6d28d9" text-anchor="end">剩余差距</text>
+<text x="448.0" y="180.1" font-size="10" font-weight="600" fill="#6d28d9" text-anchor="end">δ₅ ≤ 0.8⁵ = 32.8%</text>
+<rect x="42" y="410" width="412" height="26" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+<text x="248" y="427" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">每步递推：δᵢ ≤ (1−1/k)δᵢ₋₁ ；手算例 (k=2) 达 29/38 = 76.3% ≥ 75.0%</text>
+<text x="506" y="96" font-size="13.5" font-weight="700" fill="#26364d">(b) 次模技能覆盖 vs 超模工具链协同失效（k = 2）</text>
+<rect x="506" y="110" width="412" height="148" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+<text x="520" y="130" font-size="12" font-weight="700" fill="#0f766e">✓ 次模覆盖：边际增益递减（重叠自动折损）</text>
+<rect x="530" y="142" width="76" height="28" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/>
+<text x="568" y="160" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">u₁ (10)</text>
+<rect x="616" y="142" width="76" height="28" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/>
+<text x="654" y="160" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">u₂ (10)</text>
+<rect x="702" y="142" width="76" height="28" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/>
+<text x="740" y="160" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">u₃ (9)</text>
+<rect x="788" y="142" width="76" height="28" rx="6" fill="#ffffff" stroke="#07948a" stroke-width="1.3"/>
+<text x="826" y="160" font-size="11" font-weight="600" fill="#26364d" text-anchor="middle">u₄ (9)</text>
+<rect x="530" y="178" width="162" height="24" rx="5" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.1"/>
+<text x="611" y="194" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">Step 1 选 A：覆盖 u₁,u₂ (+20)</text>
+<rect x="702" y="178" width="76" height="24" rx="5" fill="#07948a" fill-opacity="0.18" stroke="#07948a" stroke-width="1.1"/>
+<text x="740" y="194" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">Step 2 B (+9)</text>
+<rect x="788" y="178" width="118" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="847" y="194" font-size="10" fill="#475569" text-anchor="middle">Δ(B|A)=9 &lt; Δ(B|∅)=19</text>
+<text x="520" y="224" font-size="11" fill="#26364d">贪心 {A, B} 得分 <tspan font-weight="700" fill="#0f766e">29</tspan> vs 全局最优 {B, C} 得分 <tspan font-weight="700" fill="#26364d">38</tspan></text>
+<text x="520" y="244" font-size="10.8" font-weight="600" fill="#0f766e">近似比 29 / 38 = 76.3% ≥ 理论底线 75.0%（稳守下界）</text>
+<rect x="506" y="272" width="412" height="164" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="520" y="292" font-size="12" font-weight="700" fill="#b91c1c">✗ 超模工具链：边际增益暴涨（贪心被诱饵锁死）</text>
+<rect x="520" y="306" width="114" height="58" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<text x="577" y="324" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">工具 A（独立脚本）</text>
+<text x="577" y="341" font-size="10.5" fill="#475569" text-anchor="middle">单干 f({A}) = 1</text>
+<text x="577" y="356" font-size="10" font-weight="700" fill="#dc2626" text-anchor="middle">贪心 Step 1 必选!</text>
+<rect x="656" y="306" width="110" height="58" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="711" y="324" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">工具 B（写 SQL）</text>
+<text x="711" y="341" font-size="10.5" fill="#475569" text-anchor="middle">单干 f({B}) = 0</text>
+<text x="711" y="356" font-size="9.8" fill="#64748b" text-anchor="middle">无执行器跑不通</text>
+<line x1="766" y1="335" x2="792" y2="335" stroke="#8b5cf6" stroke-width="2"/>
+<path d="M785,330 L793,335 L785,340" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linejoin="round"/>
+<rect x="795" y="306" width="112" height="58" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="851" y="324" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">工具 C（查 DB）</text>
+<text x="851" y="341" font-size="10.5" fill="#475569" text-anchor="middle">单干 f({C}) = 0</text>
+<text x="851" y="356" font-size="9.8" fill="#64748b" text-anchor="middle">无 SQL 查不了</text>
+<rect x="650" y="372" width="260" height="24" rx="5" fill="#8b5cf6" fill-opacity="0.14" stroke="#8b5cf6" stroke-width="1.1"/>
+<text x="780" y="388" font-size="10.0" font-weight="700" fill="#5b21b6" text-anchor="middle">联手 {B, C}：f = 100！Δ(C|{B})=100 ≫ Δ(C|∅)=0</text>
+<text x="520" y="422" font-size="11" font-weight="700" fill="#b91c1c">贪心结果 {A, B} 仅得 1 分 vs 最优 100 分 → 近似比崩至 1%（可任意逼近 0%）</text>
+</g></svg>

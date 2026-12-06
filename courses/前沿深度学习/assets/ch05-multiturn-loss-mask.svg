@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" role="img" aria-labelledby="title desc">
+<title id="title">多轮工具调用轨迹 Token 序列、Loss Mask 与策略梯度流向</title>
+<desc id="desc">展示两轮 Coding Agent 工具调用的对齐 Token 序列（sys、user、assistant 思考与 tool_call、tool stdout），下方对齐 0/1 loss_mask 张量与阻断或激活的梯度及 KL 路径，以及遗漏观测掩码的三大失效后果。</desc>
+<rect width="1060" height="560" rx="18" fill="#f8fafc"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+<text x="30" y="40" font-size="21" font-weight="700" fill="#26364d">多轮工具调用轨迹 Token 序列、Loss Mask 与策略梯度流向</text>
+<text x="30" y="64" font-size="13.5" fill="#475569">由轨迹似然 P_θ(τ) = p(x) ∏ π_θ(a_t|h_t)·P_env(o_t|h_t,a_t) 得 ∇_θ log P_env ≡ 0：仅模型动作段设 mask=1</text>
+<text x="24" y="132" font-size="13" font-weight="700" fill="#26364d">Token 序列</text>
+<text x="24" y="150" font-size="11.5" fill="#475569">input_ids</text>
+<text x="24" y="236" font-size="13" font-weight="700" fill="#26364d">loss_mask</text>
+<text x="24" y="254" font-size="11.5" fill="#475569">shift 对齐</text>
+<text x="24" y="330" font-size="13" font-weight="700" fill="#26364d">梯度与 KL</text>
+<text x="24" y="348" font-size="11.5" fill="#475569">反向传播流</text>
+<rect x="114" y="86" width="112" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<rect x="114" y="86" width="112" height="28" rx="10" fill="#64748b"/>
+<rect x="114" y="102" width="112" height="12" fill="#64748b"/>
+<text x="170.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|sys|&gt;</text>
+<text x="170.0" y="131" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">系统与工具表</text>
+<text x="170.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">静态规则</text>
+<text x="170.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">工具 JSON</text>
+<text x="170.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">（固定前缀）</text>
+<path d="M228.0,136.0 L232.0,141.0 L228.0,146.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="234" y="86" width="108" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+<rect x="234" y="86" width="108" height="28" rx="10" fill="#64748b"/>
+<rect x="234" y="102" width="108" height="12" fill="#64748b"/>
+<text x="288.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|user|&gt;</text>
+<text x="288.0" y="131" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">任务指令</text>
+<text x="288.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">修复 auth.py</text>
+<text x="288.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">空指针报错</text>
+<text x="288.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">并跑通单测</text>
+<path d="M344.0,136.0 L348.0,141.0 L344.0,146.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="350" y="86" width="182" height="110" rx="10" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+<rect x="350" y="86" width="182" height="28" rx="10" fill="#07948a"/>
+<rect x="350" y="102" width="182" height="12" fill="#07948a"/>
+<text x="441.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|assistant|&gt; T1</text>
+<text x="441.0" y="131" font-size="11.5" font-weight="700" fill="#07948a" text-anchor="middle">模型动作 a₁</text>
+<text x="441.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">&lt;think&gt;先复现报错&lt;/think&gt;</text>
+<text x="441.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">&lt;tool_call&gt;pytest&lt;/tool_call&gt;</text>
+<text x="441.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">含 &lt;|im_end|&gt; 停止符</text>
+<path d="M534.0,136.0 L538.0,141.0 L534.0,146.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="540" y="86" width="144" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="540" y="86" width="144" height="28" rx="10" fill="#dc2626"/>
+<rect x="540" y="102" width="144" height="12" fill="#dc2626"/>
+<text x="612.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|tool|&gt; O1</text>
+<text x="612.0" y="131" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">环境观测 o₁</text>
+<text x="612.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">FAILED auth.py:42</text>
+<text x="612.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">TypeError: None</text>
+<text x="612.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">stdout 截断摘要</text>
+<path d="M686.0,136.0 L690.0,141.0 L686.0,146.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="692" y="86" width="184" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="692" y="86" width="184" height="28" rx="10" fill="#2563eb"/>
+<rect x="692" y="102" width="184" height="12" fill="#2563eb"/>
+<text x="784.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|assistant|&gt; T2</text>
+<text x="784.0" y="131" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">模型动作 a₂</text>
+<text x="784.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">&lt;think&gt;补空值守卫&lt;/think&gt;</text>
+<text x="784.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">&lt;tool_call&gt;edit&lt;/tool_call&gt;</text>
+<text x="784.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">含 &lt;|im_end|&gt; 停止符</text>
+<path d="M878.0,136.0 L882.0,141.0 L878.0,146.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="884" y="86" width="146" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="884" y="86" width="146" height="28" rx="10" fill="#dc2626"/>
+<rect x="884" y="102" width="146" height="12" fill="#dc2626"/>
+<text x="957.0" y="105" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">&lt;|tool|&gt; O2</text>
+<text x="957.0" y="131" font-size="11.5" font-weight="700" fill="#dc2626" text-anchor="middle">环境观测 o₂</text>
+<text x="957.0" y="150" font-size="11" fill="#26364d" text-anchor="middle">42 passed in 0.8s</text>
+<text x="957.0" y="166" font-size="11" fill="#26364d" text-anchor="middle">exit_code = 0</text>
+<text x="957.0" y="182" font-size="11" fill="#26364d" text-anchor="middle">（终局奖励 R=1）</text>
+<rect x="114" y="214" width="112" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<rect x="121.5" y="220" width="22.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="132.5" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="146.5" y="220" width="22.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="157.5" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="171.5" y="220" width="22.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="182.5" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="196.5" y="220" width="22.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="207.5" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<text x="170.0" y="257" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">mask = 0</text>
+<rect x="234" y="214" width="108" height="48" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<rect x="241.5" y="220" width="21.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="252.0" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="265.5" y="220" width="21.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="276.0" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="289.5" y="220" width="21.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="300.0" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<rect x="313.5" y="220" width="21.0" height="24" rx="4" fill="#e2e8f0"/>
+<text x="324.0" y="237" font-size="12.5" font-weight="700" fill="#64748b" text-anchor="middle">0</text>
+<text x="288.0" y="257" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">mask = 0</text>
+<rect x="350" y="214" width="182" height="48" rx="8" fill="#ffffff" stroke="#07948a" stroke-width="1.4"/>
+<rect x="357.5" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="368.1" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="381.8" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="392.4" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="406.1" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="416.7" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="430.4" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="441.0" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="454.6" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="465.3" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="478.9" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="489.6" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<rect x="503.2" y="220" width="21.3" height="24" rx="4" fill="#dcfce7"/>
+<text x="513.9" y="237" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">1</text>
+<text x="441.0" y="257" font-size="10.5" font-weight="600" fill="#07948a" text-anchor="middle">mask = 1</text>
+<rect x="540" y="214" width="144" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="547.5" y="220" width="23.4" height="24" rx="4" fill="#fee2e2"/>
+<text x="559.2" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="573.9" y="220" width="23.4" height="24" rx="4" fill="#fee2e2"/>
+<text x="585.6" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="600.3" y="220" width="23.4" height="24" rx="4" fill="#fee2e2"/>
+<text x="612.0" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="626.7" y="220" width="23.4" height="24" rx="4" fill="#fee2e2"/>
+<text x="638.4" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="653.1" y="220" width="23.4" height="24" rx="4" fill="#fee2e2"/>
+<text x="664.8" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<text x="612.0" y="257" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">mask = 0</text>
+<rect x="692" y="214" width="184" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="699.5" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="710.3" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="724.1" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="734.9" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="748.6" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="759.4" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="773.2" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="784.0" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="797.8" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="808.6" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="822.4" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="833.1" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<rect x="846.9" y="220" width="21.6" height="24" rx="4" fill="#dbeafe"/>
+<text x="857.7" y="237" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">1</text>
+<text x="784.0" y="257" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">mask = 1</text>
+<rect x="884" y="214" width="146" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="891.5" y="220" width="23.8" height="24" rx="4" fill="#fee2e2"/>
+<text x="903.4" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="918.3" y="220" width="23.8" height="24" rx="4" fill="#fee2e2"/>
+<text x="930.2" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="945.1" y="220" width="23.8" height="24" rx="4" fill="#fee2e2"/>
+<text x="957.0" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="971.9" y="220" width="23.8" height="24" rx="4" fill="#fee2e2"/>
+<text x="983.8" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<rect x="998.7" y="220" width="23.8" height="24" rx="4" fill="#fee2e2"/>
+<text x="1010.6" y="237" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">0</text>
+<text x="957.0" y="257" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">mask = 0</text>
+<text x="574" y="281" font-size="11.5" fill="#475569" text-anchor="middle">因果移位对齐：logits[:, t−1] 预测 input_ids[:, t]，对应乘以 shift_mask = loss_mask[:, 1:]（避免 off-by-one 泄漏）</text>
+<line x1="170.0" y1="294" x2="170.0" y2="325" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="116" y="328" width="108" height="56" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="170.0" y="351" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">仅作 KV 上下文</text>
+<text x="170.0" y="371" font-size="11" fill="#475569" text-anchor="middle">不计入 Loss</text>
+<line x1="288.0" y1="294" x2="288.0" y2="325" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="236" y="328" width="104" height="56" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="288.0" y="351" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">仅作 KV 上下文</text>
+<text x="288.0" y="371" font-size="11" fill="#475569" text-anchor="middle">不计入 Loss</text>
+<line x1="441.0" y1="294" x2="441.0" y2="325" stroke="#07948a" stroke-width="2.8"/>
+<path d="M435.0,318 L441.0,327 L447.0,318" fill="none" stroke="#07948a" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="352" y="328" width="178" height="56" rx="9" fill="#f0fdfa" stroke="#07948a" stroke-width="1.8"/>
+<text x="441.0" y="351" font-size="12.5" font-weight="700" fill="#07948a" text-anchor="middle">✓ 激活策略梯度</text>
+<text x="441.0" y="371" font-size="11.5" fill="#26364d" text-anchor="middle">∇log π_θ(a₁)·Â + KL</text>
+<line x1="612.0" y1="294" x2="612.0" y2="325" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="612.0" cy="308" r="8.5" fill="#dc2626"/>
+<text x="612.0" y="312" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✕</text>
+<rect x="542" y="328" width="140" height="56" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="612.0" y="351" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">✕ 梯度严格阻断</text>
+<text x="612.0" y="371" font-size="11" fill="#475569" text-anchor="middle">∇log P_env ≡ 0</text>
+<line x1="784.0" y1="294" x2="784.0" y2="325" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M778.0,318 L784.0,327 L790.0,318" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="694" y="328" width="180" height="56" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="784.0" y="351" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="middle">✓ 激活策略梯度</text>
+<text x="784.0" y="371" font-size="11.5" fill="#26364d" text-anchor="middle">∇log π_θ(a₂)·Â + KL</text>
+<line x1="957.0" y1="294" x2="957.0" y2="325" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="957.0" cy="308" r="8.5" fill="#dc2626"/>
+<text x="957.0" y="312" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">✕</text>
+<rect x="886" y="328" width="142" height="56" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="957.0" y="351" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">✕ 梯度严格阻断</text>
+<text x="957.0" y="371" font-size="11" fill="#475569" text-anchor="middle">严禁学习伪造输出</text>
+<rect x="30" y="408" width="492" height="128" rx="12" fill="#ffffff" stroke="#07948a" stroke-width="1.8"/>
+<text x="48" y="434" font-size="14" font-weight="700" fill="#07948a">合法多轮 Masked GRPO 损失（按有效动作 Token 归一化）</text>
+<rect x="44" y="446" width="464" height="36" rx="7" fill="#f0fdfa" stroke="#07948a" stroke-width="1"/>
+<text x="276.0" y="468" font-size="11.2" font-weight="700" fill="#26364d" text-anchor="middle">L = − Σ m_i · min(r_i Â_i, clip(r_i, 1−ε, 1+ε) Â_i) / Σ m_i + β·KL_masked</text>
+<text x="48" y="504" font-size="12" fill="#26364d">• 前向拼接完整多轮上下文，使注意力看到全部历史工具返回 o_t</text>
+<text x="48" y="524" font-size="12" fill="#26364d">• 反向仅在 m_i = 1 位置回传梯度与 KL，且包含 &lt;|im_end|&gt; 停止符</text>
+<rect x="538" y="408" width="492" height="128" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="556" y="434" font-size="14" font-weight="700" fill="#dc2626">若遗漏 &lt;|tool|&gt; 观测掩码（误设 m_i = 1）的三重灾难</text>
+<text x="556" y="462" font-size="12" fill="#26364d">① 正优势轨迹 (Â &gt; 0)：拉高 "42 passed" 似然 → 模型学会直接伪造工具输出</text>
+<text x="556" y="488" font-size="12" fill="#26364d">② 负优势轨迹 (Â &lt; 0)：压低真实报错栈似然 → 扭曲编译器与运行时世界模型</text>
+<text x="556" y="514" font-size="12" fill="#26364d">③ KL 正则失效：10k token 原始日志淹没 200 token 动作散度，惩罚失灵</text>
+</g></svg>
