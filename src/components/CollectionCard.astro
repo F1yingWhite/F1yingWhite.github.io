@@ -10,9 +10,16 @@ interface Props {
 	class?: string;
 	style?: string;
 	compact?: boolean;
+	showMobileDivider?: boolean;
 }
 
-const { collection, class: className, style, compact = false } = Astro.props;
+const {
+	collection,
+	class: className,
+	style,
+	compact = false,
+	showMobileDivider = false,
+} = Astro.props;
 const shelfInfo = COLLECTION_SHELVES[collection.shelf];
 const updatedStr = formatDateToYYYYMMDD(collection.latestDate);
 const previewList = compact
@@ -104,3 +111,6 @@ const previewList = compact
 		</a>
 	</div>
 </div>
+{showMobileDivider && (
+	<div class="transition border-t-[1px] border-dashed mx-6 border-black/10 dark:border-white/[0.15] last:border-t-0 md:hidden"></div>
+)}

@@ -18,6 +18,7 @@ const interval = 50;
         item.kind === "collection" ? (
             <CollectionCard
                 collection={item.collection}
+                showMobileDivider={true}
                 class="onload-animation"
                 style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
             />

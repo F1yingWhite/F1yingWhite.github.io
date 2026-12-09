@@ -10,6 +10,7 @@ import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
 const className = Astro.props.class;
+const currentPath = Astro.url.pathname;
 
 let links: NavBarLink[] = navBarConfig.links.map(
 	(item: NavBarLink | LinkPreset): NavBarLink => {
@@ -19,6 +20,17 @@ let links: NavBarLink[] = navBarConfig.links.map(
 		return item;
 	},
 );
+
+function isNavLinkActive(link: NavBarLink, pathname: string): boolean {
+	if (link.external) return false;
+	const target = url(link.url);
+	const normTarget = target.replace(/\/+$/, "") || "/";
+	const normPath = pathname.replace(/\/+$/, "") || "/";
+	if (normTarget === "/") {
+		return normPath === "/" || /^\/\d+$/.test(normPath);
+	}
+	return normPath === normTarget || normPath.startsWith(`${normTarget}/`);
+}
 ---
 <div id="navbar" class="z-50 onload-animation">
     <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
@@ -31,10 +43,20 @@ let links: NavBarLink[] = navBarConfig.links.map(
                 {siteConfig.title}
             </div>
         </a>
-        <div class="hidden md:flex">
+        <nav aria-label="主导航" class="hidden md:flex">
             {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null} rel={l.external ? "noopener noreferrer" : null}
-                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
+                const isActive = isNavLinkActive(l, currentPath);
+                const href = l.external ? l.url : url(l.url);
+                return <a aria-label={l.name}
+                          href={href}
+                          data-nav-link={!l.external ? href : undefined}
+                          aria-current={isActive ? "page" : undefined}
+                          target={l.external ? "_blank" : null}
+                          rel={l.external ? "noopener noreferrer" : null}
+                          class:list={[
+                              "btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95",
+                              { "current-theme-btn": isActive },
+                          ]}
                 >
                     <div class="flex items-center">
                         {l.name}
@@ -42,17 +64,16 @@ let links: NavBarLink[] = navBarConfig.links.map(
                     </div>
                 </a>;
             })}
-        </div>
+        </nav>
         <div class="flex">
-            <!--<SearchPanel client:load>-->
-            <Search client:only="svelte"></Search>
+            <Search client:load></Search>
             {!siteConfig.themeColor.fixed && (
-                    <button type="button" aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 min-w-[44px] min-h-[44px] active:scale-90" id="display-settings-switch">
+                    <button type="button" aria-label="Display Settings" aria-controls="display-setting" aria-expanded="false" class="btn-plain scale-animation rounded-lg h-11 w-11 min-w-[44px] min-h-[44px] active:scale-90" id="display-settings-switch">
                         <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
                     </button>
             )}
-            <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
-            <button type="button" aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 min-w-[44px] min-h-[44px] active:scale-90 md:!hidden" id="nav-menu-switch">
+            <LightDarkSwitch client:load></LightDarkSwitch>
+            <button type="button" aria-label="Menu" name="Nav Menu" aria-controls="nav-menu-panel" aria-expanded="false" class="btn-plain scale-animation rounded-lg w-11 h-11 min-w-[44px] min-h-[44px] active:scale-90 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
             </button>
         </div>
@@ -62,13 +83,51 @@ let links: NavBarLink[] = navBarConfig.links.map(
 </div>
 
 <script>
+function isPathActive(targetHref: string, currentPathname: string): boolean {
+    const normTarget = targetHref.replace(/\/+$/, "") || "/";
+    const normPath = currentPathname.replace(/\/+$/, "") || "/";
+    if (normTarget === "/") {
+        return normPath === "/" || /^\/\d+$/.test(normPath);
+    }
+    return normPath === normTarget || normPath.startsWith(`${normTarget}/`);
+}
+
+function updateActiveNavLinks() {
+    const currentPathname = window.location.pathname;
+    document.querySelectorAll<HTMLAnchorElement>("#navbar a[data-nav-link]").forEach((anchor) => {
+        const target = anchor.dataset.navLink || "";
+        const active = isPathActive(target, currentPathname);
+        anchor.classList.toggle("current-theme-btn", active);
+        if (active) {
+            anchor.setAttribute("aria-current", "page");
+        } else {
+            anchor.removeAttribute("aria-current");
+        }
+    });
+    document.querySelectorAll<HTMLAnchorElement>("#nav-menu-panel a[data-nav-link]").forEach((anchor) => {
+        const target = anchor.dataset.navLink || "";
+        const active = isPathActive(target, currentPathname);
+        anchor.classList.toggle("bg-[var(--btn-plain-bg-hover)]", active);
+        const label = anchor.querySelector<HTMLElement>("[data-nav-label]");
+        if (label) {
+            label.classList.toggle("text-[var(--primary)]", active);
+        }
+        if (active) {
+            anchor.setAttribute("aria-current", "page");
+        } else {
+            anchor.removeAttribute("aria-current");
+        }
+    });
+}
+
 function loadButtonScript() {
     let settingBtn = document.getElementById("display-settings-switch");
     if (settingBtn) {
         settingBtn.onclick = function () {
             let settingPanel = document.getElementById("display-setting");
             if (settingPanel) {
-                settingPanel.classList.toggle("float-panel-closed");
+                const isClosed = settingPanel.classList.toggle("float-panel-closed");
+                settingBtn?.setAttribute("aria-expanded", String(!isClosed));
             }
         };
     }
@@ -78,13 +137,28 @@ function loadButtonScript() {
         menuBtn.onclick = function () {
             let menuPanel = document.getElementById("nav-menu-panel");
             if (menuPanel) {
-                menuPanel.classList.toggle("float-panel-closed");
+                const isClosed = menuPanel.classList.toggle("float-panel-closed");
+                menuBtn?.setAttribute("aria-expanded", String(!isClosed));
             }
         };
     }
 }
 
 loadButtonScript();
+updateActiveNavLinks();
+
+const bindNavSwup = () => {
+    const swup = (window as Window & { swup?: { hooks?: { on: (event: string, cb: () => void) => void } } }).swup;
+    swup?.hooks?.on("content:replace", updateActiveNavLinks);
+    swup?.hooks?.on("page:view", updateActiveNavLinks);
+};
+
+if ((window as Window & { swup?: { hooks?: unknown } }).swup?.hooks) {
+    bindNavSwup();
+} else {
+    document.addEventListener("swup:enable", bindNavSwup, { once: true });
+}
+window.addEventListener("popstate", updateActiveNavLinks);
 </script>
 
 {import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>

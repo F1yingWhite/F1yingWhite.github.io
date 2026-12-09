@@ -3,6 +3,7 @@ import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
+import { getImage } from "astro:assets";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import GlobalStyles from "@components/GlobalStyles.astro";
 import { profileConfig, siteConfig } from "@/config";
@@ -39,14 +40,41 @@ const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
 // defines global css variables
 // why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
 const configHue = siteConfig.themeColor.hue;
-if (!banner || typeof banner !== "string" || banner.trim() === "") {
-	banner = siteConfig.banner.src;
-}
+const rawBanner =
+	typeof banner === "string" && banner.trim() !== ""
+		? banner.trim()
+		: siteConfig.banner.src;
 
 // TODO don't use post cover as banner for now
 banner = siteConfig.banner.src;
 
 const enableBanner = siteConfig.banner.enable;
+
+let ogImageUrl: string | undefined;
+try {
+	if (/^https?:\/\//i.test(rawBanner)) {
+		ogImageUrl = rawBanner;
+	} else if (rawBanner.startsWith("/")) {
+		ogImageUrl = Astro.site
+			? new URL(url(rawBanner), Astro.site).href
+			: url(rawBanner);
+	} else {
+		const localImages = import.meta.glob<ImageMetadata>(
+			"../assets/images/*.{avif,gif,jpeg,jpg,png,webp}",
+			{ import: "default" },
+		);
+		const candidate = localImages[`../${rawBanner.replace(/^\/+/, "")}`];
+		if (candidate) {
+			const meta = await candidate();
+			const optimized = await getImage({ src: meta, width: 1200, format: "webp" });
+			ogImageUrl = Astro.site
+				? new URL(optimized.src, Astro.site).href
+				: optimized.src;
+		}
+	}
+} catch {
+	ogImageUrl = undefined;
+}
 
 let pageTitle: string;
 if (title) {
@@ -90,6 +118,7 @@ const bannerOffset =
 		<meta property="og:url" content={Astro.url}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
+		{ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
 		{setOGTypeArticle ? (
         <meta property="og:type" content="article" />
         ) : (
@@ -100,6 +129,7 @@ const bannerOffset =
 		<meta property="twitter:url" content={Astro.url}>
 		<meta name="twitter:title" content={pageTitle}>
 		<meta name="twitter:description" content={description || pageTitle}>
+		{ogImageUrl && <meta name="twitter:image" content={ogImageUrl}>}
 
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
@@ -204,7 +234,12 @@ import {
 	// SizeObserverPlugin,
 	// ClickScrollPlugin
 } from 'overlayscrollbars';
-import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
+import {
+	applyHueToDocument,
+	applyThemeToDocument,
+	getHue,
+	getStoredTheme,
+} from "../utils/setting-utils";
 import {pathsEqual, url} from "../utils/url-utils";
 import {
 	BANNER_HEIGHT,
@@ -260,7 +295,7 @@ function disableAnimation() {
 
 const bannerEnabled = !!document.getElementById('banner-wrapper')
 
-function setClickOutsideToClose(panel: string, ignores: string[]) {
+function setClickOutsideToClose(panel: string, ignores: string[], triggerId?: string) {
 	document.addEventListener("click", event => {
 		let panelDom = document.getElementById(panel);
 		if (!panelDom) return;
@@ -273,19 +308,37 @@ function setClickOutsideToClose(panel: string, ignores: string[]) {
 			}
 		}
 		panelDom.classList.add("float-panel-closed");
+		if (triggerId) {
+			document.getElementById(triggerId)?.setAttribute("aria-expanded", "false");
+		}
 	});
 }
-setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
-setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"])
+setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"], "display-settings-switch")
+setClickOutsideToClose("nav-menu-panel", ["nav-menu-panel", "nav-menu-switch"], "nav-menu-switch")
 setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"])
+setClickOutsideToClose("light-dark-panel", ["light-dark-panel", "scheme-switch"], "scheme-switch")
 
 function closeFloatingPanels() {
 	document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
 	document.getElementById("search-panel")?.classList.add("float-panel-closed");
 	document.getElementById("display-setting")?.classList.add("float-panel-closed");
+	document.getElementById("light-dark-panel")?.classList.add("float-panel-closed");
+	document.getElementById("nav-menu-switch")?.setAttribute("aria-expanded", "false");
+	document.getElementById("display-settings-switch")?.setAttribute("aria-expanded", "false");
+	document.getElementById("scheme-switch")?.setAttribute("aria-expanded", "false");
 	document.documentElement.classList.remove("toc-drawer-open");
 	document.getElementById("toc-drawer-toggle")?.setAttribute("aria-expanded", "false");
 }
+
+document.addEventListener("keydown", (event) => {
+	if (event.key !== "Escape") return;
+	document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
+	document.getElementById("display-setting")?.classList.add("float-panel-closed");
+	document.getElementById("light-dark-panel")?.classList.add("float-panel-closed");
+	document.getElementById("nav-menu-switch")?.setAttribute("aria-expanded", "false");
+	document.getElementById("display-settings-switch")?.setAttribute("aria-expanded", "false");
+	document.getElementById("scheme-switch")?.setAttribute("aria-expanded", "false");
+});
 
 document.addEventListener("click", (event) => {
 	const target = event.target;
@@ -298,11 +351,11 @@ document.addEventListener("click", (event) => {
 
 function loadTheme() {
 	const theme = getStoredTheme()
-	setTheme(theme)
+	applyThemeToDocument(theme)
 }
 
 function loadHue() {
-	setHue(getHue())
+	applyHueToDocument(getHue())
 }
 
 let bodyScrollbarInitialized = false;
@@ -384,10 +437,11 @@ function showBanner() {
 function scrollFunction() {
 	const backToTopBtn = document.getElementById('back-to-top-btn');
 	const navbar = document.getElementById('navbar-wrapper');
-	let bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100)
+	const scrollTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop);
+	const bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100);
 
 	if (backToTopBtn) {
-		if (document.body.scrollTop > bannerHeight || document.documentElement.scrollTop > bannerHeight) {
+		if (scrollTop > bannerHeight) {
 			backToTopBtn.classList.remove('hide')
 		} else {
 			backToTopBtn.classList.add('hide')
@@ -403,8 +457,11 @@ function scrollFunction() {
 		if (document.body.classList.contains('lg:is-home') && window.innerWidth >= 1024) {
 			currentBannerHeight = BANNER_HEIGHT_HOME
 		}
-		let threshold = window.innerHeight * (currentBannerHeight / 100) - NAVBAR_HEIGHT - MAIN_PANEL_EXCESS_HEIGHT - 16
-		if (document.body.scrollTop >= threshold || document.documentElement.scrollTop >= threshold) {
+		const threshold = Math.max(
+			window.innerHeight * (currentBannerHeight / 100) - NAVBAR_HEIGHT - MAIN_PANEL_EXCESS_HEIGHT - 16,
+			1,
+		)
+		if (scrollTop > 0 && scrollTop >= threshold) {
 			navbar.classList.add('navbar-hidden')
 		} else {
 			navbar.classList.remove('navbar-hidden')
@@ -425,19 +482,9 @@ function init() {
 /* Load settings when entering the site */
 init();
 
+let tocReadyTimer: ReturnType<typeof setTimeout> | null = null;
+
 const setup = () => {
-	// TODO: temp solution to change the height of the banner
-/*
-	window.swup.hooks.on('animation:out:start', () => {
-		const path = window.location.pathname
-		const body = document.querySelector('body')
-		if (path[path.length - 1] === '/' && !body.classList.contains('is-home')) {
-			body.classList.add('is-home')
-		} else if (path[path.length - 1] !== '/' && body.classList.contains('is-home')) {
-			body.classList.remove('is-home')
-		}
-	})
-*/
 	window.swup.hooks.on('link:click', () => {
 		// Remove the delay for the first time page load
 		document.documentElement.style.setProperty('--content-delay', '0ms')
@@ -446,12 +493,13 @@ const setup = () => {
 		if (!bannerEnabled) {
 			return
 		}
-		let threshold = window.innerHeight * (BANNER_HEIGHT / 100) - 72 - 16
-		let navbar = document.getElementById('navbar-wrapper')
+		const scrollTop = Math.max(document.body.scrollTop, document.documentElement.scrollTop)
+		const threshold = Math.max(window.innerHeight * (BANNER_HEIGHT / 100) - 72 - 16, 1)
+		const navbar = document.getElementById('navbar-wrapper')
 		if (!navbar || !document.body.classList.contains('lg:is-home')) {
 			return
 		}
-		if (document.body.scrollTop >= threshold || document.documentElement.scrollTop >= threshold) {
+		if (scrollTop > 0 && scrollTop >= threshold) {
 			navbar.classList.add('navbar-hidden')
 		}
 	})
@@ -461,6 +509,10 @@ const setup = () => {
 	})
 	window.swup.hooks.on('visit:start', (visit: {to: {url: string}}) => {
 		closeFloatingPanels();
+		if (tocReadyTimer !== null) {
+			clearTimeout(tocReadyTimer);
+			tocReadyTimer = null;
+		}
 
 		// change banner height immediately when a link is clicked
 		const bodyElement = document.querySelector('body')
@@ -491,7 +543,11 @@ const setup = () => {
 		scrollFunction();
 	});
 	window.swup.hooks.on('visit:end', (_visit: {to: {url: string}}) => {
-		setTimeout(() => {
+		if (tocReadyTimer !== null) {
+			clearTimeout(tocReadyTimer);
+		}
+		tocReadyTimer = setTimeout(() => {
+			tocReadyTimer = null;
 			const heightExtend = document.getElementById('page-height-extend')
 			if (heightExtend) {
 				heightExtend.classList.add('hidden')
@@ -511,15 +567,24 @@ if (window?.swup?.hooks) {
 	document.addEventListener('swup:enable', setup)
 }
 
-window.onscroll = scrollFunction
+let scrollRafId: number | null = null;
+const scheduleScrollUpdate = () => {
+	if (scrollRafId !== null) return;
+	scrollRafId = requestAnimationFrame(() => {
+		scrollRafId = null;
+		scrollFunction();
+	});
+};
 
-window.onresize = () => {
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+
+window.addEventListener('resize', () => {
 	// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
 	let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
 	offset = offset - offset % 4;
 	document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
-	scrollFunction();
-}
+	scheduleScrollUpdate();
+}, { passive: true });
 
 </script>
 

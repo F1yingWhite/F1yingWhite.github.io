@@ -9,10 +9,13 @@ const defaultHue = getDefaultHue();
 
 function resetHue() {
 	hue = getDefaultHue();
+	setHue(hue);
 }
 
-$: if (hue || hue === 0) {
-	setHue(hue);
+function handleHueInput() {
+	if (hue || hue === 0) {
+		setHue(hue);
+	}
 }
 </script>
 
@@ -43,6 +46,7 @@ $: if (hue || hue === 0) {
     </div>
     <div class="color-slider-track w-full h-6 rounded overflow-hidden select-none flex items-center">
         <input aria-label={i18n(I18nKey.themeColor)} type="range" min="0" max="360" bind:value={hue}
+               on:input={handleHueInput}
                class="slider w-full h-full m-0" id="colorSlider" step="5">
     </div>
 </div>

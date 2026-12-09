@@ -15,16 +15,26 @@ export function getDefaultHue(): number {
 
 export function getHue(): number {
 	const stored = localStorage.getItem("hue");
-	return stored ? Number.parseInt(stored, 10) : getDefaultHue();
+	if (!stored) return getDefaultHue();
+	const parsed = Number.parseInt(stored, 10);
+	return Number.isNaN(parsed) ? getDefaultHue() : parsed;
 }
 
-export function setHue(hue: number): void {
-	localStorage.setItem("hue", String(hue));
-	const r = document.querySelector(":root") as HTMLElement;
+export function applyHueToDocument(hue: number): void {
+	const r = document.querySelector(":root") as HTMLElement | null;
 	if (!r) {
 		return;
 	}
 	r.style.setProperty("--hue", String(hue));
+}
+
+export function setHue(hue: number): void {
+	if (hue === getDefaultHue()) {
+		localStorage.removeItem("hue");
+	} else {
+		localStorage.setItem("hue", String(hue));
+	}
+	applyHueToDocument(hue);
 }
 
 export function applyThemeToDocument(theme: LIGHT_DARK_MODE) {

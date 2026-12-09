@@ -10,3 +10,12 @@
 .pswp__button--close {
     @apply mr-4 !important;
 }
+
+.pswp__img[src*="/notes-assets/"][src$=".svg"] {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+}
+
+:root.dark .pswp__img[src*="/notes-assets/"][src$=".svg"] {
+    filter: invert(0.88) hue-rotate(180deg);
+}

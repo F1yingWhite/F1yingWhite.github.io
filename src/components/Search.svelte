@@ -6,10 +6,13 @@ import { url } from "@utils/url-utils.ts";
 import { onMount } from "svelte";
 import type { SearchResult } from "@/global";
 
+const MAX_SEARCH_RESULTS = 15;
+
 let keywordDesktop = "";
 let keywordMobile = "";
 let lastKeyword = "";
 let result: SearchResult[] = [];
+let totalMatches = 0;
 let isSearching = false;
 let hasSearched = false;
 let pagefindLoaded = false;
@@ -79,6 +82,7 @@ const clearSearch = (isDesktop: boolean): void => {
 	}
 	lastKeyword = "";
 	result = [];
+	totalMatches = 0;
 	isSearching = false;
 	hasSearched = false;
 };
@@ -89,6 +93,7 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		searchSeq += 1;
 		setPanelVisibility(false, isDesktop);
 		result = [];
+		totalMatches = 0;
 		lastKeyword = "";
 		isSearching = false;
 		hasSearched = false;
@@ -106,28 +111,36 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 
 	try {
 		let searchResults: SearchResult[] = [];
+		let matchedTotal = 0;
 
 		if (import.meta.env.PROD && pagefindLoaded && window.pagefind) {
 			const response = await window.pagefind.search(trimmed);
+			matchedTotal = response.results.length;
 			searchResults = await Promise.all(
-				response.results.map((item) => item.data()),
+				response.results
+					.slice(0, MAX_SEARCH_RESULTS)
+					.map((item) => item.data()),
 			);
 		} else if (import.meta.env.DEV) {
 			searchResults = fakeResult;
+			matchedTotal = fakeResult.length;
 		} else {
 			searchResults = [];
+			matchedTotal = 0;
 			console.error("Pagefind is not available in production environment.");
 		}
 
 		if (currentSeq !== searchSeq) return;
 
 		result = searchResults;
+		totalMatches = matchedTotal;
 		hasSearched = true;
 		setPanelVisibility(true, isDesktop);
 	} catch (error) {
 		if (currentSeq !== searchSeq) return;
 		console.error("Search error:", error);
 		result = [];
+		totalMatches = 0;
 		hasSearched = true;
 		setPanelVisibility(true, isDesktop);
 	} finally {
@@ -147,6 +160,7 @@ const scheduleSearch = (keyword: string, isDesktop: boolean): void => {
 	if (!trimmed) {
 		searchSeq += 1;
 		result = [];
+		totalMatches = 0;
 		lastKeyword = "";
 		isSearching = false;
 		hasSearched = false;
@@ -216,7 +230,12 @@ onMount(() => {
 	};
 
 	let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
-	if (import.meta.env.DEV) {
+	if (
+		import.meta.env.DEV ||
+		(typeof window !== "undefined" &&
+			!!window.pagefind &&
+			typeof window.pagefind.search === "function")
+	) {
 		initializeSearch();
 	} else {
 		document.addEventListener("pagefindready", onPagefindReady);
@@ -332,6 +351,11 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
                     </div>
                 </a>
             {/each}
+            {#if totalMatches > result.length}
+                <div class="mt-1 pt-2 pb-1 px-3 border-t border-black/[0.06] dark:border-white/[0.08] text-center text-xs text-black/55 dark:text-white/55 tabular-nums">
+                    共找到 {totalMatches} 条结果，已显示前 {result.length} 条，可输入更具体关键词缩小范围
+                </div>
+            {/if}
         {:else if hasSearched && lastKeyword}
             <div class="py-5 px-3 text-center text-sm text-black/60 dark:text-white/60">
                 未找到与「<span class="font-medium text-black/80 dark:text-white/85">{lastKeyword}</span>」相关的结果

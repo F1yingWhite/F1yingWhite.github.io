@@ -116,6 +116,7 @@ class TableOfContents extends HTMLElement {
     visibleClass = "visible";
     observer: IntersectionObserver;
     anchorNavTarget: HTMLElement | null = null;
+    anchorNavTimer: ReturnType<typeof setTimeout> | null = null;
     headingIdxMap = new Map<string, number>();
     sectionIdxMap = new WeakMap<Element, number>();
     headings: (HTMLElement | null)[] = [];
@@ -144,6 +145,10 @@ class TableOfContents extends HTMLElement {
 
             if (entry.isIntersecting && this.anchorNavTarget && this.anchorNavTarget === entry.target.firstChild) {
                 this.anchorNavTarget = null;
+                if (this.anchorNavTimer !== null) {
+                    clearTimeout(this.anchorNavTimer);
+                    this.anchorNavTimer = null;
+                }
             }
         });
 
@@ -270,8 +275,17 @@ class TableOfContents extends HTMLElement {
         if (anchor) {
             const id = decodeURIComponent(anchor.hash?.substring(1) || "");
             const idx = this.headingIdxMap.get(id);
+            if (this.anchorNavTimer !== null) {
+                clearTimeout(this.anchorNavTimer);
+                this.anchorNavTimer = null;
+            }
             if (idx !== undefined) {
                 this.anchorNavTarget = this.headings[idx];
+                this.anchorNavTimer = setTimeout(() => {
+                    this.anchorNavTarget = null;
+                    this.anchorNavTimer = null;
+                    this.update();
+                }, 900);
             } else {
                 this.anchorNavTarget = null;
             }
@@ -382,6 +396,11 @@ class TableOfContents extends HTMLElement {
             cancelAnimationFrame(this.rafId);
             this.rafId = null;
         }
+        if (this.anchorNavTimer !== null) {
+            clearTimeout(this.anchorNavTimer);
+            this.anchorNavTimer = null;
+        }
+        this.anchorNavTarget = null;
         document.removeEventListener("DOMContentLoaded", this.onDomReady);
         this.proseEl?.removeEventListener("animationend", this.onProseAnimationEnd);
         this.proseEl = null;

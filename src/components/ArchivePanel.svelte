@@ -1,10 +1,9 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import { siteConfig } from "../config";
-import type { PostForList as Post } from "../utils/content-utils";
-
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
+import type { PostForList as Post } from "../utils/content-utils";
 import { getPostUrlBySlug, url } from "../utils/url-utils";
 
 export let tags: string[] = [];
@@ -59,7 +58,9 @@ function recomputeGroups() {
 	}
 
 	if (uncategorized) {
-		filteredPosts = filteredPosts.filter((post) => !post.data.category);
+		filteredPosts = filteredPosts.filter(
+			(post) => !post.data.category || post.data.category.trim() === "",
+		);
 	}
 
 	matchedCount = filteredPosts.length;
@@ -135,10 +136,13 @@ function loadFiltersFromUrl() {
 	categories = params.has("category")
 		? params.getAll("category").filter(Boolean)
 		: [];
-	uncategorized = Boolean(params.get("uncategorized"));
+	const uncategorizedParam = params.get("uncategorized");
+	uncategorized = uncategorizedParam === "true" || uncategorizedParam === "1";
 	recomputeGroups();
 	initialized = true;
 }
+
+recomputeGroups();
 
 onMount(() => {
 	loadFiltersFromUrl();

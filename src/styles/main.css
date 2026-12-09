@@ -4,7 +4,7 @@
     .card-base {
         @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] transition;
     }
-    h1, h2, h3, h4, h5, h6, p, a, li, ul, ol, blockquote, code, pre, table, th, td, strong {
+    h1, h2, h3, h4, h5, h6, a {
         @apply transition-colors;
     }
     .card-shadow {
@@ -118,6 +118,10 @@
 
 ::selection {
     background-color: var(--selection-bg)
+}
+
+summary.list-none::-webkit-details-marker {
+    display: none;
 }
 
 .dash-line {
